@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRILLIAN — AI Front Desk for Dental Practices</title>
+<meta name="description" content="Our AI front desk answers every call to your practice 24/7, books new patients and sends your team a clear summary after every call. Pilot: $350, credited toward setup.">
+<style>
+  :root{
+    --ink:#f3f1ff;
+    --ink-soft:#b6b1d9;
+    --line:#37336b;
+    --bg:#12102a;
+    --card:#1e1b42;
+    --radius:16px;
+    --shadow:0 14px 40px rgba(5,4,20,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(1000px 500px at 88% -5%,rgba(124,108,246,.20),transparent 60%),radial-gradient(800px 460px at 4% 108%,rgba(160,107,243,.12),transparent 55%),var(--bg);
+    color:var(--ink);line-height:1.55;
+    padding:0 0 120px;
+  }
+  /* ---------- Header ---------- */
+  header{
+    background:linear-gradient(135deg,#241f5e 0%,#3a2a7a 100%);
+    color:#fff;padding:22px 18px 20px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto}
+  .logo{
+    width:44px;height:44px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,#7c6cf6,#a06bf3);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:22px;letter-spacing:-1px;
+    box-shadow:0 6px 18px rgba(124,108,246,.45);
+  }
+  .brand h1{font-size:21px;font-weight:800;letter-spacing:2px;line-height:1.1}
+  .brand p{font-size:13.5px;color:#c9c3ee;margin-top:2px;letter-spacing:.2px}
+  /* ---------- Layout ---------- */
+  main{max-width:1080px;margin:0 auto;padding:26px 14px 0}
+  .wrap{max-width:820px;margin:0 auto}
+  section{margin-bottom:34px}
+  h2.sec{
+    font-size:22px;font-weight:800;color:#fff;letter-spacing:.2px;
+    margin-bottom:14px;
+  }
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding:26px 6px 8px}
+  .hero h2{
+    font-size:32px;line-height:1.22;font-weight:800;color:#fff;
+    max-width:760px;margin:0 auto 16px;
+  }
+  @media(max-width:560px){.hero h2{font-size:25px}}
+  .hero p{
+    font-size:16.5px;color:var(--ink-soft);
+    max-width:700px;margin:0 auto 24px;
+  }
+  /* ---------- Buttons ---------- */
+  .btn{
+    font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:12px;
+    padding:13px 22px;font-size:15.5px;transition:all .15s;
+    display:inline-block;text-align:center;text-decoration:none;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#7c6cf6,#a06bf3);color:#fff;
+    box-shadow:0 4px 18px rgba(124,108,246,.45);
+  }
+  .btn-primary:hover{background:linear-gradient(135deg,#8f7ef8,#b183f5)}
+  .btn-ghost{background:transparent;color:#f3f1ff;border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:#8b7cf6}
+  .btn-big{padding:16px 30px;font-size:17px;border-radius:14px}
+  /* ---------- Cards ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px;margin-bottom:16px;
+  }
+  .card h3{font-size:17px;font-weight:700;color:#fff;margin-bottom:6px}
+  .card p{font-size:15px;color:var(--ink-soft)}
+  /* ---------- Demo block ---------- */
+  .demo-block{
+    background:linear-gradient(135deg,#241f5e 0%,#43297e 100%);
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 24px;text-align:center;
+  }
+  .demo-block h2{font-size:22px;font-weight:800;color:#fff;margin-bottom:12px}
+  .demo-block p{font-size:15.5px;color:#ddd8f7;max-width:640px;margin:0 auto 20px}
+  .demo-block .fine{font-size:13px;color:#b6b1d9;margin:14px auto 0}
+  /* ---------- How it works ---------- */
+  .steps-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.steps-grid{grid-template-columns:repeat(3,1fr)}}
+  .step-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:50%;margin-bottom:12px;
+    background:linear-gradient(135deg,#7c6cf6,#a06bf3);color:#fff;
+    font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(124,108,246,.45);
+  }
+  /* ---------- Pricing ---------- */
+  .price-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.price-grid{grid-template-columns:1fr 1fr}}
+  .price-card .price{font-size:19px;font-weight:800;color:#c4b5fd;margin-bottom:8px}
+  .price-note{font-size:14px;color:var(--ink-soft);text-align:center;margin:4px 0 18px}
+  .center{text-align:center}
+  /* ---------- Pilot includes ---------- */
+  .includes{list-style:none}
+  .includes li{
+    position:relative;font-size:15px;color:var(--ink-soft);
+    padding:10px 0 10px 32px;border-bottom:1px solid var(--line);
+  }
+  .includes li:last-child{border-bottom:none}
+  .includes li::before{
+    content:"✓";position:absolute;left:2px;top:10px;
+    color:#6fe3bb;font-weight:800;font-size:16px;
+  }
+  /* ---------- FAQ ---------- */
+  .faq-item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;
+  }
+  .faq-item summary{
+    cursor:pointer;list-style:none;padding:17px 20px;
+    font-size:16px;font-weight:700;color:#fff;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";color:#a78bfa;font-size:22px;font-weight:800;line-height:1;flex:0 0 auto}
+  .faq-item[open ] summary::after{content:"–"}
+  .faq-item .faq-body{padding:0 20px 18px;font-size:15px;color:var(--ink-soft)}
+  /* ---------- Closing ---------- */
+  .closing{
+    background:linear-gradient(135deg,#241f5e 0%,#43297e 100%);
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:30px 24px;text-align:center;
+  }
+  .closing h2{font-size:24px;font-weight:800;color:#fff;margin-bottom:12px}
+  .closing p{font-size:15.5px;color:#ddd8f7;max-width:640px;margin:0 auto 22px}
+  /* ---------- Footer ---------- */
+  footer{
+    max-width:1080px;margin:26px auto 0;padding:0 18px;text-align:center;
+    font-size:13px;color:#8f8ac0;
+  }
+  footer b{color:#b6b1d9;letter-spacing:1.5px}
+  footer a{color:#a78bfa;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  /* ---------- CTA bar (hide-on-scroll) ---------- */
+  .cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:rgba(10,10,12,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid rgba(227,172,69,.45);padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;transition:transform .35s ease,opacity .35s ease}
+  .cta-bar.bar-hidden{transform:translateY(115%);opacity:0;pointer-events:none}
+  .cta-bar .cta-txt{font-weight:700;color:#f3f1ff}
+  .cta-bar .btn{padding:10px 18px}
+  .cta-bar .btn-outline{background:transparent;color:#f3f1ff;border:1.5px solid #57534e}
+  .cta-bar .btn-outline:hover{border-color:#a78bfa}
+  .cta-close{background:none;border:none;color:#b8b2a3;font-size:1.15rem;line-height:1;cursor:pointer;padding:6px 8px}
+  @media (max-width:640px){.cta-bar{justify-content:flex-start;padding-right:86px}.cta-bar .cta-txt{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>AI front desk for dental practices</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <h2>Every missed call is a patient who books with the dentist down the street.</h2>
+      <p>Our AI front desk answers every call to your practice in a calm, natural voice, 24 hours a day. It books new patients, answers common questions, and sends your team a clear summary after every call — so no patient ever has to leave a voicemail or call another practice.</p>
+      <a class="btn btn-primary btn-big" href="#demo">Hear the demo</a>
+    </section>
+
+    <section id="demo" class="demo-block">
+      <h2>Hear it yourself</h2>
+      <p>Call our demo receptionist "Ava" at Brightwater Family Dental, a fictional practice we built for this demo. Try asking about opening hours, booking a cleaning, or what to do if a tooth hurts.</p>
+      <a class="btn btn-primary btn-big" id="demo-call-btn" href="https://agent.retellai.com/orb/agent_44f0cc72f8ac7e781e2fc61670?token=489b710d0fa2f220c171bfadc87164fc">Call the demo line</a>
+      <p class="fine">The demo runs in your browser. No phone number or sign-up needed.</p>
+    </section>
+
+    <section>
+      <h2 class="sec">How it works</h2>
+      <div class="steps-grid">
+        <div class="card">
+          <span class="step-num">1</span>
+          <h3>It answers every call, 24/7.</h3>
+          <p>Lunch break, after hours, weekends, or when your front desk is already on another line: every call gets a calm, natural answer on the first ring.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">2</span>
+          <h3>It takes the booking.</h3>
+          <p>Ava collects the patient's name, callback number, reason for the visit, preferred day and time, and checks it against your schedule.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">3</span>
+          <h3>Your team gets a summary.</h3>
+          <p>After every call, your team receives a short summary with the patient's details and request, ready to confirm in seconds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec">Pricing</h2>
+      <div class="price-grid">
+        <div class="card price-card">
+          <div class="price">Pilot: $350</div>
+          <p>Try it on your own practice before committing. The full $350 is credited toward setup if you continue.</p>
+        </div>
+        <div class="card price-card">
+          <div class="price">Full setup: $2,500 + $590/month</div>
+          <p>Setup covers the custom build, your FAQs and prices, scheduling rules and testing. The monthly fee covers ongoing support, updates and monitoring.</p>
+        </div>
+      </div>
+      <p class="price-note">Phone call usage is billed at cost, with no markup.</p>
+      <div class="center">
+        <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation">Start with the $350 pilot</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec">What the pilot includes</h2>
+      <div class="card">
+        <ul class="includes">
+          <li>One complete call scenario built for your practice: new-patient booking with your services, hours, prices and insurance list.</li>
+          <li>A sample call summary in the exact format your team would receive.</li>
+          <li>Test calls so you and your staff can hear it before any patient does.</li>
+          <li>No commitment. If it's not right for your practice, you keep the summary samples and owe nothing more.</li>
+          <li>Privacy: the AI collects only what's needed to book (name, callback number, reason for the visit, preferred time) and never shares it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec">Frequently asked questions</h2>
+
+      <details class="faq-item">
+        <summary>Does it replace my receptionist?</summary>
+        <div class="faq-body">No. It handles what your front desk can't reach: overflow calls, lunch breaks, after-hours calls and weekends. Your team stays in charge of confirmations and patient care. Most practices use it so their staff can focus on the patients in front of them.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How fast can it be live?</summary>
+        <div class="faq-body">The pilot is usually ready within 5–7 days after we receive your practice details. Full setup takes about 2 weeks. Text confirmations go live once the US carrier registration for your number is approved.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does it work after hours?</summary>
+        <div class="faq-body">Yes. It answers 24/7, including nights, weekends and holidays, and every after-hours booking request is waiting in your team's inbox in the morning.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What does it do if it doesn't know the answer?</summary>
+        <div class="faq-body">It never guesses about prices, treatment or medical questions. It tells the caller a team member will call them back, takes their details and flags the question for your staff. For emergencies like severe swelling or trouble breathing, it tells the caller to call 911 or go to the nearest ER.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How does payment work?</summary>
+        <div class="faq-body">The pilot is paid upfront by invoice. For the full setup, 50% is paid upfront and 50% after launch, with an invoice. The monthly fee is billed each month, and the pilot fee is deducted from your setup.</div>
+      </details>
+    </section>
+
+    <section class="closing">
+      <h2>Ready to stop missing calls?</h2>
+      <p>Reply to our email with "PILOT", or comment DEMO on our Facebook page Trillian AI, and we'll send you the pilot details within one business day.</p>
+      <a class="btn btn-primary btn-big" href="mailto:trillianautomation@gmail.com?subject=PILOT">Reply to start your pilot</a>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · trillianautomation@gmail.com · <a href="https://trillianautomation.github.io/">See all demos and prices</a>
+</footer>
+
+<div class="cta-bar">
+  <span class="cta-txt">Ready to stop missing calls?</span>
+  <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation">Start with the $350 pilot</a>
+  <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com?subject=PILOT">Email us</a>
+  <button class="cta-close" type="button" aria-label="Close">✕</button>
+</div>
+
+<script>
+/* Bottom CTA bar: visible at top, hides on any scroll, ✕ removes for the session */
+(function () {
+  var bars = document.querySelectorAll('.cta-bar');
+  if (!bars.length) return;
+  var closed = false;
+  try { closed = sessionStorage.getItem('trwCtaClosed') === '1'; } catch (err) {}
+  bars.forEach(function (bar) {
+    if (closed) { bar.remove(); return; }
+    var btn = bar.querySelector('.cta-close');
+    if (btn) btn.addEventListener('click', function () {
+      try { sessionStorage.setItem('trwCtaClosed', '1'); } catch (err) {}
+      document.querySelectorAll('.cta-bar').forEach(function (b) { b.remove(); });
+    });
+  });
+  if (!closed) {
+    var onScroll = function () {
+      var hide = window.scrollY > 4;
+      document.querySelectorAll('.cta-bar').forEach(function (b) {
+        b.classList.toggle('bar-hidden', hide);
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
+</script>
+
+</body>
+</html>
