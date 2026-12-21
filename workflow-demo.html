@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRILLIAN — Weekly Calls &amp; Applications Report demo</title>
+<meta name="description" content="One export becomes one clear weekly report: how many enquiries came in, how many became bookings, and how many were never answered. An n8n workflow pilot, built for you in 3 working days.">
+<style>
+  :root{
+    --ink:#12212f; --ink-soft:#43566a; --navy:#0f2a43; --navy-2:#16405f;
+    --accent:#1d9e6c; --accent-dark:#157a53; --amber:#f5a623; --amber-bg:#fff4d6;
+    --red:#d9534f; --red-bg:#fdecea; --green-bg:#e6f6ee; --line:#dde5ec;
+    --bg:#f4f7fa; --card:#ffffff; --radius:16px; --shadow:0 6px 24px rgba(15,42,67,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding:0 0 90px}
+  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:22px 18px 20px}
+  .brand{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto}
+  .logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;letter-spacing:-1px;flex:0 0 auto}
+  .brand h1{font-size:21px;font-weight:800;letter-spacing:2px;line-height:1.1}
+  .brand p{font-size:13.5px;color:#c9d8e6;margin-top:2px}
+  .lang{margin-left:auto;display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;flex:0 0 auto}
+  .lang button{font:inherit;font-weight:800;border:0;background:transparent;color:#c9d8e6;padding:7px 13px;cursor:pointer;font-size:13px}
+  .lang button.on{background:#fff;color:var(--navy)}
+  .hero{max-width:1080px;margin:0 auto;padding:26px 14px 4px}
+  .kicker{color:var(--accent-dark);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+  .hero h2{font-size:clamp(27px,4.5vw,40px);line-height:1.12;letter-spacing:-.02em;color:var(--navy);margin:8px 0 10px;max-width:780px}
+  .hero h2 em{color:var(--accent);font-style:normal}
+  .hero p.lead{font-size:16.5px;color:var(--ink-soft);max-width:720px}
+  .price-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .price-chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--navy);box-shadow:var(--shadow)}
+  .price-chip b{color:var(--accent-dark)}
+  .steps{max-width:1080px;margin:18px auto 0;padding:0 14px;display:flex;gap:6px;flex-wrap:wrap}
+  .step{flex:1 1 auto;min-width:104px;text-align:center;background:#e8eef4;color:var(--ink-soft);border-radius:999px;padding:7px 8px;font-size:12.5px;font-weight:600;border:1px solid var(--line);transition:all .25s}
+  .step .n{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#fff;color:var(--ink-soft);font-size:11.5px;font-weight:800;margin-right:5px;border:1px solid var(--line);vertical-align:-4px}
+  .step.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .step.active .n{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .step.done{background:var(--green-bg);color:var(--accent-dark);border-color:#bfe6d2}
+  .step.done .n{background:var(--accent);color:#fff;border-color:var(--accent)}
+  main{max-width:1080px;margin:0 auto;padding:16px 14px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+  .card h3{font-size:16.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+  .card .sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:14px}
+  /* ---------- Report table ---------- */
+  .toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+  .fbtn{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:7px 13px;transition:all .15s}
+  .fbtn:hover{border-color:var(--navy-2)}
+  .fbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .fbtn.warn.on{background:var(--red);border-color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#8b98a5;padding:6px 8px;border-bottom:2px solid var(--line)}
+  td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr.hide{display:none}
+  .src{font-size:10.5px;font-weight:800;border-radius:7px;padding:3px 7px;letter-spacing:.3px;white-space:nowrap}
+  .src.call{background:#e2ecfb;color:#20548f}.src.form{background:#efe7fb;color:#5b3a9e}.src.wa{background:#e0f5e4;color:#1c6b32}
+  .st{font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .st.book{background:var(--green-bg);color:var(--accent-dark)}
+  .st.ans{background:#eef2f6;color:var(--ink-soft)}
+  .st.unans{background:var(--red-bg);color:#a83a36}
+  .tablewrap{overflow-x:auto}
+  /* ---------- Report summary ---------- */
+  .report{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:14px;padding:16px;opacity:.35;transition:opacity .4s}
+  .report.live{opacity:1}
+  .report h4{font-size:14px;letter-spacing:.4px;margin-bottom:10px}
+  .rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  @media(min-width:640px){.rep-grid{grid-template-columns:1fr 1fr 1fr}}
+  .rep-cell{background:rgba(255,255,255,.09);border-radius:11px;padding:10px 12px}
+  .rep-cell b{display:block;font-size:24px;line-height:1.1}
+  .rep-cell span{font-size:12px;color:#c9d8e6}
+  .rep-cell.hero-cell{grid-column:1/-1;background:var(--red);text-align:center}
+  .rep-cell.hero-cell b{font-size:30px}
+  .rep-cell.hero-cell span{color:#ffe3e1}
+  .rep-note{font-size:13px;color:#c9d8e6;margin-top:11px}
+  .rep-note b{color:#fff}
+  .btn{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:12px;padding:13px 20px;font-size:15.5px;transition:all .15s;display:inline-block;text-align:center;text-decoration:none}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(29,158,108,.35)}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-primary:disabled{opacity:.55;cursor:default}
+  .feat{display:grid;gap:10px}
+  @media(min-width:640px){.feat{grid-template-columns:1fr 1fr}}
+  .feat div{background:#fbfcfd;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+  .feat b{display:block;color:var(--navy);margin-bottom:2px}
+  .price-table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .price-table td{padding:10px 8px;border-bottom:1px solid var(--line)}
+  .price-table td:last-child{text-align:right;font-weight:800;color:var(--navy);white-space:nowrap}
+  .price-table tr:last-child td{border-bottom:none}
+  .cta-card{text-align:center}
+  .cta-card p{font-size:14px;color:var(--ink-soft);margin:6px 0 14px}
+  .sign{font-size:14px;color:var(--ink-soft);margin-top:14px}
+  footer{max-width:1080px;margin:22px auto 0;padding:0 14px;text-align:center;font-size:12.5px;color:#8b98a5}
+  #trCtaBar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(15,42,67,.97);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;box-shadow:0 -4px 18px rgba(0,0,0,.22)}
+  #trCtaBar b{font-size:14px}
+  #trCtaBar a{background:var(--accent);color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:9px 18px;font-size:14px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p data-en="Business automation, done for you" data-lv="Uzņēmumu automatizācija — izdarīts par tevi">Business automation, done for you</p>
+    </div>
+    <div class="lang">
+      <button id="btnEn" class="on" type="button">EN</button>
+      <button id="btnLv" type="button">LV</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="kicker" data-en="New service · n8n workflow pilot · Live demo" data-lv="Jauns pakalpojums · n8n workflow pilots · Dzīva demonstrācija">New service · n8n workflow pilot · Live demo</div>
+  <h2 data-en="How many enquiries did you lose last week? Now you'll know — every Monday."
+      data-lv="Cik pieteikumu pagājušajā nedēļā pazaudēji? Tagad zināsi — katru pirmdienu.">How many enquiries did you lose last week? <em>Now you'll know</em> — every Monday.</h2>
+  <p class="lead" data-en="Calls, forms and messages pile up in different places, and at week's end nobody can say how many enquiries came in, how many became bookings — and how many were never answered at all. This workflow takes one export and turns it into one clear report. No new software to learn: the report simply arrives."
+     data-lv="Zvani, formas un ziņas krājas dažādās vietās, un nedēļas beigās neviens nevar pateikt, cik pieteikumu pienāca, cik pārvērtās rezervācijās — un cik netika atbildēti vispār. Šis workflow paņem vienu eksportu un pārvērš to vienā skaidrā atskaitē. Nekādas jaunas programmas nav jāmācās: atskaite vienkārši atnāk.">Calls, forms and messages pile up in different places, and at week's end nobody can say how many enquiries came in, how many became bookings — and how many were never answered at all. This workflow takes one export and turns it into one clear report. No new software to learn: the report simply arrives.</p>
+  <div class="price-strip">
+    <span class="price-chip" id="pricePilot">$390 <b data-en="pilot, one-time" data-lv="pilots, vienreizēji">pilot, one-time</b></span>
+    <span class="price-chip" id="priceFull">$790–1,490 <b data-en="full implementation" data-lv="pilna ieviešana">full implementation</b></span>
+    <span class="price-chip" data-en="Live in 3 working days" data-lv="Gatavs 3 darba dienās">Live in 3 working days</span>
+  </div>
+</div>
+
+<div class="steps" id="steps">
+  <div class="step" id="st1"><span class="n">1</span><span data-en="One export" data-lv="Viens eksports">One export</span></div>
+  <div class="step" id="st2"><span class="n">2</span><span data-en="n8n counts &amp; sorts" data-lv="n8n saskaita un sakārto">n8n counts &amp; sorts</span></div>
+  <div class="step" id="st3"><span class="n">3</span><span data-en="Duplicates removed" data-lv="Dublikāti noņemti">Duplicates removed</span></div>
+  <div class="step" id="st4"><span class="n">4</span><span data-en="One report to you" data-lv="Viena atskaite tev">One report to you</span></div>
+</div>
+
+<main>
+  <div class="card">
+    <h3 data-en="Try it: one week at a service company" data-lv="Izmēģini: viena nedēļa servisa uzņēmumā">Try it: one week at a service company</h3>
+    <p class="sub" data-en="This is the raw material the workflow starts from — one week of calls, form submissions and messages at a fictional heating &amp; plumbing company. Filter it, then run the report and see what the owner sees on Monday morning."
+       data-lv="Šis ir izejmateriāls, ar ko workflow sāk: viena nedēļa zvanu, formas pieteikumu un ziņu izdomātā apkures un santehnikas uzņēmumā. Filtrē un tad palaid atskaiti — redzēsi, ko īpašnieks saņem pirmdienas rītā.">This is the raw material the workflow starts from — one week of calls, form submissions and messages at a fictional heating &amp; plumbing company. Filter it, then run the report and see what the owner sees on Monday morning.</p>
+    <div class="toolbar">
+      <button class="fbtn on" id="fAll" type="button" data-en="All enquiries" data-lv="Visi pieteikumi">All enquiries</button>
+      <button class="fbtn" id="fBook" type="button" data-en="Booked" data-lv="Rezervēti">Booked</button>
+      <button class="fbtn" id="fAns" type="button" data-en="Answered" data-lv="Atbildēti">Answered</button>
+      <button class="fbtn warn" id="fUnans" type="button" data-en="Never answered" data-lv="Neatbildēti">Never answered</button>
+    </div>
+    <div class="tablewrap">
+    <table id="enqTable">
+      <thead><tr>
+        <th data-en="When" data-lv="Kad">When</th>
+        <th data-en="Customer" data-lv="Klients">Customer</th>
+        <th data-en="Source" data-lv="Avots">Source</th>
+        <th data-en="Asked for" data-lv="Vajadzēja">Asked for</th>
+        <th data-en="Status" data-lv="Statuss">Status</th>
+      </tr></thead>
+      <tbody id="enqBody"></tbody>
+    </table>
+    </div>
+    <p class="sub" style="margin:12px 0 0" id="rowCount"></p>
+  </div>
+
+  <div class="card">
+    <h3 data-en="The Monday report" data-lv="Pirmdienas atskaite">The Monday report</h3>
+    <p class="sub" data-en="One message — email or chat, your choice. This is the whole product: three numbers and the list that needs your attention."
+       data-lv="Viena ziņa — e-pastā vai čatā, pēc tavas izvēles. Tas ir viss produkts: trīs skaitļi un saraksts, kam vajadzīga tava uzmanība.">One message — email or chat, your choice. This is the whole product: three numbers and the list that needs your attention.</p>
+    <div style="margin-bottom:14px">
+      <button class="btn btn-primary" id="runBtn" type="button">▶ <span data-en="Run the report" data-lv="Palaist atskaiti">Run the report</span></button>
+    </div>
+    <div class="report" id="reportCard">
+      <h4 data-en="📊 BrightHome Services — week 51 in numbers" data-lv="📊 BrightHome Services — 51. nedēļa skaitļos">📊 BrightHome Services — week 51 in numbers</h4>
+      <div class="rep-grid">
+        <div class="rep-cell hero-cell"><b id="repUnans">–</b><span data-en="enquiries never answered — each one likely booked a competitor" data-lv="pieteikumi bez atbildes — katrs, visticamāk, aizgāja pie konkurenta">enquiries never answered — each one likely booked a competitor</span></div>
+        <div class="rep-cell"><b id="repTotal">–</b><span data-en="enquiries this week" data-lv="pieteikumi šonedēļ">enquiries this week</span></div>
+        <div class="rep-cell"><b id="repBook">–</b><span data-en="became bookings" data-lv="pārvērtās rezervācijās">became bookings</span></div>
+        <div class="rep-cell"><b id="repAns">–</b><span data-en="answered, not yet booked" data-lv="atbildēti, vēl nav rezervēti">answered, not yet booked</span></div>
+      </div>
+      <p class="rep-note" id="repNote" data-en="Duplicates are removed automatically, and any record with missing data lands on a short review list instead of silently breaking the count."
+         data-lv="Dublikāti tiek noņemti automātiski, un ieraksts ar trūkstošiem datiem nonāk īsā pārbaudes sarakstā, nevis klusi sabojā skaitu.">Duplicates are removed automatically, and any record with missing data lands on a short review list instead of silently breaking the count.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 data-en="What you get" data-lv="Ko tu saņem">What you get</h3>
+    <p class="sub" data-en="The pilot runs in your own n8n — you own the workflow, we just build it."
+       data-lv="Pilots darbojas tavā paša n8n — workflow pieder tev, mēs to tikai uzbūvējam.">The pilot runs in your own n8n — you own the workflow, we just build it.</p>
+    <div class="feat">
+      <div><b data-en="🔀 The workflow in your n8n" data-lv="🔀 Workflow tavā n8n">🔀 The workflow in your n8n</b><span data-en="Built and tested in your own n8n instance, plus the workflow as a JSON file — without any credentials inside." data-lv="Uzbūvēts un pārbaudīts tavā n8n instancē, plus workflow kā JSON fails — bez neviena pieejas datiem iekšā.">Built and tested in your own n8n instance, plus the workflow as a JSON file — without any credentials inside.</span></div>
+      <div><b data-en="✅ Tested the way you'd test it" data-lv="✅ Pārbaudīts tā, kā pārbaudītu tu">✅ Tested the way you'd test it</b><span data-en="A correct record appears exactly once. A duplicate does not repeat. A faulty record lands on the review list — never silently in the totals." data-lv="Pareizs ieraksts parādās tieši vienu reizi. Dublikāts neatkārtojas. Kļūdains ieraksts nonāk pārbaudes sarakstā — nekad klusi kopējos skaitļos.">A correct record appears exactly once. A duplicate does not repeat. A faulty record lands on the review list — never silently in the totals.</span></div>
+      <div><b data-en="📖 Short instructions" data-lv="📖 Īsa instrukcija">📖 Short instructions</b><span data-en="One page: how to export, how to read the report, what to do with the review list. No training course needed." data-lv="Viena lapa: kā eksportēt, kā lasīt atskaiti, ko darīt ar pārbaudes sarakstu. Nekādi kursi nav vajadzīgi.">One page: how to export, how to read the report, what to do with the review list. No training course needed.</span></div>
+      <div><b data-en="🛠 7 days of fixes included" data-lv="🛠 7 dienas kļūdu labojumi iekļauti">🛠 7 days of fixes included</b><span data-en="If something in our workflow breaks or counts wrong in the first week, we fix it free. Delivery: 3 working days after we receive your sample export and access." data-lv="Ja pirmajā nedēļā mūsu workflow kaut ko saskaita nepareizi vai salūst, labojam bez maksas. Piegāde: 3 darba dienas pēc tava parauga eksporta un pieeju saņemšanas.">If something in our workflow breaks or counts wrong in the first week, we fix it free. Delivery: 3 working days after we receive your sample export and access.</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 data-en="Prices — fixed, before we start" data-lv="Cenas — fiksētas, pirms sākam">Prices — fixed, before we start</h3>
+    <table class="price-table">
+      <tr><td data-en="Pilot: weekly report from one export, in your n8n" data-lv="Pilots: iknedēļas atskaite no viena eksporta, tavā n8n">Pilot: weekly report from one export, in your n8n</td><td id="ppPilot">$390</td></tr>
+      <tr><td data-en="Full implementation: more sources, automatic delivery, alerts" data-lv="Pilna ieviešana: vairāk avotu, automātiska piegāde, brīdinājumi">Full implementation: more sources, automatic delivery, alerts</td><td id="ppFull">$790–1,490</td></tr>
+      <tr><td data-en="Maintenance &amp; changes — quoted separately, only if you want it" data-lv="Uzturēšana un izmaiņas — cena atsevišķi, tikai ja vēlies">Maintenance &amp; changes — quoted separately, only if you want it</td><td data-en="separate" data-lv="atsevišķi">separate</td></tr>
+    </table>
+    <p class="sub" style="margin:12px 0 0" data-en="Hosting, licence and API costs, if any, are yours and are named before we start — never added after."
+       data-lv="Hostinga, licenču un API izmaksas, ja tādas ir, ir tavas un tiek nosauktas pirms sākam — nekad nepievienojam pēc tam.">Hosting, licence and API costs, if any, are yours and are named before we start — never added after.</p>
+  </div>
+
+  <div class="card cta-card">
+    <h3 data-en="Want your first report next Monday?" data-lv="Gribi pirmo atskaiti jau nākamajā pirmdienā?">Want your first report next Monday?</h3>
+    <p data-en="Reply to our email with “yes” — or write to us now. We'll ask for one sample export, build the pilot in 3 working days, and your first report lands the following Monday."
+       data-lv="Atbildi uz mūsu e-pastu ar “jā” — vai uzraksti mums tagad. Paprasīsim vienu parauga eksportu, uzbūvēsim pilotu 3 darba dienās, un pirmā atskaite atnāks nākamajā pirmdienā.">Reply to our email with “yes” — or write to us now. We'll ask for one sample export, build the pilot in 3 working days, and your first report lands the following Monday.</p>
+    <a class="btn btn-primary" id="ctaBtn" href="mailto:trillianautomation@gmail.com?subject=Weekly%20Report%20Pilot">✉️ <span data-en="Write to TRILLIAN" data-lv="Rakstīt TRILLIAN">Write to TRILLIAN</span></a>
+    <p style="margin-top:12px"><a href="https://trillianautomation.github.io/" style="color:var(--navy-2);font-weight:700" data-en="See all demos and prices →" data-lv="Skatīt visus demo un cenas →">See all demos and prices →</a></p>
+    <p class="sign">— <span data-en="Toms, TRILLIAN" data-lv="Toms, TRILLIAN">Toms, TRILLIAN</span> · trillianautomation@gmail.com</p>
+  </div>
+</main>
+
+<footer data-en="TRILLIAN · Weekly Calls &amp; Applications Report — interactive demo. The company and its enquiries are fictional; no data is collected or sent."
+        data-lv="TRILLIAN · Iknedēļas zvanu un pieteikumu atskaite — interaktīva demonstrācija. Uzņēmums un tā pieteikumi ir izdomāti; dati netiek vākti vai sūtīti.">TRILLIAN · Weekly Calls &amp; Applications Report — interactive demo. The company and its enquiries are fictional; no data is collected or sent.</footer>
+
+<div id="trCtaBar"><b data-en="Weekly report pilot for your business" data-lv="Iknedēļas atskaites pilots tavam uzņēmumam">Weekly report pilot for your business</b><a href="mailto:trillianautomation@gmail.com?subject=Weekly%20Report%20Pilot" data-en="Get started" data-lv="Pieteikties">Get started</a></div>
+
+<script>
+(function(){
+  "use strict";
+  var lang = (navigator.language||"").toLowerCase().indexOf("lv")===0 ? "lv" : "en";
+
+  var ROWS = [
+    {t:{en:"Mon 08:12",lv:"Pr. 08.12"}, c:"M. Kalniņš",  s:"call", svc:{en:"Boiler repair",lv:"Katla remonts"},        st:"book"},
+    {t:{en:"Mon 09:03",lv:"Pr. 09.03"}, c:"S. Bērziņa",  s:"form", svc:{en:"Radiator replacement quote",lv:"Radiatoru maiņas tāme"}, st:"ans"},
+    {t:{en:"Mon 11:47",lv:"Pr. 11.47"}, c:"J. Ozols",    s:"wa",   svc:{en:"Leak in bathroom",lv:"Noplūde vannasistabā"}, st:"book"},
+    {t:{en:"Mon 18:26",lv:"Pr. 18.26"}, c:"A. Liepa",    s:"call", svc:{en:"No heating — urgent",lv:"Nav apkures — steidzami"}, st:"unans"},
+    {t:{en:"Tue 07:58",lv:"Ot. 07.58"}, c:"P. Krūmiņš",  s:"call", svc:{en:"Annual boiler service",lv:"Katla ikgadējā apkope"}, st:"book"},
+    {t:{en:"Tue 10:15",lv:"Ot. 10.15"}, c:"I. Vītola",   s:"form", svc:{en:"Bathroom plumbing quote",lv:"Vannasistabas santehnikas tāme"}, st:"book"},
+    {t:{en:"Tue 13:40",lv:"Ot. 13.40"}, c:"R. Sils",     s:"wa",   svc:{en:"Water pressure problem",lv:"Ūdens spiediena problēma"}, st:"ans"},
+    {t:{en:"Wed 09:21",lv:"Tr. 09.21"}, c:"D. Muižnieks",s:"form", svc:{en:"New heating system quote",lv:"Jaunas apkures sistēmas tāme"}, st:"book"},
+    {t:{en:"Wed 16:02",lv:"Tr. 16.02"}, c:"L. Jansone",  s:"call", svc:{en:"Drain blocked",lv:"Aizsērējusi kanalizācija"}, st:"book"},
+    {t:{en:"Wed 20:14",lv:"Tr. 20.14"}, c:"K. Priede",   s:"wa",   svc:{en:"Tap leaking — price?",lv:"Krāns tek — cik maksā?"}, st:"unans"},
+    {t:{en:"Thu 08:44",lv:"Ce. 08.44"}, c:"E. Kalēja",   s:"call", svc:{en:"Boiler service",lv:"Katla apkope"}, st:"book"},
+    {t:{en:"Thu 12:30",lv:"Ce. 12.30"}, c:"V. Rudzītis", s:"form", svc:{en:"Underfloor heating quote",lv:"Siltās grīdas tāme"}, st:"ans"},
+    {t:{en:"Thu 19:37",lv:"Ce. 19.37"}, c:"N. Balode",   s:"call", svc:{en:"No hot water",lv:"Nav karstā ūdens"}, st:"unans"},
+    {t:{en:"Fri 09:09",lv:"Pk. 09.09"}, c:"G. Zariņš",   s:"wa",   svc:{en:"Shower installation",lv:"Dušas uzstādīšana"}, st:"book"},
+    {t:{en:"Fri 14:52",lv:"Pk. 14.52"}, c:"T. Akmens",   s:"form", svc:{en:"Pipe insulation quote",lv:"Cauruļu siltināšanas tāme"}, st:"ans"},
+    {t:{en:"Fri 17:20",lv:"Pk. 17.20"}, c:"O. Vanags",   s:"call", svc:{en:"Emergency call-out fee?",lv:"Izsaukuma maksa avārijai?"}, st:"book"},
+    {t:{en:"Sat 10:05",lv:"Se. 10.05"}, c:"B. Straume",  s:"wa",   svc:{en:"Weekend availability?",lv:"Vai strādājat brīvdienās?"}, st:"ans"},
+    {t:{en:"Sat 12:48",lv:"Se. 12.48"}, c:"H. Grīnbergs",s:"call", svc:{en:"Frozen pipe",lv:"Aizsalusi caurule"}, st:"book"}
+  ];
+  var SRC = {call:{en:"CALL",lv:"ZVANS"}, form:{en:"FORM",lv:"FORMA"}, wa:{en:"WHATSAPP",lv:"WHATSAPP"}};
+  var ST  = {book:{en:"Booked",lv:"Rezervēts"}, ans:{en:"Answered",lv:"Atbildēts"}, unans:{en:"Never answered",lv:"Neatbildēts"}};
+  var STC = {book:"book", ans:"ans", unans:"unans"};
+  var filter = "all";
+
+  function counts(){
+    var c = {total:ROWS.length, book:0, ans:0, unans:0};
+    ROWS.forEach(function(r){ c[r.st]++; });
+    return c;
+  }
+  function renderTable(){
+    var body = document.getElementById("enqBody");
+    body.innerHTML = "";
+    var shown = 0;
+    ROWS.forEach(function(r){
+      if(filter!=="all" && r.st!==filter) return;
+      shown++;
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>"+r.t[lang]+"</td><td><b>"+r.c+"</b></td>"+
+        "<td><span class='src "+r.s+"'>"+SRC[r.s][lang]+"</span></td>"+
+        "<td>"+r.svc[lang]+"</td>"+
+        "<td><span class='st "+STC[r.st]+"'>"+ST[r.st][lang]+"</span></td>";
+      body.appendChild(tr);
+    });
+    document.getElementById("rowCount").textContent = lang==="lv"
+      ? ("Redzami: "+shown+" no "+ROWS.length+" pieteikumiem")
+      : ("Showing "+shown+" of "+ROWS.length+" enquiries");
+  }
+  function setFilter(f, btn){
+    filter = f;
+    ["fAll","fBook","fAns","fUnans"].forEach(function(id){ document.getElementById(id).classList.remove("on"); });
+    btn.classList.add("on");
+    renderTable();
+  }
+  document.getElementById("fAll").onclick = function(){ setFilter("all", this); };
+  document.getElementById("fBook").onclick = function(){ setFilter("book", this); };
+  document.getElementById("fAns").onclick = function(){ setFilter("ans", this); };
+  document.getElementById("fUnans").onclick = function(){ setFilter("unans", this); };
+
+  function setStep(n, cls){
+    for(var i=1;i<=4;i++){
+      var el = document.getElementById("st"+i);
+      el.classList.remove("active","done");
+      if(i<n || (cls==="done" && i<=n)) el.classList.add("done");
+    }
+    if(cls==="active"){ var a=document.getElementById("st"+n); a.classList.remove("done"); a.classList.add("active"); }
+  }
+  var running = false;
+  document.getElementById("runBtn").onclick = function(){
+    if(running) return; running = true;
+    var btn = this; btn.disabled = true;
+    var c = counts();
+    var seq = [1,2,3,4], i = 0;
+    document.getElementById("reportCard").classList.remove("live");
+    document.getElementById("repTotal").textContent = "–";
+    document.getElementById("repBook").textContent = "–";
+    document.getElementById("repAns").textContent = "–";
+    document.getElementById("repUnans").textContent = "–";
+    function tick(){
+      if(i>0) setStep(seq[i-1],"done");
+      if(i>=seq.length){
+        document.getElementById("repTotal").textContent = c.total;
+        document.getElementById("repBook").textContent = c.book;
+        document.getElementById("repAns").textContent = c.ans;
+        document.getElementById("repUnans").textContent = c.unans;
+        document.getElementById("reportCard").classList.add("live");
+        btn.disabled = false; running = false;
+        return;
+      }
+      setStep(seq[i],"active"); i++;
+      setTimeout(tick, 550);
+    }
+    tick();
+  };
+
+  function render(){
+    document.querySelectorAll("[data-en]").forEach(function(el){
+      var v = el.getAttribute("data-"+lang);
+      if(v !== null) el.innerHTML = v;
+    });
+    document.getElementById("btnEn").classList.toggle("on", lang==="en");
+    document.getElementById("btnLv").classList.toggle("on", lang==="lv");
+    document.getElementById("pricePilot").firstChild.textContent = (lang==="lv" ? "€249 " : "$390 ");
+    document.getElementById("priceFull").firstChild.textContent = (lang==="lv" ? "€490–890 " : "$790–1,490 ");
+    document.getElementById("ppPilot").textContent = (lang==="lv" ? "€249" : "$390");
+    document.getElementById("ppFull").textContent = (lang==="lv" ? "€490–890" : "$790–1,490");
+    document.documentElement.lang = lang;
+    document.title = lang==="lv" ? "TRILLIAN — Iknedēļas zvanu un pieteikumu atskaites demonstrācija" : "TRILLIAN — Weekly Calls & Applications Report demo";
+    renderTable();
+  }
+  document.getElementById("btnEn").onclick = function(){ lang="en"; render(); };
+  document.getElementById("btnLv").onclick = function(){ lang="lv"; render(); };
+  render();
+})();
+</script>
+<script data-goatcounter="https://trillianautomation.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
