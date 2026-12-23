@@ -219,7 +219,6 @@
     <article class="card reveal">
       <div class="pimg">
         <img src="https://trillianautomation.github.io/img/ember/bag-ember.webp" alt="Ember No. 9 bag" onerror="this.remove()">
-        <div class="ph">EMBER No. 9</div>
       </div>
       <div class="cbody">
         <div class="origin">Ethiopia · Yirgacheffe</div>
@@ -233,7 +232,6 @@
     <article class="card reveal">
       <div class="pimg">
         <img src="https://trillianautomation.github.io/img/ember/bag-oak.webp" alt="Oak & Smoke bag" onerror="this.remove()">
-        <div class="ph">OAK &amp; SMOKE</div>
       </div>
       <div class="cbody">
         <div class="origin">Brazil · Cerrado</div>
@@ -247,7 +245,6 @@
     <article class="card reveal">
       <div class="pimg">
         <img src="https://trillianautomation.github.io/img/ember/bag-first.webp" alt="First Light bag" onerror="this.remove()">
-        <div class="ph">FIRST LIGHT</div>
       </div>
       <div class="cbody">
         <div class="origin">Colombia · Huila</div>
@@ -277,6 +274,9 @@
       <p>Each lot is roasted in a small drum, stopped by ear and by eye, then rested for days.</p>
       <div class="batch">Batch No. 214 · Drum at 204°C</div>
     </div>
+    <figure class="reveal">
+      <img src="https://trillianautomation.github.io/img/ember/drum.webp" alt="Inside the vintage roasting drum">
+    </figure>
   </div>
 </section>
 
@@ -358,9 +358,9 @@ function fallbackLabel() {
 
 // ---------- bag ----------
 const frontMat = new THREE.MeshStandardMaterial({ map: fallbackLabel(), roughness: 0.55, metalness: 0 });
-const sideMat  = new THREE.MeshStandardMaterial({ color: 0x4a2f1a, roughness: 0.7 });
-const topMat   = new THREE.MeshStandardMaterial({ color: 0x3a2716, roughness: 0.8 });
-const backMat  = new THREE.MeshStandardMaterial({ color: 0x1a120c, roughness: 0.8 });
+const sideMat  = new THREE.MeshStandardMaterial({ color: 0x7a3f1e, roughness: 0.7 });
+const topMat   = new THREE.MeshStandardMaterial({ color: 0x6e3a1c, roughness: 0.8 });
+const backMat  = new THREE.MeshStandardMaterial({ color: 0x5f3319, roughness: 0.8 });
 
 // Material order matches BoxGeometry groups: +x, -x, +y, -y, +z (front), -z (back)
 const bagGeo = new RoundedBoxGeometry(1.5, 2.0, 0.62, 4, 0.1);
@@ -438,7 +438,7 @@ function tick(now) {
   const sp = Math.min(window.scrollY / Math.max(hero.offsetHeight, 1), 1); // 0..1 through hero
 
   // targets: slow idle spin + pointer tilt + scroll turn
-  tgt.ry = px * 0.5 * amp + t * 0.25 * amp + sp * 1.2;
+  tgt.ry = px * 0.5 * amp + Math.sin(t * 0.35) * 0.45 * amp + sp * 0.6;
   tgt.rx = -py * 0.3 * amp + sp * 0.3;
 
   // smoothing (lerp) — keeps motion gentle, no jitter
