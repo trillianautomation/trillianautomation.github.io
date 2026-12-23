@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBER &amp; OAK Roasters — Premium Demo (3D)</title>
+<style>
+  :root{
+    --ember:#e8772e; --ember-hot:#ffb36b; --oak:#6b4a2b; --oak-dark:#3a2716;
+    --cream:#f3e6d3; --ink:#0d0a08;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(ellipse at 70% 20%, rgba(232,119,46,.18), transparent 55%),
+      radial-gradient(ellipse at 10% 90%, rgba(107,74,43,.25), transparent 60%),
+      var(--ink);
+    color:var(--cream);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.01em}
+  em{color:var(--ember-hot);font-style:italic}
+
+  /* NAV */
+  header{
+    position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;
+    padding:22px 6vw;z-index:10;
+    background:linear-gradient(to bottom,rgba(13,10,8,.85),transparent);
+  }
+  .brand{font-family:Georgia,serif;letter-spacing:.18em;font-size:14px;text-transform:uppercase}
+  nav a{color:var(--cream);text-decoration:none;margin-left:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+  nav a:hover{opacity:1;color:var(--ember-hot)}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;
+    padding:0 6vw;gap:4vw;overflow:hidden;
+  }
+  .copy{position:relative;z-index:2;transform:translate3d(0,var(--py,0px),0)}
+  .eyebrow{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--ember);margin-bottom:26px}
+  .hero h1{font-size:clamp(48px,7.5vw,112px);line-height:.95}
+  .hero p{margin-top:28px;max-width:440px;line-height:1.65;opacity:.8;font-size:16px}
+  .btn{
+    display:inline-block;margin-top:40px;padding:16px 34px;border:1px solid var(--ember);
+    color:var(--cream);text-decoration:none;letter-spacing:.16em;font-size:12px;text-transform:uppercase;
+    background:linear-gradient(120deg,transparent 40%,rgba(232,119,46,.35) 50%,transparent 60%);
+    background-size:250% 100%;background-position:100% 0;transition:background-position .9s ease,color .3s,background-color .3s;
+  }
+  .btn:hover{background-position:0 0;color:var(--ink);background-color:var(--ember)}
+
+  /* 3D SCENE */
+  .scene{
+    position:relative;height:72vh;perspective:1100px;transform-style:preserve-3d;
+    display:flex;align-items:center;justify-content:center;
+    transform:translate3d(0,var(--py2,0px),0);
+  }
+  .bag{
+    position:absolute;width:150px;height:190px;transform-style:preserve-3d;
+    transform:rotateX(var(--rx,-8deg)) rotateY(var(--ry,20deg));
+    will-change:transform;
+  }
+  .face{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#2a1d13,#120c08 70%);
+    border:1px solid rgba(243,230,211,.12);
+  }
+  .face.front{transform:translateZ(75px);background:linear-gradient(170deg,#e8772e,#8a3d14 85%);
+    color:var(--ink);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+  .face.front span{font-family:Georgia,serif;font-size:21px;letter-spacing:.14em;text-align:center;line-height:1.15;font-weight:700}
+  .face.front small{margin-top:10px;font-size:9px;letter-spacing:.35em;text-transform:uppercase}
+  .face.back{transform:rotateY(180deg) translateZ(75px)}
+  .face.left{transform:rotateY(-90deg) translateZ(75px);background:linear-gradient(90deg,var(--oak-dark),var(--oak))}
+  .face.right{transform:rotateY(90deg) translateZ(75px);background:linear-gradient(270deg,var(--oak-dark),var(--oak))}
+  .face.top{height:150px;top:20px;transform:rotateX(90deg) translateZ(95px);background:#4a3320}
+  .face.bottom{height:150px;top:20px;transform:rotateX(-90deg) translateZ(95px);background:#140d08}
+
+  .bean{
+    position:absolute;width:34px;height:46px;border-radius:50%/60%;
+    background:radial-gradient(circle at 35% 30%,#8a5a34,#2b1a0e 70%);
+    box-shadow:inset -4px -6px 10px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.6);
+    transform:translate3d(var(--x),var(--y),var(--z)) rotate(var(--r,0deg));
+    animation:bob var(--d,6s) ease-in-out infinite alternate;
+  }
+  .bean::after{
+    content:"";position:absolute;left:50%;top:8px;bottom:8px;width:3px;margin-left:-1.5px;
+    border-radius:3px;background:rgba(10,5,2,.7);transform:rotate(8deg);
+  }
+  @keyframes bob{from{margin-top:-10px}to{margin-top:12px}}
+
+  .glow{
+    position:absolute;width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle,rgba(232,119,46,.35),transparent 65%);
+    filter:blur(10px);transform:translate3d(0,0,-120px);pointer-events:none;
+  }
+
+  /* STATS STRIP */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(243,230,211,.1);
+    border-bottom:1px solid rgba(243,230,211,.1);
+  }
+  .stat{padding:44px 6vw;text-align:center;border-right:1px solid rgba(243,230,211,.08)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-family:Georgia,serif;font-size:clamp(34px,4vw,54px);color:var(--ember-hot);font-weight:400}
+  .stat span{display:block;margin-top:8px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;opacity:.6}
+
+  /* SECTIONS */
+  section.block{padding:140px 6vw;position:relative}
+  .kicker{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--ember);margin-bottom:18px}
+  .block h2{font-size:clamp(34px,4.6vw,64px);line-height:1.05;max-width:760px}
+
+  /* PRODUCTS */
+  .grid{
+    margin-top:70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px;
+    perspective:1200px;
+  }
+  .product{
+    position:relative;padding:34px 30px 36px;border:1px solid rgba(243,230,211,.1);
+    background:linear-gradient(160deg,rgba(40,27,17,.9),rgba(16,11,8,.95));
+    transform-style:preserve-3d;transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));
+    transition:transform .25s ease-out,border-color .3s;
+    overflow:hidden;
+  }
+  .product:hover{border-color:rgba(232,119,46,.6)}
+  .product::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,179,107,.22),transparent 45%);
+    transition:opacity .3s;opacity:0;
+  }
+  .product:hover::before{opacity:1}
+  .origin{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ember);margin-bottom:6px}
+  .product .pm{
+    height:230px;margin-bottom:26px;display:flex;align-items:center;justify-content:center;
+    transform:translateZ(50px);
+  }
+  .pack{
+    width:118px;height:170px;position:relative;transform-style:preserve-3d;
+    transform:rotateY(-24deg) rotateX(6deg);
+    background:linear-gradient(170deg,var(--ember),#7b3311);
+    box-shadow:20px 22px 40px rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .pack.b{background:linear-gradient(170deg,#7d5a36,#33210f)}
+  .pack.c{background:linear-gradient(170deg,#bd5b26,#4a2410)}
+  .pack span{
+    text-align:center;font-family:Georgia,serif;letter-spacing:.12em;font-size:13px;
+    color:var(--ink);padding:10px;font-weight:700;
+  }
+  .pack.b span,.pack.c span{color:var(--cream)}
+  .product h3{font-size:24px;margin-bottom:10px}
+  .notes{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember-hot);margin-bottom:14px}
+  .product p{font-size:14px;line-height:1.6;opacity:.7;min-height:44px}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+  .price{font-family:Georgia,serif;font-size:22px;color:var(--ember-hot)}
+  .price small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;opacity:.6;margin-left:6px;letter-spacing:.08em}
+  .add{background:none;border:1px solid var(--cream);color:var(--cream);padding:10px 16px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.3s}
+  .add:hover{background:var(--cream);color:var(--ink)}
+
+  /* STORY */
+  .story{
+    display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;
+  }
+  .story p{font-size:16px;line-height:1.8;opacity:.78;margin-top:22px}
+  .ember-ring{
+    width:min(420px,80vw);aspect-ratio:1;margin:0 auto;border-radius:50%;
+    border:1px solid rgba(232,119,46,.35);position:relative;transform-style:preserve-3d;
+    transform:rotateX(60deg) rotateZ(var(--rot,0deg));
+    box-shadow:0 0 90px rgba(232,119,46,.25) inset;
+  }
+  .ember-ring::after{
+    content:"";position:absolute;inset:18%;border-radius:50%;
+    border:1px dashed rgba(255,179,107,.35);
+  }
+
+  /* VISIT */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+  .visit h3{font-size:26px;margin-bottom:14px}
+  .visit p{font-size:15px;line-height:1.8;opacity:.78}
+  .hours{margin-top:14px;font-size:14px;line-height:2;opacity:.7}
+
+  footer{padding:60px 6vw;border-top:1px solid rgba(243,230,211,.08);display:flex;justify-content:space-between;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;flex-wrap:wrap;gap:12px}
+
+  .reveal{opacity:0;transform:translate3d(0,40px,0);transition:opacity 1s ease,transform 1s ease}
+  .reveal.on{opacity:1;transform:translate3d(0,0,0)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;text-align:center;padding-top:110px}
+    .copy p{margin-left:auto;margin-right:auto}
+    .scene{height:50vh}
+    .story,.visit{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    nav a{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bean,.copy,.scene{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Ember &amp; Oak</div>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#story">Story</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="copy" data-depth="0.15">
+    <div class="eyebrow">Small-batch roasters</div>
+    <h1>Slow fire.<br><em>Bright cup.</em></h1>
+    <p>We roast in small batches over oak, then rest every lot until the flavour settles. Watch the bag turn. Then make your coffee.</p>
+    <a class="btn" href="#shop">Shop the roast</a>
+  </div>
+
+  <div class="scene" id="scene" data-depth="-0.05">
+    <div class="glow"></div>
+    <div class="bean" style="--x:-170px;--y:-120px;--z:40px;--r:-30deg;--d:5s"></div>
+    <div class="bean" style="--x:160px;--y:-90px;--z:-20px;--r:24deg;--d:6.5s"></div>
+    <div class="bean" style="--x:-150px;--y:130px;--z:10px;--r:60deg;--d:7s"></div>
+    <div class="bean" style="--x:180px;--y:110px;--z:60px;--r:-12deg;--d:5.5s"></div>
+    <div class="bean" style="--x:-60px;--y:190px;--z:-40px;--r:8deg;--d:6s"></div>
+    <div class="bean" style="--x:90px;--y:-200px;--z:-60px;--r:70deg;--d:7.5s"></div>
+
+    <div class="bag" id="bag">
+      <div class="face front"><span>EMBER<br>&amp; OAK</span><small>Roasters</small></div>
+      <div class="face back"></div>
+      <div class="face left"></div>
+      <div class="face right"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats reveal">
+  <div class="stat"><b>93°C</b><span>Brew temp</span></div>
+  <div class="stat"><b>9 bar</b><span>Pressure</span></div>
+  <div class="stat"><b>27 sec</b><span>Shot time</span></div>
+  <div class="stat"><b>12 kg</b><span>Roast batch</span></div>
+</div>
+
+<section class="block" id="shop">
+  <div class="kicker reveal">The roast</div>
+  <h2 class="reveal">Three lots. One fire.</h2>
+
+  <div class="grid">
+    <article class="product reveal">
+      <div class="pm"><div class="pack"><span>NO.<br>9</span></div></div>
+      <div class="origin">Ethiopia · Yirgacheffe</div>
+      <h3>Ember No. 9</h3>
+      <div class="notes">Jasmine · Bergamot · Peach</div>
+      <p>Banko Gotiti washing station. Washed process, bright and floral, built for pour-over.</p>
+      <div class="row"><span class="price">$24<small>250 g</small></span><button class="add">Add</button></div>
+    </article>
+
+    <article class="product reveal">
+      <div class="pm"><div class="pack b"><span>OAK<br>&amp; SMOKE</span></div></div>
+      <div class="origin">Brazil · Cerrado</div>
+      <h3>Oak &amp; Smoke</h3>
+      <div class="notes">Dark Chocolate · Hazelnut · Ember Finish</div>
+      <p>Fazenda Boa Vista. Natural process, rich and sweet, with a smoky finish from the oak roast.</p>
+      <div class="row"><span class="price">$22<small>250 g</small></span><button class="add">Add</button></div>
+    </article>
+
+    <article class="product reveal">
+      <div class="pm"><div class="pack c"><span>FIRST<br>LIGHT</span></div></div>
+      <div class="origin">Colombia · Huila</div>
+      <h3>First Light</h3>
+      <div class="notes">Panela · Red Plum · Cacao Nib</div>
+      <p>La Palma smallholder lot. Sweet and fruity with a cocoa-nib finish, for every brew method.</p>
+      <div class="row"><span class="price">$23<small>250 g</small></span><button class="add">Add</button></div>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="story">
+  <div class="story">
+    <div class="reveal">
+      <div class="kicker">Our method</div>
+      <h2>We roast slowly, so the cup can be bright.</h2>
+      <p>Each lot is roasted in a small drum, stopped by ear and by eye, then rested for days. Nothing is rushed, and nothing is hidden.</p>
+    </div>
+    <div class="reveal" style="perspective:900px">
+      <div class="ember-ring" id="ring"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="visit">
+  <div class="visit">
+    <div class="reveal">
+      <div class="kicker">Visit us</div>
+      <h3>214 Alder Street</h3>
+      <p>Portland, OR 97204</p>
+    </div>
+    <div class="reveal">
+      <div class="kicker">Hours</div>
+      <div class="hours">
+        Thu – Sun<br>
+        7:00 – 15:00
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Ember &amp; Oak Roasters</span>
+  <span>214 Alder Street, Portland, OR 97204</span>
+  <span>Demo page</span>
+</footer>
+
+<script>
+(() => {
+  const bag = document.getElementById('bag');
+  const scene = document.getElementById('scene');
+  const ring = document.getElementById('ring');
+
+  // ---- 3D bag: pointer-driven tilt + idle spin ----
+  let tx = 0, ty = 0;          // target rotation (deg)
+  let cx = -8, cy = 20;        // current rotation
+  let auto = 0;
+  scene.addEventListener('pointermove', e => {
+    const r = scene.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    ty = px * 50;
+    tx = -py * 35;
+  });
+  scene.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+
+  // ---- Product card tilt + sheen ----
+  document.querySelectorAll('.product').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--ty', ((px - .5) * 14).toFixed(2) + 'deg');
+      card.style.setProperty('--tx', (-(py - .5) * 12).toFixed(2) + 'deg');
+      card.style.setProperty('--mx', (px * 100) + '%');
+      card.style.setProperty('--my', (py * 100) + '%');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--ty', '0deg');
+      card.style.setProperty('--tx', '0deg');
+    });
+  });
+
+  // ---- Animation loop: lerp bag rotation, spin ring, scroll parallax ----
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t0 = performance.now();
+  function frame(now) {
+    const dt = (now - t0) / 1000; t0 = now;
+    if (!reduce) auto += dt * 18;                 // idle spin, deg/s
+    const ryTarget = ty + (reduce ? 0 : auto);
+    cx += (tx - 8 - cx) * 0.08;
+    cy += (ryTarget + 20 - cy) * 0.08;
+    bag.style.setProperty('--rx', cx.toFixed(2) + 'deg');
+    bag.style.setProperty('--ry', cy.toFixed(2) + 'deg');
+
+    if (!reduce) ring.style.setProperty('--rot', (auto * 0.6) + 'deg');
+
+    // Depth parallax on scroll
+    const sy = window.scrollY;
+    document.querySelectorAll('.copy[data-depth]').forEach(el => {
+      const d = parseFloat(el.dataset.depth);
+      el.style.setProperty('--py', (sy * d * 0.4) + 'px');
+    });
+    document.querySelectorAll('.scene[data-depth]').forEach(el => {
+      const d = parseFloat(el.dataset.depth);
+      el.style.setProperty('--py2', (sy * d) + 'px');
+    });
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ---- Scroll reveal ----
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
