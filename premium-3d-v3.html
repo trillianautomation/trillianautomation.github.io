@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMBER &amp; OAK Roasters — Premium Demo</title>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<style>
+  :root{
+    --ember:#e8772e; --ember-hot:#ffb36b; --oak:#6b4a2b; --oak-dark:#3a2716;
+    --cream:#f3e6d3; --ink:#0d0a08; --line:rgba(243,230,211,.1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);color:var(--cream);
+    font-family:"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.01em}
+  em{color:var(--ember-hot);font-style:italic}
+  a{color:inherit}
+
+  /* NAV */
+  header{
+    position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;
+    padding:22px 6vw;z-index:10;
+    background:linear-gradient(to bottom,rgba(13,10,8,.85),transparent);
+  }
+  .brand{font-family:Georgia,serif;letter-spacing:.18em;font-size:14px;text-transform:uppercase}
+  nav a{text-decoration:none;margin-left:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+  nav a:hover{opacity:1;color:var(--ember-hot)}
+
+  /* HERO — one fixed-height stage; the canvas never changes size from scroll */
+  .hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  .hero-copy{
+    position:absolute;left:6vw;top:50%;transform:translateY(-50%);
+    max-width:min(520px,46vw);z-index:2;
+  }
+  .eyebrow{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--ember);margin-bottom:26px}
+  .hero h1{font-size:clamp(46px,6.8vw,104px);line-height:.95}
+  .hero p{margin-top:26px;max-width:420px;line-height:1.65;opacity:.8;font-size:16px}
+  .btn{
+    display:inline-block;margin-top:38px;padding:16px 34px;border:1px solid var(--ember);
+    color:var(--cream);text-decoration:none;letter-spacing:.16em;font-size:12px;text-transform:uppercase;
+    transition:background-color .3s,color .3s;
+  }
+  .btn:hover{background:var(--ember);color:var(--ink)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:44px 4vw;text-align:center;border-right:1px solid rgba(243,230,211,.08)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-family:Georgia,serif;font-size:clamp(32px,4vw,52px);color:var(--ember-hot);font-weight:400}
+  .stat span{display:block;margin-top:8px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;opacity:.6}
+
+  /* SECTIONS */
+  section.block{padding:130px 6vw;position:relative}
+  .kicker{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--ember);margin-bottom:18px}
+  .block h2{font-size:clamp(34px,4.6vw,62px);line-height:1.05;max-width:800px}
+  .lede{margin-top:22px;max-width:620px;line-height:1.75;opacity:.78;font-size:16px}
+
+  /* CHERRY STRIP */
+  .strip{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;margin-top:64px}
+  figure{position:relative;overflow:hidden;background:linear-gradient(160deg,#2a1d13,#120c08);min-height:300px}
+  figure img{width:100%;height:100%;object-fit:cover;display:block;min-height:300px}
+  figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;font-size:12px;letter-spacing:.08em;
+    background:linear-gradient(to top,rgba(13,10,8,.9),transparent);opacity:.85}
+  .micro{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+  .micro div{border-top:1px solid var(--line);padding-top:16px}
+  .micro b{display:block;font-family:Georgia,serif;font-size:28px;font-weight:400;color:var(--ember-hot)}
+  .micro span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line)}
+  .step{padding:34px 26px 0 0}
+  .step small{font-size:12px;letter-spacing:.25em;color:var(--ember)}
+  .step h3{font-size:26px;margin:12px 0 10px}
+  .step p{font-size:14px;line-height:1.7;opacity:.7}
+
+  /* PRODUCTS */
+  .grid{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:30px}
+  .card{
+    position:relative;border:1px solid var(--line);
+    background:linear-gradient(160deg,rgba(40,27,17,.9),rgba(16,11,8,.95));
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s;
+    overflow:hidden;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(232,119,46,.6)}
+  .pimg{position:relative;height:260px;background:radial-gradient(circle at 50% 40%,#3a2716,#120c08 70%);overflow:hidden}
+  .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .pimg .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;letter-spacing:.2em;font-size:12px;opacity:.5}
+  .cbody{padding:26px 28px 30px}
+  .origin{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ember)}
+  .card h3{font-size:24px;margin:8px 0 10px}
+  .notes{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember-hot);margin-bottom:12px}
+  .card p{font-size:14px;line-height:1.6;opacity:.7}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+  .price{font-family:Georgia,serif;font-size:22px;color:var(--ember-hot)}
+  .price small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;opacity:.6;margin-left:6px;letter-spacing:.08em}
+  .add{background:none;border:1px solid var(--cream);color:var(--cream);padding:10px 16px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background-color .3s,color .3s}
+  .add:hover{background:var(--cream);color:var(--ink)}
+
+  /* PROMISES */
+  .promises{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}
+  .promises h4{font-size:24px;margin-bottom:12px;color:var(--ember-hot)}
+  .promises p{font-size:14px;line-height:1.7;opacity:.72}
+
+  /* STORY */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+  .story p{font-size:16px;line-height:1.8;opacity:.78;margin-top:22px}
+  .batch{margin-top:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+
+  /* VISIT */
+  .visit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6vw}
+  .visit h3{font-size:24px;margin-bottom:14px}
+  .visit p{font-size:15px;line-height:1.8;opacity:.78}
+  .letter input{background:none;border:none;border-bottom:1px solid var(--line);color:var(--cream);
+    padding:10px 0;width:100%;font-size:14px;outline:none}
+
+  footer{padding:60px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;flex-wrap:wrap;gap:12px}
+
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .hero-copy{left:6vw;right:6vw;max-width:none;top:auto;bottom:10vh;transform:none;text-align:left}
+    .hero h1{font-size:clamp(40px,12vw,64px)}
+    .strip,.steps,.promises,.visit,.story{grid-template-columns:1fr}
+    .micro,.stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2),.micro div:nth-child(2){border-right:none}
+    nav a{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal,.card,.btn{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Ember &amp; Oak</div>
+  <nav>
+    <a href="#cherry">Story</a>
+    <a href="#shop">Shop</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <div class="eyebrow">Small-batch roasters</div>
+    <h1>Slow fire.<br><em>Bright cup.</em></h1>
+    <p>We roast in small batches over oak, then rest every lot until the flavour settles.</p>
+    <a class="btn" href="#shop">Shop the roast</a>
+  </div>
+</section>
+
+<div class="stats reveal">
+  <div class="stat"><b>93°C</b><span>Water</span></div>
+  <div class="stat"><b>9 bar</b><span>Pressure</span></div>
+  <div class="stat"><b>27 sec</b><span>Pull</span></div>
+  <div class="stat"><b>12 kg</b><span>Per batch</span></div>
+</div>
+
+<section class="block" id="cherry">
+  <div class="kicker reveal">Origin</div>
+  <h2 class="reveal">From cherry to cup in ninety days.</h2>
+
+  <div class="strip">
+    <figure class="reveal">
+      <img src="https://trillianautomation.github.io/img/ember/cherries.webp" alt="Ripe coffee cherries on the branch at dusk" onerror="this.parentElement.style.display='none'">
+      <figcaption>Ripe coffee cherries on the branch at dusk</figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="https://trillianautomation.github.io/img/ember/drum.webp" alt="Fresh beans tumbling inside the roasting drum" onerror="this.parentElement.style.display='none'">
+      <figcaption>Fresh beans tumbling inside the roasting drum</figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="https://trillianautomation.github.io/img/ember/bags-group.webp" alt="Ember and Oak coffee bags on aged oak" onerror="this.parentElement.style.display='none'">
+      <figcaption>Ember and Oak coffee bags on aged oak</figcaption>
+    </figure>
+  </div>
+
+  <div class="micro reveal">
+    <div><b>90 days</b><span>Cherry to cup</span></div>
+    <div><b>3</b><span>Partner farms</span></div>
+    <div><b>1,800 m</b><span>Highest lot altitude</span></div>
+    <div><b>1,750 m</b><span>Huila lot altitude</span></div>
+  </div>
+</section>
+
+<section class="block" id="steps">
+  <div class="kicker reveal">Process</div>
+  <h2 class="reveal">Roasted Monday. Poured by Friday.</h2>
+  <div class="steps">
+    <div class="step reveal"><small>01</small><h3>Source</h3><p>We buy from three partner farms and taste every lot before it comes in.</p></div>
+    <div class="step reveal"><small>02</small><h3>Roast</h3><p>Small 12 kg batches, drum at 204°C. Batch No. 214 is the current log.</p></div>
+    <div class="step reveal"><small>03</small><h3>Rest</h3><p>Every lot rests until the flavour settles. No shortcuts on the clock.</p></div>
+    <div class="step reveal"><small>04</small><h3>Pour</h3><p>93°C water, 9 bar, a 27 second pull. Brewed to the same standard every time.</p></div>
+  </div>
+</section>
+
+<section class="block" id="shop">
+  <div class="kicker reveal">Shop</div>
+  <h2 class="reveal">This week's three roasts.</h2>
+  <p class="lede reveal">Each bag is 250 g of whole bean, roasted in the current batch.</p>
+
+  <div class="grid">
+    <article class="card reveal">
+      <div class="pimg">
+        <img src="https://trillianautomation.github.io/img/ember/bag-ember.webp" alt="Ember No. 9 bag" onerror="this.remove()">
+        <div class="ph">EMBER No. 9</div>
+      </div>
+      <div class="cbody">
+        <div class="origin">Ethiopia · Yirgacheffe</div>
+        <h3>Ember No. 9</h3>
+        <div class="notes">Jasmine · Bergamot · Peach</div>
+        <p>Banko Gotiti washing station. Washed process, bright and floral.</p>
+        <div class="row"><span class="price">$24<small>250 g</small></span><button class="add">Add</button></div>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="pimg">
+        <img src="https://trillianautomation.github.io/img/ember/bag-oak.webp" alt="Oak & Smoke bag" onerror="this.remove()">
+        <div class="ph">OAK &amp; SMOKE</div>
+      </div>
+      <div class="cbody">
+        <div class="origin">Brazil · Cerrado</div>
+        <h3>Oak &amp; Smoke</h3>
+        <div class="notes">Dark Chocolate · Hazelnut · Ember Finish</div>
+        <p>Fazenda Boa Vista. Natural process, rich and sweet, with a smoky finish.</p>
+        <div class="row"><span class="price">$22<small>250 g</small></span><button class="add">Add</button></div>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="pimg">
+        <img src="https://trillianautomation.github.io/img/ember/bag-first.webp" alt="First Light bag" onerror="this.remove()">
+        <div class="ph">FIRST LIGHT</div>
+      </div>
+      <div class="cbody">
+        <div class="origin">Colombia · Huila</div>
+        <h3>First Light</h3>
+        <div class="notes">Panela · Red Plum · Cacao Nib</div>
+        <p>La Palma smallholder lot. Sweet and fruity with a cocoa-nib finish.</p>
+        <div class="row"><span class="price">$23<small>250 g</small></span><button class="add">Add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="promises">
+  <div class="kicker reveal">Our promises</div>
+  <div class="promises">
+    <div class="reveal"><h4>No stale shelves</h4><p>We roast to order each week, so nothing sits long enough to lose its flavour.</p></div>
+    <div class="reveal"><h4>Published prices</h4><p>What you see here is what you pay. No hidden fees and no surprise shipping.</p></div>
+    <div class="reveal"><h4>Brew it right</h4><p>Every bag comes with the brew settings we use in the roastery.</p></div>
+  </div>
+</section>
+
+<section class="block" id="story">
+  <div class="story">
+    <div class="reveal">
+      <div class="kicker">Our method</div>
+      <h2>We roast slowly, so the cup can be bright.</h2>
+      <p>Each lot is roasted in a small drum, stopped by ear and by eye, then rested for days.</p>
+      <div class="batch">Batch No. 214 · Drum at 204°C</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="visit">
+  <div class="visit">
+    <div class="reveal">
+      <div class="kicker">Visit</div>
+      <h3>214 Alder Street</h3>
+      <p>Portland, OR 97204</p>
+    </div>
+    <div class="reveal">
+      <div class="kicker">Hours</div>
+      <h3>Thu – Sun</h3>
+      <p>7:00 – 15:00</p>
+    </div>
+    <div class="reveal letter">
+      <div class="kicker">The Thursday Letter</div>
+      <h3>Weekly notes from the roastery</h3>
+      <input type="email" placeholder="Your email" aria-label="Email address">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Ember &amp; Oak Roasters</span>
+  <span>214 Alder Street, Portland, OR 97204</span>
+  <span>Demo page</span>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// ---------- setup ----------
+const hero = document.getElementById('hero');
+const canvas = document.getElementById('gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+camera.position.set(0, 0.1, 7.6);
+
+// studio environment: soft reflections on matte packaging
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const key = new THREE.DirectionalLight(0xffe0c0, 1.6);
+key.position.set(2.5, 4, 5);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xe8772e, 1.0);
+rim.position.set(-4, 1.5, -3);
+scene.add(rim);
+
+// ---------- printed label (drawn on canvas; no photo in the front face) ----------
+const LW = 1024, LH = 1434;           // matches the pouch proportions (1.5 : 2.1)
+const RUST = '#b4551d';
+const CREAM = '#f3e6d3';
+
+function paperBase(g) {
+  const grad = g.createLinearGradient(0, 0, 0, LH);
+  grad.addColorStop(0, '#c25f25');
+  grad.addColorStop(0.55, RUST);
+  grad.addColorStop(1, '#8f3f15');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, LW, LH);
+  // matte paper grain
+  for (let i = 0; i < 12000; i++) {
+    g.fillStyle = `rgba(255,225,190,${Math.random() * 0.03})`;
+    g.fillRect(Math.random() * LW, Math.random() * LH, 2, 2);
+  }
+}
+
+function sealBand(g) {
+  // heat-seal strip at the top: darker, with crimp ridges
+  g.fillStyle = '#7a3414';
+  g.fillRect(0, 0, LW, 200);
+  for (let x = 0; x < LW; x += 16) {
+    g.fillStyle = 'rgba(0,0,0,.2)';
+    g.fillRect(x, 0, 7, 200);
+  }
+}
+
+function makeFrontLabel() {
+  const c = document.createElement('canvas');
+  c.width = LW; c.height = LH;
+  const g = c.getContext('2d');
+  paperBase(g);
+  sealBand(g);
+
+  g.fillStyle = CREAM;
+  g.textAlign = 'center';
+  g.textBaseline = 'alphabetic';
+
+  g.font = '600 50px Georgia, serif';
+  g.letterSpacing = '12px';
+  g.fillText('EMBER & OAK', LW / 2, 320);
+  g.font = '500 24px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '10px';
+  g.fillText('ROASTERS', LW / 2, 366);
+
+  g.strokeStyle = 'rgba(243,230,211,.6)';
+  g.lineWidth = 3;
+  g.beginPath(); g.moveTo(150, 410); g.lineTo(LW - 150, 410); g.stroke();
+
+  g.font = '700 180px Georgia, serif';
+  g.letterSpacing = '4px';
+  g.fillText('EMBER', LW / 2, 610);
+  g.font = 'italic 400 110px Georgia, serif';
+  g.letterSpacing = '2px';
+  g.fillStyle = '#ffe2c2';
+  g.fillText('No. 9', LW / 2, 740);
+  g.fillStyle = CREAM;
+
+  g.font = '600 32px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '8px';
+  g.fillText('ETHIOPIA · YIRGACHEFFE', LW / 2, 840);
+
+  // emblem
+  g.beginPath(); g.arc(LW / 2, 990, 92, 0, Math.PI * 2); g.lineWidth = 4; g.stroke();
+  g.beginPath(); g.arc(LW / 2, 990, 74, 0, Math.PI * 2); g.lineWidth = 2; g.stroke();
+  g.font = '700 46px Georgia, serif';
+  g.letterSpacing = '2px';
+  g.fillText('9', LW / 2, 1006);
+
+  g.font = 'italic 400 40px Georgia, serif';
+  g.letterSpacing = '1px';
+  g.fillText('Jasmine · Bergamot · Peach', LW / 2, 1160);
+
+  g.beginPath(); g.moveTo(150, 1200); g.lineTo(LW - 150, 1200); g.stroke();
+
+  g.font = '600 30px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '8px';
+  g.fillText('250 g WHOLE BEAN', LW / 2, 1270);
+  g.font = '500 22px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '6px';
+  g.fillText('BANKO GOTITI WASHING STATION', LW / 2, 1318);
+
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+
+function makeBackLabel() {
+  const c = document.createElement('canvas');
+  c.width = LW; c.height = LH;
+  const g = c.getContext('2d');
+  paperBase(g);
+  sealBand(g);
+  g.fillStyle = CREAM;
+  g.textAlign = 'center';
+  g.font = 'italic 400 64px Georgia, serif';
+  g.letterSpacing = '1px';
+  g.fillText('Slow fire.', LW / 2, 600);
+  g.fillText('Bright cup.', LW / 2, 690);
+  g.font = '500 24px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '6px';
+  g.fillText('93°C · 9 BAR · 27 SEC', LW / 2, 1000);
+  g.fillText('214 ALDER STREET · PORTLAND', LW / 2, 1050);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// ---------- pouch geometry: box topology, shaped into a stand-up bag ----------
+const PW = 1.5, PH = 2.1, PD = 0.5;
+const pouchGeo = new THREE.BoxGeometry(PW, PH, PD, 6, 44, 8);
+
+function shapePouch(geo) {
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const ny = (y + PH / 2) / PH;                 // 0 bottom .. 1 top
+
+    // wider at the base, like a stand-up pouch
+    const taper = 1 + 0.07 * (1 - ny);
+    x *= taper;
+
+    // pillow bulge on the front and back panels
+    if (Math.abs(z) > PD * 0.3) {
+      const e = Math.max(0, 1 - Math.pow(x / ((PW / 2) * taper), 2));
+      const bulge = 0.14 * e * Math.sin(Math.PI * Math.min(ny * 1.05, 1));
+      z += Math.sign(z) * bulge;
+    }
+
+    // top heat seal: flatten the top band and fold it forward
+    if (ny > 0.86) {
+      const f = (ny - 0.86) / 0.14;               // 0..1 across the seal
+      z *= 0.18 * (1 - f) + 0.08 * f;
+      if (z > 0) z += 0.03 * f;
+      y -= f * 0.07;
+    }
+
+    // side gussets: pull the side walls inward at mid-height
+    if (Math.abs(x) > PW * 0.38) {
+      x -= Math.sign(x) * 0.05 * Math.sin(Math.PI * ny);
+    }
+
+    // small wrinkles so the material does not read as plastic
+    x += 0.007 * Math.sin(y * 19 + z * 11);
+    z += 0.007 * Math.sin(x * 23 + y * 7);
+
+    p.setXYZ(i, x, y, z);
+  }
+  p.needsUpdate = true;
+  geo.computeVertexNormals();
+}
+shapePouch(pouchGeo);
+
+// Face order of BoxGeometry: +x, -x, +y, -y, +z (front), -z (back)
+const frontMat = new THREE.MeshStandardMaterial({ map: makeFrontLabel(), roughness: 0.58, metalness: 0, envMapIntensity: 0.7 });
+const backMat  = new THREE.MeshStandardMaterial({ map: makeBackLabel(),  roughness: 0.6,  metalness: 0, envMapIntensity: 0.6 });
+const sideMat  = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.7, envMapIntensity: 0.5 });
+const topMat   = new THREE.MeshStandardMaterial({ color: 0x4a2a16, roughness: 0.65, envMapIntensity: 0.5 });
+const bottomMat= new THREE.MeshStandardMaterial({ color: 0x2a180c, roughness: 0.75, envMapIntensity: 0.4 });
+
+const pouch = new THREE.Mesh(pouchGeo, [sideMat, sideMat, topMat, bottomMat, frontMat, backMat]);
+const bagGroup = new THREE.Group();
+bagGroup.add(pouch);
+scene.add(bagGroup);
+
+// soft contact shadow under the pouch
+function makeShadowTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grad.addColorStop(0, 'rgba(0,0,0,0.75)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+}
+const shadow = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.6, 0.9),
+  new THREE.MeshBasicMaterial({ map: makeShadowTexture(), transparent: true, depthWrite: false })
+);
+shadow.rotation.x = -Math.PI / 2;
+shadow.position.y = -1.3;
+scene.add(shadow);
+
+// ---------- floating beans ----------
+const beanGeo = new THREE.SphereGeometry(0.16, 24, 16);
+beanGeo.scale(1, 1.35, 0.6);
+const beanMat = new THREE.MeshStandardMaterial({ color: 0x5a3418, roughness: 0.45, metalness: 0.05 });
+const beans = [];
+for (let i = 0; i < 16; i++) {
+  const m = new THREE.Mesh(beanGeo, beanMat);
+  m.scale.setScalar(0.6 + Math.random() * 0.6);
+  m.userData = {
+    a: (i / 16) * Math.PI * 2 + Math.random() * 0.3,
+    r: 2.6 + Math.random() * 0.9,
+    y: (Math.random() - 0.5) * 3.4,
+    z: (Math.random() - 0.5) * 1.8,
+    sp: 0.1 + Math.random() * 0.18,
+    rot: Math.random() * Math.PI * 2
+  };
+  scene.add(m);
+  beans.push(m);
+}
+
+// ---------- dust ----------
+const dustGeo = new THREE.BufferGeometry();
+const dustPos = new Float32Array(200 * 3);
+for (let i = 0; i < 200; i++) {
+  dustPos[i * 3]     = (Math.random() - 0.5) * 12;
+  dustPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
+  dustPos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
+}
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+  color: 0xffb36b, size: 0.03, transparent: true, opacity: 0.45, depthWrite: false
+}));
+scene.add(dust);
+
+// ---------- sizing (canvas height is fixed by the hero, never by scroll) ----------
+function resize() {
+  const w = hero.clientWidth, h = hero.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(hero);
+resize();
+
+// ---------- pointer (mouse and touch drag both feed this) ----------
+let px = 0, py = 0;
+window.addEventListener('pointermove', e => {
+  px = (e.clientX / innerWidth) * 2 - 1;
+  py = (e.clientY / innerHeight) * 2 - 1;
+}, { passive: true });
+
+// ---------- single animation loop: all 3D motion lives here ----------
+const cur = { rx: 0, ry: 0 };
+const tgt = { rx: 0, ry: 0 };
+const amp = reduce ? 0 : 1;
+
+function tick(now) {
+  const t = now / 1000;
+  const sp = Math.min(window.scrollY / Math.max(hero.offsetHeight, 1), 1); // 0..1 through hero
+  const wide = innerWidth > 860;
+  const xOff = wide ? 1.6 : 0;
+
+  // gentle ±25° sway keeps the front label facing the viewer; pointer adds a small nudge
+  tgt.ry = Math.sin(t * 0.45) * 0.44 * amp + px * 0.12 * amp + sp * 0.4;
+  tgt.rx = -py * 0.08 * amp + sp * 0.12;
+
+  // lerp smoothing: one value per frame, no jitter
+  cur.ry += (tgt.ry - cur.ry) * 0.07;
+  cur.rx += (tgt.rx - cur.rx) * 0.07;
+
+  bagGroup.rotation.set(cur.rx, cur.ry, 0);
+  bagGroup.position.set(xOff, Math.sin(t * 0.8) * 0.05 * amp - 0.1, -sp * 1.0);
+
+  shadow.position.x = xOff;
+  shadow.material.opacity = 0.9 - 0.1 * Math.sin(t * 0.8) * amp;
+
+  for (const b of beans) {
+    const u = b.userData;
+    const a = u.a + t * u.sp * amp;
+    b.position.set(
+      Math.cos(a) * u.r + xOff,
+      u.y + Math.sin(t * 0.9 + u.rot) * 0.15 * amp - 0.2,
+      u.z + Math.sin(a) * 0.4 - sp * 0.8
+    );
+    b.rotation.set(t * 0.5 * amp + u.rot, t * 0.3 * amp, u.rot);
+  }
+
+  dust.rotation.y = t * 0.02 * amp;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// ---------- scroll reveal (text and cards only, never the canvas) ----------
+const io = new IntersectionObserver(entries => {
+  for (const en of entries) {
+    if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); }
+  }
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
