@@ -68,7 +68,7 @@
   /* CHERRY STRIP */
   .strip{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;margin-top:64px}
   figure{position:relative;overflow:hidden;background:linear-gradient(160deg,#2a1d13,#120c08);min-height:300px}
-  figure img{width:100%;height:100%;object-fit:cover;display:block;min-height:300px}
+  figure img{width:100%;height:100%;object-fit:cover;display:block;min-height:300px;will-change:transform;transform-origin:50% 50%}
   figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;font-size:12px;letter-spacing:.08em;
     background:linear-gradient(to top,rgba(13,10,8,.9),transparent);opacity:.85}
   .micro{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
@@ -93,7 +93,7 @@
   }
   .card:hover{transform:translateY(-6px);border-color:rgba(232,119,46,.6)}
   .pimg{position:relative;height:260px;background:radial-gradient(circle at 50% 40%,#3a2716,#120c08 70%);overflow:hidden}
-  .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .pimg img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform;transform-origin:50% 50%}
   .pimg .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     font-family:Georgia,serif;letter-spacing:.2em;font-size:12px;opacity:.5}
   .cbody{padding:26px 28px 30px}
@@ -314,6 +314,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const hero = document.getElementById('hero');
 const canvas = document.getElementById('gl');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const amp = reduce ? 0 : 1;
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -335,6 +336,20 @@ scene.add(key);
 const rim = new THREE.DirectionalLight(0xe8772e, 1.0);
 rim.position.set(-4, 1.5, -3);
 scene.add(rim);
+
+// ---------- soft radial textures (used for glow and sparks) ----------
+function radialTexture(r, g, b) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const x = c.getContext('2d');
+  const grad = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, `rgba(${r},${g},${b},1)`);
+  grad.addColorStop(0.35, `rgba(${r},${g},${b},0.45)`);
+  grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  x.fillStyle = grad;
+  x.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
 
 // ---------- printed label (drawn on canvas; no photo in the front face) ----------
 const LW = 1024, LH = 1434;           // matches the pouch proportions (1.5 : 2.1)
@@ -524,7 +539,42 @@ shadow.rotation.x = -Math.PI / 2;
 shadow.position.y = -1.3;
 scene.add(shadow);
 
-// ---------- floating beans ----------
+// ---------- background: breathing ember glow ----------
+const glow = new THREE.Mesh(
+  new THREE.PlaneGeometry(14, 9),
+  new THREE.MeshBasicMaterial({
+    map: radialTexture(232, 119, 46), transparent: true, opacity: 0.14,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  })
+);
+glow.position.z = -3.5;
+scene.add(glow);
+
+// ---------- rising ember sparks (loop: bottom -> top, fade at both ends) ----------
+const EMBERS = 140;
+const emberPos = new Float32Array(EMBERS * 3);
+const emberCol = new Float32Array(EMBERS * 3);
+const emberSpd = new Float32Array(EMBERS);
+const emberPh  = new Float32Array(EMBERS);
+for (let i = 0; i < EMBERS; i++) {
+  emberPos[i * 3]     = (Math.random() - 0.5) * 12;
+  emberPos[i * 3 + 1] = Math.random() * 8 - 4;
+  emberPos[i * 3 + 2] = Math.random() * 3 - 2.5;
+  emberSpd[i] = 0.5 + Math.random() * 0.5;
+  emberPh[i]  = Math.random() * Math.PI * 2;
+}
+const emberGeo = new THREE.BufferGeometry();
+emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
+emberGeo.setAttribute('color', new THREE.BufferAttribute(emberCol, 3));
+const embers = new THREE.Points(emberGeo, new THREE.PointsMaterial({
+  size: 0.09, map: radialTexture(255, 180, 107), vertexColors: true,
+  transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+}));
+scene.add(embers);
+
+// ---------- floating beans: one shared breathing spread, small per-bean variation ----------
+// Shared spread runs 0..1 over a 14 s cycle. Each bean's own offset is limited to ±0.1,
+// so the group gathers and scatters together. Orbit radius goes from ~1.9 (tight) to ~3.4 (wide).
 const beanGeo = new THREE.SphereGeometry(0.16, 24, 16);
 beanGeo.scale(1, 1.35, 0.6);
 const beanMat = new THREE.MeshStandardMaterial({ color: 0x5a3418, roughness: 0.45, metalness: 0.05 });
@@ -534,7 +584,9 @@ for (let i = 0; i < 16; i++) {
   m.scale.setScalar(0.6 + Math.random() * 0.6);
   m.userData = {
     a: (i / 16) * Math.PI * 2 + Math.random() * 0.3,
-    r: 2.6 + Math.random() * 0.9,
+    rmin: 1.55 + (Math.random() - 0.5) * 0.2,          // tight radius — hugs the bag
+    rmax: 3.4 + (Math.random() - 0.5) * 0.2,           // wide radius
+    dv: (Math.random() - 0.5) * 0.2,                   // per-bean spread offset, ±0.1
     y: (Math.random() - 0.5) * 3.4,
     z: (Math.random() - 0.5) * 1.8,
     sp: 0.1 + Math.random() * 0.18,
@@ -575,43 +627,94 @@ window.addEventListener('pointermove', e => {
   py = (e.clientY / innerHeight) * 2 - 1;
 }, { passive: true });
 
-// ---------- single animation loop: all 3D motion lives here ----------
+// ---------- DOM photos: scroll-driven zoom + parallax, only while on screen ----------
+// Progress q runs 0 (element just entering from the bottom) to 1 (just left at the top).
+// scale 1.00 -> 1.12 and translateY +14px -> -14px across that range.
+// Nothing changes when the page is still, so a photo that sits fully on screen stays put.
+const photoEls = [...document.querySelectorAll('figure img, .pimg img')];
+const onScreen = new Set();
+const photoIO = new IntersectionObserver(entries => {
+  for (const en of entries) {
+    if (en.isIntersecting) onScreen.add(en.target); else onScreen.delete(en.target);
+  }
+}, { rootMargin: '120px 0px' });
+photoEls.forEach(el => photoIO.observe(el));
+
+// ---------- single animation loop: all motion lives here ----------
 const cur = { rx: 0, ry: 0 };
 const tgt = { rx: 0, ry: 0 };
-const amp = reduce ? 0 : 1;
+let last = performance.now();
 
 function tick(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);   // clamp so tab switches do not jump
+  last = now;
   const t = now / 1000;
   const sp = Math.min(window.scrollY / Math.max(hero.offsetHeight, 1), 1); // 0..1 through hero
   const wide = innerWidth > 860;
   const xOff = wide ? 1.6 : 0;
 
-  // gentle ±25° sway keeps the front label facing the viewer; pointer adds a small nudge
+  // maisiņš: gentle ±25° sway keeps the front label facing the viewer
   tgt.ry = Math.sin(t * 0.45) * 0.44 * amp + px * 0.12 * amp + sp * 0.4;
   tgt.rx = -py * 0.08 * amp + sp * 0.12;
-
-  // lerp smoothing: one value per frame, no jitter
   cur.ry += (tgt.ry - cur.ry) * 0.07;
   cur.rx += (tgt.rx - cur.rx) * 0.07;
-
   bagGroup.rotation.set(cur.rx, cur.ry, 0);
   bagGroup.position.set(xOff, Math.sin(t * 0.8) * 0.05 * amp - 0.1, -sp * 1.0);
 
   shadow.position.x = xOff;
   shadow.material.opacity = 0.9 - 0.1 * Math.sin(t * 0.8) * amp;
 
+  // background glow breathes slowly
+  glow.position.x = xOff * 0.4;
+  glow.material.opacity = 0.12 + 0.05 * Math.sin((2 * Math.PI * t) / 9) * amp;
+
+  // beans: one shared spread for the whole group, ~14 s period
+  const spread = 0.5 + 0.5 * Math.sin((2 * Math.PI * t) / 14);
   for (const b of beans) {
     const u = b.userData;
+    const s = Math.min(1, Math.max(0, spread + u.dv));  // shared value ± small per-bean offset
+    const r = u.rmin + (u.rmax - u.rmin) * s;
     const a = u.a + t * u.sp * amp;
     b.position.set(
-      Math.cos(a) * u.r + xOff,
-      u.y + Math.sin(t * 0.9 + u.rot) * 0.15 * amp - 0.2,
-      u.z + Math.sin(a) * 0.4 - sp * 0.8
+      Math.cos(a) * r + xOff,
+      u.y * (0.25 + 0.75 * s) + Math.sin(t * 0.9 + u.rot) * 0.15 * amp - 0.2,
+      u.z * (0.35 + 0.65 * s) + Math.sin(a) * 0.4 - sp * 0.8
     );
     b.rotation.set(t * 0.5 * amp + u.rot, t * 0.3 * amp, u.rot);
   }
 
+  // embers rise, drift, and fade out at the top and bottom of the stage
+  for (let i = 0; i < EMBERS; i++) {
+    let y = emberPos[i * 3 + 1] + emberSpd[i] * dt * amp;
+    let x = emberPos[i * 3] + Math.sin(t * 0.4 + emberPh[i]) * 0.0015 * amp;
+    if (y > 4) {
+      y = -4;
+      x = (Math.random() - 0.5) * 12;
+    }
+    emberPos[i * 3] = x;
+    emberPos[i * 3 + 1] = y;
+    const life = Math.sin(Math.PI * (y + 4) / 8);           // 0 at ends, 1 mid-stage
+    const b = Math.max(0, life) * (0.7 + 0.3 * Math.sin(t * 2 + emberPh[i]));
+    emberCol[i * 3]     = b;
+    emberCol[i * 3 + 1] = b * 0.5;
+    emberCol[i * 3 + 2] = b * 0.18;
+  }
+  emberGeo.attributes.position.needsUpdate = true;
+  emberGeo.attributes.color.needsUpdate = true;
+
   dust.rotation.y = t * 0.02 * amp;
+
+  // photos: read all rects first, then write transforms (no layout thrash)
+  if (!reduce && onScreen.size) {
+    const reads = [];
+    for (const el of onScreen) reads.push([el, el.parentElement.getBoundingClientRect()]);
+    for (const [el, r] of reads) {
+      const q = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      const s = 1.0 + 0.12 * q;                 // zoom 1.00 -> 1.12
+      const y = (0.5 - q) * 28;                 // +14px -> -14px
+      el.style.transform = `translate3d(0,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+    }
+  }
 
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
