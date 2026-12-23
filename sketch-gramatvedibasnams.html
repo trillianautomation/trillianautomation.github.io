@@ -32,7 +32,7 @@
     position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);
     backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:16px}
   .brand{display:flex;align-items:center;gap:12px}
   .brand-mark{
     width:44px;height:44px;border-radius:11px;flex:0 0 auto;
@@ -60,7 +60,7 @@
       linear-gradient(160deg,#18324f 0%, #274b73 58%, #35608f 100%);
     color:#eef3f8;
   }
-  .hero-inner{padding:74px 0 66px;max-width:760px}
+  .hero-inner{padding:74px 22px 66px;max-width:760px}
   .hero .kicker{
     display:inline-block;font-size:13.5px;letter-spacing:1.6px;text-transform:uppercase;
     color:#ecd28e;border:1px solid rgba(236,210,142,.45);border-radius:999px;padding:5px 14px;margin-bottom:22px;
@@ -163,7 +163,7 @@
   }
   @media (max-width:560px){
     .grid,.why-list{grid-template-columns:1fr}
-    .hero-inner{padding:52px 0 48px}
+    .hero-inner{padding:52px 22px 48px}
     section{padding:50px 0}
   }
 </style>
@@ -365,6 +365,7 @@
       <form id="contact-form" novalidate>
         <h3>Rakstiet mums</h3>
         <p class="hint">Aizpildiet formu, un mēs sazināsimies ar Jums tuvākajā darba laikā.</p>
+        <p class="hint" style="color:#8a5a00;background:#fff6e0;border:1px solid #ecd9a0;border-radius:8px;padding:8px 10px">Šī ir mājaslapas skice (demo) — lūdzu, izmantojiet izdomātus datus.</p>
         <label for="f-name">Vārds, uzvārds</label>
         <input id="f-name" type="text" name="name" autocomplete="name" placeholder="Jūsu vārds">
         <label for="f-contact">E-pasts vai tālrunis</label>
