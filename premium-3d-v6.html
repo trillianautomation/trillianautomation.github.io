@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMBER &amp; OAK Roasters — Premium Demo</title>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<style>
+  :root{--ember:#e8772e;--ember-hot:#ffb36b;--cream:#f3e6d3;--ink:#0d0a08;--line:rgba(243,230,211,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--cream);font-family:"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;line-height:.95}
+  em{color:var(--ember-hot);font-style:italic}
+  a{color:inherit}
+
+  /* NAV */
+  header{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;
+    padding:20px 6vw;z-index:20;background:linear-gradient(to bottom,rgba(13,10,8,.85),transparent)}
+  .brand{font-family:Georgia,serif;letter-spacing:.2em;font-size:13px;text-transform:uppercase}
+  nav a{text-decoration:none;margin-left:26px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  nav a:hover{opacity:1;color:var(--ember-hot)}
+
+  /* FULL-SCREEN SCENES: every section is a full viewport (min) with a photo or the 3D stage */
+  .scene{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:flex-end;
+    background:radial-gradient(ellipse at 70% 30%,#2e1e13,#0d0a08 65%)}
+  .scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(to top,rgba(13,10,8,.95) 0%,rgba(13,10,8,.55) 40%,rgba(13,10,8,.2) 100%)}
+  .bg{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover;z-index:0;
+    will-change:transform;transform-origin:50% 50%}
+  .scene.nophoto .bg{display:none}
+  .scene.nophoto{background:radial-gradient(ellipse at 65% 35%,#4a2e18,#1a110b 55%,#0d0a08)}
+  .copy{position:relative;z-index:2;padding:0 6vw 12svh;width:100%}
+  .kicker{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--ember);margin-bottom:22px}
+  .display{font-size:clamp(50px,9vw,150px);line-height:.92}
+  .lede{margin-top:24px;max-width:520px;font-size:16px;line-height:1.7;opacity:.82}
+
+  /* HERO */
+  .hero{background:radial-gradient(ellipse at 70% 40%,#2a1a0f,#0d0a08 65%)}
+  .hero::after{display:none}
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+  .hero .copy{padding-bottom:9svh}
+  .hero .display{max-width:12ch}
+  .btn{display:inline-block;margin-top:36px;padding:16px 34px;border:1px solid var(--ember);color:var(--cream);
+    text-decoration:none;letter-spacing:.16em;font-size:12px;text-transform:uppercase;transition:background-color .3s,color .3s}
+  .btn:hover{background:var(--ember);color:var(--ink)}
+
+  /* STATS (inside the story scene) */
+  .stats{display:flex;flex-wrap:wrap;gap:36px 60px;margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
+  .stats div b{display:block;font-family:Georgia,serif;font-size:clamp(34px,4.4vw,60px);font-weight:400;color:var(--ember-hot)}
+  .stats div span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.65}
+
+  /* CRAFT steps as large numbered headings */
+  .steps{margin-top:30px}
+  .step{display:flex;align-items:baseline;gap:22px;padding:18px 0;border-top:1px solid var(--line)}
+  .step small{font-size:13px;letter-spacing:.25em;color:var(--ember);min-width:36px}
+  .step h3{font-size:clamp(44px,7vw,110px)}
+
+  /* SHOP: one full scene per product */
+  .prod{align-items:flex-end}
+  .prod .bg{object-position:72% 50%}
+  .prod .copy{max-width:760px}
+  .origin{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ember)}
+  .prod h3{font-size:clamp(54px,8vw,130px);margin:14px 0 18px}
+  .notes{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember-hot);margin-bottom:22px}
+  .prod p{font-size:16px;line-height:1.7;opacity:.8;max-width:500px}
+  .row{display:flex;align-items:center;gap:30px;margin-top:30px}
+  .price{font-family:Georgia,serif;font-size:clamp(30px,3.4vw,44px);color:var(--ember-hot)}
+  .price small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;opacity:.6;margin-left:8px;letter-spacing:.1em}
+  .add{background:none;border:1px solid var(--cream);color:var(--cream);padding:14px 26px;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background-color .3s,color .3s}
+  .add:hover{background:var(--cream);color:var(--ink)}
+
+  /* BAG GROUP band and VISIT */
+  .band{min-height:82svh}
+  .band .copy{padding-bottom:7svh}
+  .caption{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+  .visit .copy{padding-bottom:10svh}
+  .visit h3{font-size:clamp(40px,6vw,88px)}
+  .visit-grid{display:flex;flex-wrap:wrap;gap:40px 80px;margin-top:40px}
+  .visit-grid p{font-size:16px;line-height:1.8;opacity:.82}
+  .letter{margin-top:40px;max-width:420px}
+  .letter input{background:none;border:none;border-bottom:1px solid var(--line);color:var(--cream);
+    padding:12px 0;width:100%;font-size:15px;outline:none}
+
+  footer{position:relative;z-index:2;padding:50px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;background:var(--ink);border-top:1px solid var(--line)}
+
+  /* TEXT REVEAL (text only, never images) */
+  .rv{opacity:0;transform:translateY(36px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    nav a{display:none}
+    .hero .copy{padding-bottom:8svh}
+    .stats{gap:28px 40px}
+    .step{gap:14px}
+    .step small{min-width:26px}
+    .row{flex-wrap:wrap;gap:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Ember &amp; Oak</div>
+  <nav>
+    <a href="#story">Story</a>
+    <a href="#shop">Shop</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<!-- 1. HERO: 3D pouch on dark stage -->
+<section class="scene hero" id="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="copy">
+    <div class="kicker rv">Small-batch roasters</div>
+    <h1 class="display rv">Slow fire.<br><em>Bright cup.</em></h1>
+    <p class="lede rv">We roast in small batches over oak, then rest every lot until the flavour settles.</p>
+    <a class="btn rv" href="#shop">Shop the roast</a>
+  </div>
+</section>
+
+<!-- 2. STORY: cherries, full-bleed -->
+<section class="scene" id="story">
+  <img class="bg" src="https://trillianautomation.github.io/img/ember/cherries.webp" alt="" onerror="this.closest('.scene').classList.add('nophoto');this.remove()">
+  <div class="copy">
+    <div class="kicker rv">Origin</div>
+    <h2 class="display rv">From cherry to cup in ninety days.</h2>
+    <div class="stats rv">
+      <div><b>93°C</b><span>Water</span></div>
+      <div><b>9 bar</b><span>Pressure</span></div>
+      <div><b>27 sec</b><span>Pull</span></div>
+      <div><b>12 kg</b><span>Per batch</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CRAFT: drum, steps as large numbered headings -->
+<section class="scene" id="craft">
+  <img class="bg" src="https://trillianautomation.github.io/img/ember/drum.webp" alt="" onerror="this.closest('.scene').classList.add('nophoto');this.remove()">
+  <div class="copy">
+    <div class="kicker rv">Process · Roasted Monday. Poured by Friday.</div>
+    <div class="steps">
+      <div class="step rv"><small>01</small><h3>Source</h3></div>
+      <div class="step rv"><small>02</small><h3>Roast</h3></div>
+      <div class="step rv"><small>03</small><h3>Rest</h3></div>
+      <div class="step rv"><small>04</small><h3>Pour</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SHOP: one full-screen scene per product -->
+<section class="scene prod" id="shop">
+  <img class="bg" src="https://trillianautomation.github.io/img/ember/bag-ember.webp" alt="Ember No. 9 bag" onerror="this.closest('.scene').classList.add('nophoto');this.remove()">
+  <div class="copy">
+    <div class="origin rv">Ethiopia · Yirgacheffe · 250 g</div>
+    <h3 class="rv">Ember No. 9</h3>
+    <div class="notes rv">Jasmine · Bergamot · Peach</div>
+    <p class="rv">Banko Gotiti washing station. Washed process, bright and floral, built for pour-over.</p>
+    <div class="row rv"><span class="price">$24<small>250 g</small></span><button class="add">Add</button></div>
+  </div>
+</section>
+
+<section class="scene prod" id="oak">
+  <img class="bg" src="https://trillianautomation.github.io/img/ember/bag-oak.webp" alt="Oak &amp; Smoke bag" onerror="this.closest('.scene').classList.add('nophoto');this.remove()">
+  <div class="copy">
+    <div class="origin rv">Brazil · Cerrado · 250 g</div>
+    <h3 class="rv">Oak &amp; Smoke</h3>
+    <div class="notes rv">Dark Chocolate · Hazelnut · Ember Finish</div>
+    <p class="rv">Fazenda Boa Vista. Natural process, rich and sweet, with a smoky finish from the oak roast.</p>
+    <div class="row rv"><span class="price">$22<small>250 g</small></span><button class="add">Add</button></div>
+  </div>
+</section>
+
+<section class="scene prod" id="first">
+  <img class="bg" src="https://trillianautomation.github.io/img/ember/bag-first.webp" alt="First Light bag" onerror="this.closest('.scene').classList.add('nophoto');this.remove()">
+  <div class="copy">
+    <div class="origin rv">Colombia · Huila · 250 g</div>
+    <h3 class="rv">First Light</h3>
+    <div class="notes rv">Panela · Red Plum · Cacao Nib</div>
+    <p class="rv">La Palma smallholder lot. Sweet and fruity with a cocoa-nib finish, for every brew method.</p>
+    <div class="row rv"><span class="price">$23<small>250 g</small></span><button class="add">Add</button></div>
+  </div>
+</section>
+
+<!-- 5. GROUP BAND -->
+<section class="scene band" id="band">
+  <img class="bg" src="https://trillianautomation.github.io/img/ember/bags-group.webp" alt="Ember and Oak coffee bags on aged oak" onerror="this.closest('.scene').classList.add('nophoto');this.remove()">
+  <div class="copy">
+    <div class="caption rv">Ember and Oak coffee bags on aged oak</div>
+  </div>
+</section>
+
+<!-- 6. VISIT -->
+<section class="scene visit" id="visit">
+  <img class="bg" src="https://trillianautomation.github.io/img/ember/hero.webp" alt="" onerror="this.closest('.scene').classList.add('nophoto');this.remove()">
+  <div class="copy">
+    <div class="kicker rv">Visit</div>
+    <h3 class="rv">214 Alder Street<br><em>Portland, OR 97204</em></h3>
+    <div class="visit-grid">
+      <p class="rv"><strong style="font-weight:400;color:var(--ember-hot)">Thu – Sun</strong><br>7:00 – 15:00</p>
+      <div class="rv letter">
+        <div class="kicker">The Thursday Letter</div>
+        <input type="email" placeholder="Your email" aria-label="Email address">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Ember &amp; Oak Roasters</span>
+  <span>214 Alder Street, Portland, OR 97204</span>
+  <span>Demo page</span>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// ---------- setup ----------
+const hero = document.getElementById('hero');
+const canvas = document.getElementById('gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const amp = reduce ? 0 : 1;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+camera.position.set(0, 0.1, 7.6);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const key = new THREE.DirectionalLight(0xffe0c0, 1.6);
+key.position.set(2.5, 4, 5);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xe8772e, 1.0);
+rim.position.set(-4, 1.5, -3);
+scene.add(rim);
+
+function radialTexture(r, g, b) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const x = c.getContext('2d');
+  const grad = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, `rgba(${r},${g},${b},1)`);
+  grad.addColorStop(0.35, `rgba(${r},${g},${b},0.45)`);
+  grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  x.fillStyle = grad;
+  x.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
+// ---------- printed label (drawn on canvas) ----------
+const LW = 1024, LH = 1434;
+const RUST = '#b4551d';
+const CREAM = '#f3e6d3';
+
+function paperBase(g) {
+  const grad = g.createLinearGradient(0, 0, 0, LH);
+  grad.addColorStop(0, '#c25f25');
+  grad.addColorStop(0.55, RUST);
+  grad.addColorStop(1, '#8f3f15');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, LW, LH);
+  for (let i = 0; i < 12000; i++) {
+    g.fillStyle = `rgba(255,225,190,${Math.random() * 0.03})`;
+    g.fillRect(Math.random() * LW, Math.random() * LH, 2, 2);
+  }
+}
+
+function sealBand(g) {
+  g.fillStyle = '#7a3414';
+  g.fillRect(0, 0, LW, 200);
+  for (let x = 0; x < LW; x += 16) {
+    g.fillStyle = 'rgba(0,0,0,.2)';
+    g.fillRect(x, 0, 7, 200);
+  }
+}
+
+function makeFrontLabel() {
+  const c = document.createElement('canvas');
+  c.width = LW; c.height = LH;
+  const g = c.getContext('2d');
+  paperBase(g);
+  sealBand(g);
+  g.fillStyle = CREAM;
+  g.textAlign = 'center';
+  g.textBaseline = 'alphabetic';
+
+  g.font = '600 50px Georgia, serif';
+  g.letterSpacing = '12px';
+  g.fillText('EMBER & OAK', LW / 2, 320);
+  g.font = '500 24px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '10px';
+  g.fillText('ROASTERS', LW / 2, 366);
+
+  g.strokeStyle = 'rgba(243,230,211,.6)';
+  g.lineWidth = 3;
+  g.beginPath(); g.moveTo(150, 410); g.lineTo(LW - 150, 410); g.stroke();
+
+  g.font = '700 180px Georgia, serif';
+  g.letterSpacing = '4px';
+  g.fillText('EMBER', LW / 2, 610);
+  g.font = 'italic 400 110px Georgia, serif';
+  g.letterSpacing = '2px';
+  g.fillStyle = '#ffe2c2';
+  g.fillText('No. 9', LW / 2, 740);
+  g.fillStyle = CREAM;
+
+  g.font = '600 32px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '8px';
+  g.fillText('ETHIOPIA · YIRGACHEFFE', LW / 2, 840);
+
+  g.beginPath(); g.arc(LW / 2, 990, 92, 0, Math.PI * 2); g.lineWidth = 4; g.stroke();
+  g.beginPath(); g.arc(LW / 2, 990, 74, 0, Math.PI * 2); g.lineWidth = 2; g.stroke();
+  g.font = '700 46px Georgia, serif';
+  g.letterSpacing = '2px';
+  g.fillText('9', LW / 2, 1006);
+
+  g.font = 'italic 400 40px Georgia, serif';
+  g.letterSpacing = '1px';
+  g.fillText('Jasmine · Bergamot · Peach', LW / 2, 1160);
+
+  g.beginPath(); g.moveTo(150, 1200); g.lineTo(LW - 150, 1200); g.stroke();
+
+  g.font = '600 30px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '8px';
+  g.fillText('250 g WHOLE BEAN', LW / 2, 1270);
+  g.font = '500 22px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '6px';
+  g.fillText('BANKO GOTITI WASHING STATION', LW / 2, 1318);
+
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+
+function makeBackLabel() {
+  const c = document.createElement('canvas');
+  c.width = LW; c.height = LH;
+  const g = c.getContext('2d');
+  paperBase(g);
+  sealBand(g);
+  g.fillStyle = CREAM;
+  g.textAlign = 'center';
+  g.font = 'italic 400 64px Georgia, serif';
+  g.letterSpacing = '1px';
+  g.fillText('Slow fire.', LW / 2, 600);
+  g.fillText('Bright cup.', LW / 2, 690);
+  g.font = '500 24px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '6px';
+  g.fillText('93°C · 9 BAR · 27 SEC', LW / 2, 1000);
+  g.fillText('214 ALDER STREET · PORTLAND', LW / 2, 1050);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// ---------- pouch geometry ----------
+const PW = 1.5, PH = 2.1, PD = 0.5;
+const pouchGeo = new THREE.BoxGeometry(PW, PH, PD, 6, 44, 8);
+
+function shapePouch(geo) {
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const ny = (y + PH / 2) / PH;
+    const taper = 1 + 0.07 * (1 - ny);
+    x *= taper;
+    if (Math.abs(z) > PD * 0.3) {
+      const e = Math.max(0, 1 - Math.pow(x / ((PW / 2) * taper), 2));
+      const bulge = 0.14 * e * Math.sin(Math.PI * Math.min(ny * 1.05, 1));
+      z += Math.sign(z) * bulge;
+    }
+    if (ny > 0.86) {
+      const f = (ny - 0.86) / 0.14;
+      z *= 0.18 * (1 - f) + 0.08 * f;
+      if (z > 0) z += 0.03 * f;
+      y -= f * 0.07;
+    }
+    if (Math.abs(x) > PW * 0.38) {
+      x -= Math.sign(x) * 0.05 * Math.sin(Math.PI * ny);
+    }
+    x += 0.007 * Math.sin(y * 19 + z * 11);
+    z += 0.007 * Math.sin(x * 23 + y * 7);
+    p.setXYZ(i, x, y, z);
+  }
+  p.needsUpdate = true;
+  geo.computeVertexNormals();
+}
+shapePouch(pouchGeo);
+
+const frontMat = new THREE.MeshStandardMaterial({ map: makeFrontLabel(), roughness: 0.58, metalness: 0, envMapIntensity: 0.7 });
+const backMat  = new THREE.MeshStandardMaterial({ map: makeBackLabel(),  roughness: 0.6,  metalness: 0, envMapIntensity: 0.6 });
+const sideMat  = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.7, envMapIntensity: 0.5 });
+const topMat   = new THREE.MeshStandardMaterial({ color: 0x4a2a16, roughness: 0.65, envMapIntensity: 0.5 });
+const bottomMat= new THREE.MeshStandardMaterial({ color: 0x2a180c, roughness: 0.75, envMapIntensity: 0.4 });
+
+const pouch = new THREE.Mesh(pouchGeo, [sideMat, sideMat, topMat, bottomMat, frontMat, backMat]);
+const bagGroup = new THREE.Group();
+bagGroup.add(pouch);
+scene.add(bagGroup);
+
+function makeShadowTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grad.addColorStop(0, 'rgba(0,0,0,0.75)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+}
+const shadow = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.6, 0.9),
+  new THREE.MeshBasicMaterial({ map: makeShadowTexture(), transparent: true, depthWrite: false })
+);
+shadow.rotation.x = -Math.PI / 2;
+shadow.position.y = -1.3;
+scene.add(shadow);
+
+const glow = new THREE.Mesh(
+  new THREE.PlaneGeometry(14, 9),
+  new THREE.MeshBasicMaterial({
+    map: radialTexture(232, 119, 46), transparent: true, opacity: 0.14,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  })
+);
+glow.position.z = -3.5;
+scene.add(glow);
+
+// ---------- embers ----------
+const EMBERS = 140;
+const emberPos = new Float32Array(EMBERS * 3);
+const emberCol = new Float32Array(EMBERS * 3);
+const emberSpd = new Float32Array(EMBERS);
+const emberPh  = new Float32Array(EMBERS);
+for (let i = 0; i < EMBERS; i++) {
+  emberPos[i * 3]     = (Math.random() - 0.5) * 12;
+  emberPos[i * 3 + 1] = Math.random() * 8 - 4;
+  emberPos[i * 3 + 2] = Math.random() * 3 - 2.5;
+  emberSpd[i] = 0.15 + Math.random() * 0.25;
+  emberPh[i]  = Math.random() * Math.PI * 2;
+}
+const emberGeo = new THREE.BufferGeometry();
+emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
+emberGeo.setAttribute('color', new THREE.BufferAttribute(emberCol, 3));
+const embers = new THREE.Points(emberGeo, new THREE.PointsMaterial({
+  size: 0.09, map: radialTexture(255, 180, 107), vertexColors: true,
+  transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+}));
+scene.add(embers);
+
+// ---------- beans: shared breathing spread ----------
+const beanGeo = new THREE.SphereGeometry(0.16, 24, 16);
+beanGeo.scale(1, 1.35, 0.6);
+const beanMat = new THREE.MeshStandardMaterial({ color: 0x5a3418, roughness: 0.45, metalness: 0.05 });
+const beans = [];
+for (let i = 0; i < 16; i++) {
+  const m = new THREE.Mesh(beanGeo, beanMat);
+  m.scale.setScalar(0.6 + Math.random() * 0.6);
+  m.userData = {
+    a: (i / 16) * Math.PI * 2 + Math.random() * 0.3,
+    rmin: 1.9 + (Math.random() - 0.5) * 0.2,
+    rmax: 3.4 + (Math.random() - 0.5) * 0.2,
+    dv: (Math.random() - 0.5) * 0.2,
+    y: (Math.random() - 0.5) * 3.4,
+    z: (Math.random() - 0.5) * 1.8,
+    sp: 0.1 + Math.random() * 0.18,
+    rot: Math.random() * Math.PI * 2
+  };
+  scene.add(m);
+  beans.push(m);
+}
+
+// ---------- dust ----------
+const dustGeo = new THREE.BufferGeometry();
+const dustPos = new Float32Array(200 * 3);
+for (let i = 0; i < 200; i++) {
+  dustPos[i * 3]     = (Math.random() - 0.5) * 12;
+  dustPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
+  dustPos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
+}
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+  color: 0xffb36b, size: 0.03, transparent: true, opacity: 0.45, depthWrite: false
+}));
+scene.add(dust);
+
+// ---------- sizing ----------
+function resize() {
+  const w = hero.clientWidth, h = hero.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(hero);
+resize();
+
+// ---------- pointer ----------
+let px = 0, py = 0;
+window.addEventListener('pointermove', e => {
+  px = (e.clientX / innerWidth) * 2 - 1;
+  py = (e.clientY / innerHeight) * 2 - 1;
+}, { passive: true });
+
+// ---------- scenes: Ken Burns + parallax, only while on screen ----------
+// q = 0 when the scene enters from the bottom, 1 when it leaves at the top.
+// Photo zoom 1.00 -> 1.10 and vertical drift +45px -> -45px across that range.
+const scenes = [...document.querySelectorAll('.scene')];
+const sceneVisible = new Set();
+const sIO = new IntersectionObserver(entries => {
+  for (const en of entries) {
+    if (en.isIntersecting) sceneVisible.add(en.target); else sceneVisible.delete(en.target);
+  }
+}, { rootMargin: '200px 0px' });
+scenes.forEach(s => sIO.observe(s));
+
+// ---------- text reveal (text only) ----------
+const rvIO = new IntersectionObserver(entries => {
+  for (const en of entries) {
+    if (en.isIntersecting) { en.target.classList.add('in'); rvIO.unobserve(en.target); }
+  }
+}, { threshold: 0.2 });
+document.querySelectorAll('.rv').forEach(el => rvIO.observe(el));
+
+// ---------- single animation loop ----------
+const cur = { rx: 0, ry: 0 };
+const tgt = { rx: 0, ry: 0 };
+let last = performance.now();
+
+function tick(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  const t = now / 1000;
+  const sp = Math.min(window.scrollY / Math.max(hero.offsetHeight, 1), 1);
+  const wide = innerWidth > 860;
+  const xOff = wide ? 1.6 : 0;
+
+  // maisiņš
+  tgt.ry = Math.sin(t * 0.45) * 0.44 * amp + px * 0.12 * amp + sp * 0.4;
+  tgt.rx = -py * 0.08 * amp + sp * 0.12;
+  cur.ry += (tgt.ry - cur.ry) * 0.07;
+  cur.rx += (tgt.rx - cur.rx) * 0.07;
+  bagGroup.rotation.set(cur.rx, cur.ry, 0);
+  bagGroup.position.set(xOff, Math.sin(t * 0.8) * 0.05 * amp - 0.1, -sp * 1.0);
+
+  shadow.position.x = xOff;
+  shadow.material.opacity = 0.9 - 0.1 * Math.sin(t * 0.8) * amp;
+
+  glow.position.x = xOff * 0.4;
+  glow.material.opacity = 0.12 + 0.05 * Math.sin((2 * Math.PI * t) / 9) * amp;
+
+  // beans: shared spread, ~14 s cycle
+  const spread = 0.5 + 0.5 * Math.sin((2 * Math.PI * t) / 14);
+  for (const b of beans) {
+    const u = b.userData;
+    const s = Math.min(1, Math.max(0, spread + u.dv));
+    const r = u.rmin + (u.rmax - u.rmin) * s;
+    const a = u.a + t * u.sp * amp;
+    b.position.set(
+      Math.cos(a) * r + xOff,
+      u.y + Math.sin(t * 0.9 + u.rot) * 0.15 * amp - 0.2,
+      u.z + Math.sin(a) * 0.4 - sp * 0.8
+    );
+    b.rotation.set(t * 0.5 * amp + u.rot, t * 0.3 * amp, u.rot);
+  }
+
+  // embers
+  for (let i = 0; i < EMBERS; i++) {
+    let y = emberPos[i * 3 + 1] + emberSpd[i] * dt * amp;
+    let x = emberPos[i * 3] + Math.sin(t * 0.4 + emberPh[i]) * 0.0015 * amp;
+    if (y > 4) { y = -4; x = (Math.random() - 0.5) * 12; }
+    emberPos[i * 3] = x;
+    emberPos[i * 3 + 1] = y;
+    const life = Math.sin(Math.PI * (y + 4) / 8);
+    const b = Math.max(0, life) * (0.7 + 0.3 * Math.sin(t * 2 + emberPh[i]));
+    emberCol[i * 3]     = b;
+    emberCol[i * 3 + 1] = b * 0.5;
+    emberCol[i * 3 + 2] = b * 0.18;
+  }
+  emberGeo.attributes.position.needsUpdate = true;
+  emberGeo.attributes.color.needsUpdate = true;
+  dust.rotation.y = t * 0.02 * amp;
+
+  // scenes: read all rects first, then write transforms
+  if (!reduce && sceneVisible.size) {
+    const reads = [];
+    for (const s of sceneVisible) {
+      const bg = s.querySelector('.bg');
+      if (bg) reads.push([bg, s.getBoundingClientRect()]);
+    }
+    for (const [bg, r] of reads) {
+      const q = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      const s = 1.0 + 0.1 * q;
+      const y = (0.5 - q) * 90;
+      bg.style.transform = `translate3d(0,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+    }
+  }
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
