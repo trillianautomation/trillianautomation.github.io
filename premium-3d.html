@@ -219,6 +219,7 @@
     <article class="card reveal">
       <div class="pimg">
         <img src="https://trillianautomation.github.io/img/ember/bag-ember.webp" alt="Ember No. 9 bag" onerror="this.remove()">
+        <div class="ph">EMBER No. 9</div>
       </div>
       <div class="cbody">
         <div class="origin">Ethiopia · Yirgacheffe</div>
@@ -232,6 +233,7 @@
     <article class="card reveal">
       <div class="pimg">
         <img src="https://trillianautomation.github.io/img/ember/bag-oak.webp" alt="Oak & Smoke bag" onerror="this.remove()">
+        <div class="ph">OAK &amp; SMOKE</div>
       </div>
       <div class="cbody">
         <div class="origin">Brazil · Cerrado</div>
@@ -245,6 +247,7 @@
     <article class="card reveal">
       <div class="pimg">
         <img src="https://trillianautomation.github.io/img/ember/bag-first.webp" alt="First Light bag" onerror="this.remove()">
+        <div class="ph">FIRST LIGHT</div>
       </div>
       <div class="cbody">
         <div class="origin">Colombia · Huila</div>
@@ -274,9 +277,6 @@
       <p>Each lot is roasted in a small drum, stopped by ear and by eye, then rested for days.</p>
       <div class="batch">Batch No. 214 · Drum at 204°C</div>
     </div>
-    <figure class="reveal">
-      <img src="https://trillianautomation.github.io/img/ember/drum.webp" alt="Inside the vintage roasting drum">
-    </figure>
   </div>
 </section>
 
@@ -308,7 +308,7 @@
 
 <script type="module">
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // ---------- setup ----------
 const hero = document.getElementById('hero');
@@ -319,95 +319,242 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true 
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = 1.05;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-camera.position.set(0, 0, 7.4);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+camera.position.set(0, 0.1, 7.6);
 
-scene.add(new THREE.AmbientLight(0x3a2a20, 0.9));
-const key = new THREE.DirectionalLight(0xffb36b, 2.4);
-key.position.set(3, 4, 5);
+// studio environment: soft reflections on matte packaging
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const key = new THREE.DirectionalLight(0xffe0c0, 1.6);
+key.position.set(2.5, 4, 5);
 scene.add(key);
-const rim = new THREE.DirectionalLight(0xe8772e, 1.6);
-rim.position.set(-4, 1, -3);
+const rim = new THREE.DirectionalLight(0xe8772e, 1.0);
+rim.position.set(-4, 1.5, -3);
 scene.add(rim);
 
-// ---------- fallback label texture (used until the real photo loads) ----------
-function fallbackLabel() {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 680;
-  const g = c.getContext('2d');
-  const grad = g.createLinearGradient(0, 0, 0, c.height);
-  grad.addColorStop(0, '#e8772e');
-  grad.addColorStop(1, '#8a3d14');
+// ---------- printed label (drawn on canvas; no photo in the front face) ----------
+const LW = 1024, LH = 1434;           // matches the pouch proportions (1.5 : 2.1)
+const RUST = '#b4551d';
+const CREAM = '#f3e6d3';
+
+function paperBase(g) {
+  const grad = g.createLinearGradient(0, 0, 0, LH);
+  grad.addColorStop(0, '#c25f25');
+  grad.addColorStop(0.55, RUST);
+  grad.addColorStop(1, '#8f3f15');
   g.fillStyle = grad;
-  g.fillRect(0, 0, c.width, c.height);
-  g.fillStyle = '#0d0a08';
+  g.fillRect(0, 0, LW, LH);
+  // matte paper grain
+  for (let i = 0; i < 12000; i++) {
+    g.fillStyle = `rgba(255,225,190,${Math.random() * 0.03})`;
+    g.fillRect(Math.random() * LW, Math.random() * LH, 2, 2);
+  }
+}
+
+function sealBand(g) {
+  // heat-seal strip at the top: darker, with crimp ridges
+  g.fillStyle = '#7a3414';
+  g.fillRect(0, 0, LW, 200);
+  for (let x = 0; x < LW; x += 16) {
+    g.fillStyle = 'rgba(0,0,0,.2)';
+    g.fillRect(x, 0, 7, 200);
+  }
+}
+
+function makeFrontLabel() {
+  const c = document.createElement('canvas');
+  c.width = LW; c.height = LH;
+  const g = c.getContext('2d');
+  paperBase(g);
+  sealBand(g);
+
+  g.fillStyle = CREAM;
   g.textAlign = 'center';
-  g.font = 'bold 96px Georgia, serif';
-  g.fillText('EMBER', c.width / 2, 300);
-  g.fillText('& OAK', c.width / 2, 410);
-  g.font = '28px Helvetica, Arial, sans-serif';
+  g.textBaseline = 'alphabetic';
+
+  g.font = '600 50px Georgia, serif';
+  g.letterSpacing = '12px';
+  g.fillText('EMBER & OAK', LW / 2, 320);
+  g.font = '500 24px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '10px';
+  g.fillText('ROASTERS', LW / 2, 366);
+
+  g.strokeStyle = 'rgba(243,230,211,.6)';
+  g.lineWidth = 3;
+  g.beginPath(); g.moveTo(150, 410); g.lineTo(LW - 150, 410); g.stroke();
+
+  g.font = '700 180px Georgia, serif';
+  g.letterSpacing = '4px';
+  g.fillText('EMBER', LW / 2, 610);
+  g.font = 'italic 400 110px Georgia, serif';
+  g.letterSpacing = '2px';
+  g.fillStyle = '#ffe2c2';
+  g.fillText('No. 9', LW / 2, 740);
+  g.fillStyle = CREAM;
+
+  g.font = '600 32px Helvetica, Arial, sans-serif';
   g.letterSpacing = '8px';
-  g.fillText('ROASTERS', c.width / 2, 490);
+  g.fillText('ETHIOPIA · YIRGACHEFFE', LW / 2, 840);
+
+  // emblem
+  g.beginPath(); g.arc(LW / 2, 990, 92, 0, Math.PI * 2); g.lineWidth = 4; g.stroke();
+  g.beginPath(); g.arc(LW / 2, 990, 74, 0, Math.PI * 2); g.lineWidth = 2; g.stroke();
+  g.font = '700 46px Georgia, serif';
+  g.letterSpacing = '2px';
+  g.fillText('9', LW / 2, 1006);
+
+  g.font = 'italic 400 40px Georgia, serif';
+  g.letterSpacing = '1px';
+  g.fillText('Jasmine · Bergamot · Peach', LW / 2, 1160);
+
+  g.beginPath(); g.moveTo(150, 1200); g.lineTo(LW - 150, 1200); g.stroke();
+
+  g.font = '600 30px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '8px';
+  g.fillText('250 g WHOLE BEAN', LW / 2, 1270);
+  g.font = '500 22px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '6px';
+  g.fillText('BANKO GOTITI WASHING STATION', LW / 2, 1318);
+
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+
+function makeBackLabel() {
+  const c = document.createElement('canvas');
+  c.width = LW; c.height = LH;
+  const g = c.getContext('2d');
+  paperBase(g);
+  sealBand(g);
+  g.fillStyle = CREAM;
+  g.textAlign = 'center';
+  g.font = 'italic 400 64px Georgia, serif';
+  g.letterSpacing = '1px';
+  g.fillText('Slow fire.', LW / 2, 600);
+  g.fillText('Bright cup.', LW / 2, 690);
+  g.font = '500 24px Helvetica, Arial, sans-serif';
+  g.letterSpacing = '6px';
+  g.fillText('93°C · 9 BAR · 27 SEC', LW / 2, 1000);
+  g.fillText('214 ALDER STREET · PORTLAND', LW / 2, 1050);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
 
-// ---------- bag ----------
-const frontMat = new THREE.MeshStandardMaterial({ map: fallbackLabel(), roughness: 0.55, metalness: 0 });
-const sideMat  = new THREE.MeshStandardMaterial({ color: 0x7a3f1e, roughness: 0.7 });
-const topMat   = new THREE.MeshStandardMaterial({ color: 0x6e3a1c, roughness: 0.8 });
-const backMat  = new THREE.MeshStandardMaterial({ color: 0x5f3319, roughness: 0.8 });
+// ---------- pouch geometry: box topology, shaped into a stand-up bag ----------
+const PW = 1.5, PH = 2.1, PD = 0.5;
+const pouchGeo = new THREE.BoxGeometry(PW, PH, PD, 6, 44, 8);
 
-// Material order matches BoxGeometry groups: +x, -x, +y, -y, +z (front), -z (back)
-const bagGeo = new RoundedBoxGeometry(1.5, 2.0, 0.62, 4, 0.1);
-const bag = new THREE.Mesh(bagGeo, [sideMat, sideMat, topMat, topMat, frontMat, backMat]);
+function shapePouch(geo) {
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const ny = (y + PH / 2) / PH;                 // 0 bottom .. 1 top
+
+    // wider at the base, like a stand-up pouch
+    const taper = 1 + 0.07 * (1 - ny);
+    x *= taper;
+
+    // pillow bulge on the front and back panels
+    if (Math.abs(z) > PD * 0.3) {
+      const e = Math.max(0, 1 - Math.pow(x / ((PW / 2) * taper), 2));
+      const bulge = 0.14 * e * Math.sin(Math.PI * Math.min(ny * 1.05, 1));
+      z += Math.sign(z) * bulge;
+    }
+
+    // top heat seal: flatten the top band and fold it forward
+    if (ny > 0.86) {
+      const f = (ny - 0.86) / 0.14;               // 0..1 across the seal
+      z *= 0.18 * (1 - f) + 0.08 * f;
+      if (z > 0) z += 0.03 * f;
+      y -= f * 0.07;
+    }
+
+    // side gussets: pull the side walls inward at mid-height
+    if (Math.abs(x) > PW * 0.38) {
+      x -= Math.sign(x) * 0.05 * Math.sin(Math.PI * ny);
+    }
+
+    // small wrinkles so the material does not read as plastic
+    x += 0.007 * Math.sin(y * 19 + z * 11);
+    z += 0.007 * Math.sin(x * 23 + y * 7);
+
+    p.setXYZ(i, x, y, z);
+  }
+  p.needsUpdate = true;
+  geo.computeVertexNormals();
+}
+shapePouch(pouchGeo);
+
+// Face order of BoxGeometry: +x, -x, +y, -y, +z (front), -z (back)
+const frontMat = new THREE.MeshStandardMaterial({ map: makeFrontLabel(), roughness: 0.58, metalness: 0, envMapIntensity: 0.7 });
+const backMat  = new THREE.MeshStandardMaterial({ map: makeBackLabel(),  roughness: 0.6,  metalness: 0, envMapIntensity: 0.6 });
+const sideMat  = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.7, envMapIntensity: 0.5 });
+const topMat   = new THREE.MeshStandardMaterial({ color: 0x4a2a16, roughness: 0.65, envMapIntensity: 0.5 });
+const bottomMat= new THREE.MeshStandardMaterial({ color: 0x2a180c, roughness: 0.75, envMapIntensity: 0.4 });
+
+const pouch = new THREE.Mesh(pouchGeo, [sideMat, sideMat, topMat, bottomMat, frontMat, backMat]);
 const bagGroup = new THREE.Group();
-bagGroup.add(bag);
+bagGroup.add(pouch);
 scene.add(bagGroup);
 
-new THREE.TextureLoader().load(
-  'https://trillianautomation.github.io/img/ember/bag-ember.webp',
-  tex => { tex.colorSpace = THREE.SRGBColorSpace; frontMat.map = tex; frontMat.needsUpdate = true; },
-  undefined,
-  () => { /* photo unavailable: keep the drawn label */ }
+// soft contact shadow under the pouch
+function makeShadowTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grad.addColorStop(0, 'rgba(0,0,0,0.75)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+}
+const shadow = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.6, 0.9),
+  new THREE.MeshBasicMaterial({ map: makeShadowTexture(), transparent: true, depthWrite: false })
 );
+shadow.rotation.x = -Math.PI / 2;
+shadow.position.y = -1.3;
+scene.add(shadow);
 
 // ---------- floating beans ----------
 const beanGeo = new THREE.SphereGeometry(0.16, 24, 16);
 beanGeo.scale(1, 1.35, 0.6);
 const beanMat = new THREE.MeshStandardMaterial({ color: 0x5a3418, roughness: 0.45, metalness: 0.05 });
 const beans = [];
-for (let i = 0; i < 18; i++) {
+for (let i = 0; i < 16; i++) {
   const m = new THREE.Mesh(beanGeo, beanMat);
-  const s = 0.6 + Math.random() * 0.6;
-  m.scale.setScalar(s);
+  m.scale.setScalar(0.6 + Math.random() * 0.6);
   m.userData = {
-    a: (i / 18) * Math.PI * 2 + Math.random() * 0.3,
-    r: 2.5 + Math.random() * 0.9,
+    a: (i / 16) * Math.PI * 2 + Math.random() * 0.3,
+    r: 2.6 + Math.random() * 0.9,
     y: (Math.random() - 0.5) * 3.4,
     z: (Math.random() - 0.5) * 1.8,
-    sp: 0.12 + Math.random() * 0.2,
+    sp: 0.1 + Math.random() * 0.18,
     rot: Math.random() * Math.PI * 2
   };
   scene.add(m);
   beans.push(m);
 }
 
-// ---------- dust particles ----------
+// ---------- dust ----------
 const dustGeo = new THREE.BufferGeometry();
-const dustPos = new Float32Array(220 * 3);
-for (let i = 0; i < 220; i++) {
+const dustPos = new Float32Array(200 * 3);
+for (let i = 0; i < 200; i++) {
   dustPos[i * 3]     = (Math.random() - 0.5) * 12;
   dustPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
   dustPos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
 }
 dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
 const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-  color: 0xffb36b, size: 0.03, transparent: true, opacity: 0.5, depthWrite: false
+  color: 0xffb36b, size: 0.03, transparent: true, opacity: 0.45, depthWrite: false
 }));
 scene.add(dust);
 
@@ -436,24 +583,28 @@ const amp = reduce ? 0 : 1;
 function tick(now) {
   const t = now / 1000;
   const sp = Math.min(window.scrollY / Math.max(hero.offsetHeight, 1), 1); // 0..1 through hero
-
-  // targets: slow idle spin + pointer tilt + scroll turn
-  tgt.ry = px * 0.5 * amp + Math.sin(t * 0.35) * 0.45 * amp + sp * 0.6;
-  tgt.rx = -py * 0.3 * amp + sp * 0.3;
-
-  // smoothing (lerp) — keeps motion gentle, no jitter
-  cur.ry += (tgt.ry - cur.ry) * 0.06;
-  cur.rx += (tgt.rx - cur.rx) * 0.06;
-
   const wide = innerWidth > 860;
+  const xOff = wide ? 1.6 : 0;
+
+  // gentle ±25° sway keeps the front label facing the viewer; pointer adds a small nudge
+  tgt.ry = Math.sin(t * 0.45) * 0.44 * amp + px * 0.12 * amp + sp * 0.4;
+  tgt.rx = -py * 0.08 * amp + sp * 0.12;
+
+  // lerp smoothing: one value per frame, no jitter
+  cur.ry += (tgt.ry - cur.ry) * 0.07;
+  cur.rx += (tgt.rx - cur.rx) * 0.07;
+
   bagGroup.rotation.set(cur.rx, cur.ry, 0);
-  bagGroup.position.set(wide ? 1.6 : 0, Math.sin(t * 0.8) * 0.08 * amp - 0.2, -sp * 1.2);
+  bagGroup.position.set(xOff, Math.sin(t * 0.8) * 0.05 * amp - 0.1, -sp * 1.0);
+
+  shadow.position.x = xOff;
+  shadow.material.opacity = 0.9 - 0.1 * Math.sin(t * 0.8) * amp;
 
   for (const b of beans) {
     const u = b.userData;
     const a = u.a + t * u.sp * amp;
     b.position.set(
-      Math.cos(a) * u.r + (wide ? 1.6 : 0),
+      Math.cos(a) * u.r + xOff,
       u.y + Math.sin(t * 0.9 + u.rot) * 0.15 * amp - 0.2,
       u.z + Math.sin(a) * 0.4 - sp * 0.8
     );
@@ -467,7 +618,7 @@ function tick(now) {
 }
 requestAnimationFrame(tick);
 
-// ---------- scroll reveal (applies only to text and cards, never to the canvas) ----------
+// ---------- scroll reveal (text and cards only, never the canvas) ----------
 const io = new IntersectionObserver(entries => {
   for (const en of entries) {
     if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); }
