@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parel Denta — zobārstniecība Salaspilī un Ogrē</title>
+<meta name="description" content="Zobārstniecības klīnika Parel Denta — Salaspilī (Miera iela 24B) un Ogrē (Skolas iela 16). Higiēna, terapija, endodontija, ķirurģija, implantoloģija un protezēšana visai ģimenei.">
+<style>
+  :root{
+    --ink:#243330;
+    --ink-soft:#4d625c;
+    --teal:#17705c;
+    --teal-dark:#0e4f40;
+    --teal-soft:#e7f2ee;
+    --accent:#cf8a3a;
+    --accent-soft:#faf0e1;
+    --bg:#fbfaf7;
+    --card:#ffffff;
+    --line:#dbe7e1;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;font-size:16.5px;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header{
+    position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:44px;height:44px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:21px;font-weight:700;letter-spacing:.5px;
+  }
+  .brand-name{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;line-height:1.15}
+  .brand-sub{font-size:12.5px;color:var(--ink-soft);letter-spacing:.4px;text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;align-items:center;font-size:15.5px}
+  .nav-links a{color:var(--ink)}
+  .btn{
+    display:inline-block;background:var(--teal);color:#fff !important;
+    padding:11px 22px;border-radius:10px;font-weight:600;font-size:15.5px;
+    border:1px solid var(--teal);transition:background .15s ease;
+  }
+  .btn:hover{background:var(--teal-dark);text-decoration:none}
+  .btn-gold{background:var(--accent);border-color:var(--accent);color:#fff !important}
+  .btn-gold:hover{background:#b57730}
+  .btn-ghost{background:transparent;color:var(--teal) !important}
+  .btn-ghost:hover{background:var(--teal-soft)}
+  .hero{
+    background:
+      radial-gradient(900px 420px at 85% -60px, rgba(207,138,58,.20), transparent 60%),
+      linear-gradient(160deg,#0e4f40 0%, #17705c 58%, #228a70 100%);
+    color:#edf5f1;
+  }
+  .hero-inner{padding:74px 0 66px;max-width:760px}
+  .hero .kicker{
+    display:inline-block;font-size:13.5px;letter-spacing:1.6px;text-transform:uppercase;
+    color:#f3cd97;border:1px solid rgba(243,205,151,.45);border-radius:999px;padding:5px 14px;margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;
+    font-size:clamp(32px,5.2vw,50px);line-height:1.14;margin-bottom:18px;color:#fff;
+  }
+  .hero h1 em{font-style:normal;color:#f3cd97}
+  .hero p.lead{font-size:19px;color:#d8eae2;max-width:640px;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+  .hero-badges{display:flex;gap:12px;flex-wrap:wrap}
+  .badge{
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
+    border-radius:10px;padding:10px 16px;font-size:14.5px;color:#edf5f1;
+  }
+  .badge strong{color:#fff}
+  section{padding:68px 0}
+  .sec-head{max-width:680px;margin-bottom:38px}
+  .sec-head .tag{
+    font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);
+    font-weight:700;margin-bottom:10px;
+  }
+  .sec-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.6vw,36px);line-height:1.2;margin-bottom:12px}
+  .sec-head p{color:var(--ink-soft)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 24px;transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover{box-shadow:0 10px 28px rgba(23,112,92,.10);transform:translateY(-2px)}
+  .card .ico{
+    width:46px;height:46px;border-radius:11px;background:var(--teal-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .card .ico svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18.5px;margin-bottom:8px}
+  .card p{font-size:15.5px;color:var(--ink-soft)}
+  .why{background:var(--teal-soft)}
+  .why-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 34px}
+  .why-item{display:flex;gap:14px;align-items:flex-start}
+  .why-item .num{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+    background:var(--teal);color:#fff;font-weight:700;font-size:15px;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .why-item h3{font-size:17.5px;margin-bottom:3px}
+  .why-item p{font-size:15.5px;color:var(--ink-soft)}
+  .photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 12px 30px rgba(23,112,92,.10);background:var(--teal-soft)}
+  .photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .about-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:42px;align-items:center}
+  .photo-square{aspect-ratio:1/1;max-width:400px}
+  .about-text .tag{
+    font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);
+    font-weight:700;margin-bottom:10px;
+  }
+  .about-text h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.6vw,36px);line-height:1.2;margin-bottom:14px}
+  .about-text p{color:var(--ink-soft);margin-bottom:12px}
+  .about-text p strong{color:var(--ink)}
+  .person{
+    display:flex;gap:28px;align-items:center;margin-top:34px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  }
+  .photo-portrait{width:170px;flex:0 0 auto;aspect-ratio:1/1}
+  .person .role{
+    color:var(--accent);font-weight:700;font-size:13.5px;
+    letter-spacing:1.4px;text-transform:uppercase;margin-bottom:8px;
+  }
+  .person h3{font-family:Georgia,serif;font-size:23px;margin-bottom:8px}
+  .person p{color:var(--ink-soft);font-size:15.5px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{border-left:3px solid var(--accent);padding:4px 0 4px 20px}
+  .step .s-num{font-family:Georgia,serif;font-size:30px;color:var(--accent);line-height:1}
+  .step h3{font-size:17.5px;margin:8px 0 5px}
+  .step p{font-size:15.5px;color:var(--ink-soft)}
+  .contact{background:#fff;border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .c-row{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+  .c-row .ico{
+    width:40px;height:40px;flex:0 0 auto;border-radius:10px;background:var(--teal-soft);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .c-row .ico svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .c-row h4{font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-soft);margin-bottom:2px}
+  .c-row p{font-size:16.5px}
+  form{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  form h3{font-family:Georgia,serif;font-size:21px;margin-bottom:6px}
+  form p.hint{font-size:14.5px;color:var(--ink-soft);margin-bottom:18px}
+  label{display:block;font-size:14.5px;font-weight:600;margin:14px 0 6px}
+  input,textarea{
+    width:100%;padding:12px 14px;border:1px solid #c6d4cc;border-radius:9px;
+    font:inherit;font-size:15.5px;background:#fff;color:var(--ink);
+  }
+  input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  textarea{resize:vertical;min-height:96px}
+  form .btn{width:100%;margin-top:20px;cursor:pointer;font:inherit}
+  .form-note{display:none;margin-top:14px;background:var(--accent-soft);border:1px solid #ead9ae;
+    border-radius:9px;padding:12px 14px;font-size:14.5px}
+  footer{background:var(--teal-dark);color:#cfe0d8;padding:34px 0;font-size:14.5px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  footer a{color:#f3cd97}
+  .sketch-mark{opacity:.75;font-size:13px}
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .nav-links a:not(.btn){display:none}
+  }
+  @media (max-width:560px){
+    .grid,.why-list{grid-template-columns:1fr}
+    .hero-inner{padding:52px 0 48px}
+    section{padding:50px 0}
+    .person{flex-direction:column;align-items:flex-start}
+    .photo-portrait{width:150px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="brand-mark">PD</div>
+      <div>
+        <div class="brand-name">Parel Denta</div>
+        <div class="brand-sub">Zobārstniecība · Salaspils un Ogre</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#par-mums">Par mums</a>
+      <a href="#pakalpojumi">Pakalpojumi</a>
+      <a href="#kapec-mes">Kāpēc mēs</a>
+      <a href="#kontakti">Kontakti</a>
+      <a class="btn" href="#kontakti">Pieteikties vizītei</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-inner">
+    <span class="kicker">Salaspils · Ogre</span>
+    <h1>Zobārstniecība visai ģimenei <em>Salaspilī un Ogrē</em></h1>
+    <p class="lead">Mūsu mērķis ir sniegt zobārstniecības pakalpojumus, savlaicīgi veikt profilaktisko ārstēšanu, izmantojot jaunākās tehnoloģijas un individuālu pieeju katram pacientam patīkamā un mājīgā atmosfērā.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#kontakti">Pieteikties vizītei</a>
+      <a class="btn btn-ghost" href="#pakalpojumi" style="color:#fff !important;border-color:rgba(255,255,255,.5)">Skatīt pakalpojumus</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">Klīnika atvērta <strong>jau 10 gadus</strong></div>
+      <div class="badge"><strong>Divas filiāles</strong> — Salaspils un Ogre</div>
+      <div class="badge">Darba laiks <strong>8.00–18.00</strong> arī sestdienās</div>
+    </div>
+  </div>
+</div>
+
+<section id="par-mums">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="photo photo-square">
+        <img src="parel-olga.jpg" alt="Olga Arone — Parel Denta zobārste">
+      </div>
+      <div class="about-text">
+        <div class="tag">Par mums</div>
+        <h2>Kvalitāte, uzticība un rūpes</h2>
+        <p>Zobārstniecības klīnika <strong>“Parel denta” ir atvērta jau 10 gadus</strong>. Mēs darām savu darbu ar kvalitāti pirmajā vietā — mūsu klienti mums uzticas un vēlas atgriezties.</p>
+        <p>Klīnikā strādā <strong>pieredzes bagāti, sertificēti zobārsti</strong>, kuri piedāvā gan augstas kvalitātes zobu ārstēšanu, gan mutes dobuma estētikas procedūras. Personāls rūpējas, lai katrs pacients justos komfortabli un sasniegtu vēlamos rezultātus.</p>
+        <p>Zobārste <strong>Olga Arone</strong> pieņem pirmdienās un ceturtdienās.</p>
+      </div>
+    </div>
+    <div class="person">
+      <div class="photo photo-portrait">
+        <img src="parel-myroslav.jpg" alt="Myroslav Skydan — zobārsts, ķirurgs, implantologs">
+      </div>
+      <div>
+        <div class="role">Zobārsts · Ķirurgs · Implantologs</div>
+        <h3>Myroslav Skydan</h3>
+        <p>Zobārsts, ķirurgs un implantologs — veic zobu aizvietošanu ar implantiem un ķirurģiskās procedūras abās klīnikas filiālēs.</p>
+      </div>
+    </div>
+    <div class="person">
+      <div class="photo photo-portrait">
+        <img src="parel-marina.jpg" alt="Marina Pastare — higiēniste">
+      </div>
+      <div>
+        <div class="role">Higiēniste</div>
+        <h3>Marina Pastare</h3>
+        <p>Higiēniste — atstājiet savu mutes higiēnu mūsu rokās: profesionāla tīrīšana ar ultraskaņas aparātu un sodas strūklu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pakalpojumi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Pakalpojumi</div>
+      <h2>Ko mēs piedāvājam</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M21 20H3"/></svg></div>
+        <h3>Higiēna</h3>
+        <p>Skaists smaids ar tīriem zobiem ir pirmā cilvēka vizītkarte. Piedāvājam mutes dobuma higiēnu ar ultraskaņas aparātu un sodas strūklu.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+        <h3>Terapija</h3>
+        <p>Terapeitiskā ārstēšana palīdz laicīgi izvairīties no zobu tālākas bojāšanās un endodontiskās ārstēšanas. Atjauno estētisko izskatu un zobu funkcijas.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Endodontija</h3>
+        <p>Ja zoba bojājums ir radies pārāk liels, veiksim zoba kanālu ārstēšanu pēc visiem standartiem ar labiem rezultātiem, veiksim arī kanālu pārārstēšanu.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Ķirurģija</h3>
+        <p>Veicam jebkuras sarežģītības pakāpes zobu ekstrakcijas. Brūces tiek rūpīgi apstrādātas — medikamenti, šuves u.c.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
+        <h3>Implantoloģija</h3>
+        <p>Izmantojot jaunākās tehnoloģijas, piedāvājam kvalitatīvu zobu aizvietošanu ar pasaulē atzītiem un kvalitatīviem ICX implantiem.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg></div>
+        <h3>Zobu protezēšana</h3>
+        <p>Ar protezēšanu panākam estētisku un pilnvērtīgu sakodienu: metālkeramikas un cirkonija kroņi, venīri, tiltveida un izņemamās protēzes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="kapec-mes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Kāpēc mēs</div>
+      <h2>Kāpēc izvēlēties tieši mūs</h2>
+    </div>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="num">1</div>
+        <div>
+          <h3>Kvalitāte</h3>
+          <p>Daram mūsu darbu ar kvalitāti pirmajā vietā.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">2</div>
+        <div>
+          <h3>Uzticība</h3>
+          <p>Mūsu klienti mums uzticas un vēlas atgriezties pie mums.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">3</div>
+        <div>
+          <h3>Rūpes</h3>
+          <p>Mēs rūpējamies par mūsu klientu labsajūtu — katrs pacients jūtas komfortabli.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">4</div>
+        <div>
+          <h3>Pieredzējusi komanda</h3>
+          <p>Klīnikā strādā pieredzes bagāti, sertificēti zobārsti un higiēniste.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Pieraksts</div>
+      <h2>Kā pieteikties konsultācijai</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="s-num">01</div>
+        <h3>Sazinieties ar mums</h3>
+        <p>Pats labākais veids ir telefoniski — Salaspilī +371 25719164, Ogrē +371 27796864. Varat rakstīt arī e-pastu.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">02</div>
+        <h3>Izvēlieties filiāli un laiku</h3>
+        <p>Vizīte vienā no mūsu filiālēm — Salaspilī vai Ogrē. Gaidīšana uz pierakstu vidēji līdz divām nedēļām.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">03</div>
+        <h3>Vizīte klīnikā</h3>
+        <p>Strādājam arī katru pāra datuma sestdienu — ērti tiem, kas darba dienās nevar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakti">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Kontakti</div>
+      <h2>Ja vēlies sazināties ar mums</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div>
+            <h4>Salaspils</h4>
+            <p>Miera iela 24B, Salaspils<br>Tālr. +371 25719164</p>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div>
+            <h4>Ogre</h4>
+            <p>Skolas iela 16, Ogre<br>Tālr. +371 27796864</p>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div>
+            <h4>E-pasts</h4>
+            <p><a href="mailto:info@pareldenta.lv">info@pareldenta.lv</a></p>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div>
+            <h4>Darba laiks</h4>
+            <p>8.00–18.00, pirmdiena–sestdiena</p>
+          </div>
+        </div>
+      </div>
+      <form id="contact-form" novalidate>
+        <h3>Pieteikties vizītei</h3>
+        <p class="hint">Aizpildiet formu, un mēs sazināsimies ar Jums, lai vienotos par vizītes laiku.</p>
+        <label for="f-name">Vārds, uzvārds</label>
+        <input id="f-name" type="text" name="name" autocomplete="name" placeholder="Jūsu vārds">
+        <label for="f-contact">E-pasts vai tālrunis</label>
+        <input id="f-contact" type="text" name="contact" placeholder="kā ar Jums sazināties">
+        <label for="f-msg">Ziņojums</label>
+        <textarea id="f-msg" name="message" placeholder="Pastāstiet īsi, kāds pakalpojums Jums nepieciešams"></textarea>
+        <button class="btn" type="submit">Nosūtīt pieteikumu</button>
+        <div class="form-note" id="form-note">Šī ir mājaslapas skice — forma pagaidām neko nesūta. Īstajā versijā pieteikums nonāks klīnikas e-pastā.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      SIA "Parel denta" · Reģ. Nr. 40103630899 · Salaspils un Ogre<br>
+      <a href="https://pareldenta.lv">www.pareldenta.lv</a> · <a href="mailto:info@pareldenta.lv">info@pareldenta.lv</a>
+    </div>
+    <div class="sketch-mark">Skice — sagatavoja TRILLIAN</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('form-note').style.display = 'block';
+  });
+</script>
+</body>
+</html>

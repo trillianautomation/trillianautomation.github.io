@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIA Grāmatvedības nams — kvalitatīva grāmatvedība saviem klientiem</title>
+<meta name="description" content="SIA Grāmatvedības nams kopš 2005. gada sniedz grāmatvedības pakalpojumus maziem un vidējiem uzņēmumiem: grāmatvedības uzskaite, PVN deklarācijas ES uzņēmumiem, gada pārskati, finanšu atskaites un analīze, nodokļu konsultācijas. VID licence, civiltiesiskā apdrošināšana.">
+<style>
+  :root{
+    --ink:#26313d;
+    --ink-soft:#50606e;
+    --teal:#274b73;
+    --teal-dark:#18324f;
+    --teal-soft:#e9eff5;
+    --accent:#b98a2f;
+    --accent-soft:#f7efdb;
+    --bg:#fbfaf7;
+    --card:#ffffff;
+    --line:#dde4ea;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;font-size:16.5px;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header{
+    position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:44px;height:44px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:21px;font-weight:700;letter-spacing:.5px;
+  }
+  .brand-name{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;line-height:1.15}
+  .brand-sub{font-size:12.5px;color:var(--ink-soft);letter-spacing:.4px;text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;align-items:center;font-size:15.5px}
+  .nav-links a{color:var(--ink)}
+  .btn{
+    display:inline-block;background:var(--teal);color:#fff !important;
+    padding:11px 22px;border-radius:10px;font-weight:600;font-size:15.5px;
+    border:1px solid var(--teal);transition:background .15s ease;
+  }
+  .btn:hover{background:var(--teal-dark);text-decoration:none}
+  .btn-gold{background:var(--accent);border-color:var(--accent);color:#fff !important}
+  .btn-gold:hover{background:#a2792a}
+  .btn-ghost{background:transparent;color:var(--teal) !important}
+  .btn-ghost:hover{background:var(--teal-soft)}
+  .hero{
+    background:
+      radial-gradient(900px 420px at 85% -60px, rgba(185,138,47,.22), transparent 60%),
+      linear-gradient(160deg,#18324f 0%, #274b73 58%, #35608f 100%);
+    color:#eef3f8;
+  }
+  .hero-inner{padding:74px 0 66px;max-width:760px}
+  .hero .kicker{
+    display:inline-block;font-size:13.5px;letter-spacing:1.6px;text-transform:uppercase;
+    color:#ecd28e;border:1px solid rgba(236,210,142,.45);border-radius:999px;padding:5px 14px;margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;
+    font-size:clamp(32px,5.2vw,50px);line-height:1.14;margin-bottom:18px;color:#fff;
+  }
+  .hero h1 em{font-style:normal;color:#ecd28e}
+  .hero p.lead{font-size:19px;color:#d8e3ee;max-width:640px;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+  .hero-badges{display:flex;gap:12px;flex-wrap:wrap}
+  .badge{
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
+    border-radius:10px;padding:10px 16px;font-size:14.5px;color:#eef3f8;
+  }
+  .badge strong{color:#fff}
+  section{padding:68px 0}
+  .sec-head{max-width:680px;margin-bottom:38px}
+  .sec-head .tag{
+    font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);
+    font-weight:700;margin-bottom:10px;
+  }
+  .sec-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.6vw,36px);line-height:1.2;margin-bottom:12px}
+  .sec-head p{color:var(--ink-soft)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 24px;transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover{box-shadow:0 10px 28px rgba(39,75,115,.10);transform:translateY(-2px)}
+  .card .ico{
+    width:46px;height:46px;border-radius:11px;background:var(--teal-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .card .ico svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18.5px;margin-bottom:8px}
+  .card p{font-size:15.5px;color:var(--ink-soft)}
+  .why{background:var(--teal-soft)}
+  .why-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 34px}
+  .why-item{display:flex;gap:14px;align-items:flex-start}
+  .why-item .num{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+    background:var(--teal);color:#fff;font-weight:700;font-size:15px;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .why-item h3{font-size:17.5px;margin-bottom:3px}
+  .why-item p{font-size:15.5px;color:var(--ink-soft)}
+  .photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 12px 30px rgba(39,75,115,.10);background:var(--teal-soft)}
+  .photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:42px;align-items:center}
+  .photo-team{aspect-ratio:3/2}
+  .photo-side{aspect-ratio:4/5}
+  .about-text .tag{
+    font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);
+    font-weight:700;margin-bottom:10px;
+  }
+  .about-text h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.6vw,36px);line-height:1.2;margin-bottom:14px}
+  .about-text p{color:var(--ink-soft);margin-bottom:12px}
+  .about-text p strong{color:var(--ink)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{border-left:3px solid var(--accent);padding:4px 0 4px 20px}
+  .step .s-num{font-family:Georgia,serif;font-size:30px;color:var(--accent);line-height:1}
+  .step h3{font-size:17.5px;margin:8px 0 5px}
+  .step p{font-size:15.5px;color:var(--ink-soft)}
+  .contact{background:#fff;border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .c-row{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+  .c-row .ico{
+    width:40px;height:40px;flex:0 0 auto;border-radius:10px;background:var(--teal-soft);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .c-row .ico svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .c-row h4{font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-soft);margin-bottom:2px}
+  .c-row p{font-size:16.5px}
+  form{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  form h3{font-family:Georgia,serif;font-size:21px;margin-bottom:6px}
+  form p.hint{font-size:14.5px;color:var(--ink-soft);margin-bottom:18px}
+  label{display:block;font-size:14.5px;font-weight:600;margin:14px 0 6px}
+  input,textarea{
+    width:100%;padding:12px 14px;border:1px solid #c8d3dd;border-radius:9px;
+    font:inherit;font-size:15.5px;background:#fff;color:var(--ink);
+  }
+  input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  textarea{resize:vertical;min-height:96px}
+  form .btn{width:100%;margin-top:20px;cursor:pointer;font:inherit}
+  .form-note{display:none;margin-top:14px;background:var(--accent-soft);border:1px solid #eadfae;
+    border-radius:9px;padding:12px 14px;font-size:14.5px}
+  footer{background:var(--teal-dark);color:#cfdce8;padding:34px 0;font-size:14.5px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  footer a{color:#ecd28e}
+  .sketch-mark{opacity:.75;font-size:13px}
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .nav-links a:not(.btn){display:none}
+  }
+  @media (max-width:560px){
+    .grid,.why-list{grid-template-columns:1fr}
+    .hero-inner{padding:52px 0 48px}
+    section{padding:50px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="brand-mark">GN</div>
+      <div>
+        <div class="brand-name">Grāmatvedības nams</div>
+        <div class="brand-sub">Grāmatvedības ārpakalpojumi</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#par-mums">Par mums</a>
+      <a href="#pakalpojumi">Pakalpojumi</a>
+      <a href="#kapec-mes">Kādēļ mēs</a>
+      <a href="#kontakti">Kontakti</a>
+      <a class="btn" href="#kontakti">Sazināties</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-inner">
+    <span class="kicker">Kopš 2005. gada</span>
+    <h1>Kvalitatīva grāmatvedība <em>saviem klientiem</em></h1>
+    <p class="lead">Uzticiet sava uzņēmuma grāmatvedības kārtošanu ilggadējiem un pārbaudītiem profesionāļiem!</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#kontakti">Sazināties ar mums</a>
+      <a class="btn btn-ghost" href="#pakalpojumi" style="color:#fff !important;border-color:rgba(255,255,255,.5)">Skatīt pakalpojumus</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge"><strong>Kopš 2005. gada</strong> — maziem un vidējiem uzņēmumiem</div>
+      <div class="badge"><strong>VID licence</strong> ārpakalpojumu grāmatvežu darbībai</div>
+      <div class="badge">Grāmatvežu darbība <strong>civiltiesiski apdrošināta</strong></div>
+    </div>
+  </div>
+</div>
+
+<section id="par-mums">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="photo photo-team">
+        <img src="gn-finanses.jpg" alt="Grāmatvedības nams — finanšu un grāmatvedības darbs">
+      </div>
+      <div class="about-text">
+        <div class="tag">Par mums</div>
+        <h2>Stabils, pārbaudīts un uzticams partneris</h2>
+        <p><strong>SIA Grāmatvedības nams kopš 2005. gada</strong> sniedz grāmatvedības pakalpojumus maziem un vidējiem uzņēmumiem.</p>
+        <p>Mūsu mērķis — nodrošināt kvalitatīvu grāmatvedības kārtošanu saviem klientiem, izmantojot mūsdienīgus tehniskos risinājumus un nodrošinot grāmatveža pakalpojumu pieejamību.</p>
+        <p>Grāmatvedība ir konservatīva zinātne, tomēr grāmatveži ir radošākās profesijas pārstāvji…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pakalpojumi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Pakalpojumi</div>
+      <h2>Kādus pakalpojumus piedāvā Grāmatvedības nams</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+        <h3>Grāmatvedības uzskaite</h3>
+        <p>Jūsu uzņēmuma ikdienas grāmatvedības uzskaite — kārtota precīzi un termiņā.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>PVN deklarācijas ES uzņēmumiem</h3>
+        <p>PVN deklarāciju sagatavošana un iesniegšana arī Eiropas Savienības uzņēmumiem.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M21 20H3"/></svg></div>
+        <h3>Gada pārskati</h3>
+        <p>Uzņēmuma gada pārskata sagatavošana atbilstoši likumdošanas prasībām.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+        <h3>Finanšu atskaites</h3>
+        <p>Finanšu atskaites vadībai un institūcijām — saprotamas un laikā iesniegtas.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 15l3-4 3 2 4-5"/><path d="M4 20h16"/></svg></div>
+        <h3>Finanšu analīze</h3>
+        <p>Uzņēmuma finanšu rādītāju analīze, lai lēmumus pieņemtu ar skaidru ainu par cipariem.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Nodokļu konsultācijas</h3>
+        <p>Konsultācijas nodokļu jautājumos — ātri, kvalitatīvi un nekavējoties, kad tas nepieciešams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="kapec-mes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Kādēļ mēs</div>
+      <h2>Kādēļ sadarboties ar mums</h2>
+    </div>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="num">1</div>
+        <div>
+          <h3>Pieredze</h3>
+          <p>SIA Grāmatvedības nams kopš 2005. gada sniedz grāmatvedības pakalpojumus maziem un vidējiem uzņēmumiem.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">2</div>
+        <div>
+          <h3>Precizitāte</h3>
+          <p>Uzņēmums ir saņēmis VID izsniegtu licenci ārpakalpojumu grāmatvežu darbībai — pakalpojumus sniedz atbildīgais grāmatvedis ar atbilstošu izglītību un pieredzi.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">3</div>
+        <div>
+          <h3>Drošība</h3>
+          <p>SIA Grāmatvedības nams grāmatvežu darbība ir civiltiesiski apdrošināta.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">4</div>
+        <div>
+          <h3>Ātrums</h3>
+          <p>Uzņēmums ātri reaģē un kvalitatīvi izpilda klientu pieprasījumus un jautājumus, nekavējoties sniedz nepieciešamās konsultācijas un atbildes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Sadarbība</div>
+      <h2>Kā sākas sadarbība</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="s-num">01</div>
+        <h3>Sazinieties ar mums</h3>
+        <p>Zvaniet, rakstiet e-pastu vai WhatsApp, vai aizpildiet formu šajā lapā.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">02</div>
+        <h3>Vienojamies par apjomu</h3>
+        <p>Pārrunājam Jūsu uzņēmuma vajadzības un nepieciešamos pakalpojumus.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">03</div>
+        <h3>Mēs kārtojam grāmatvedību</h3>
+        <p>Jūs nododat dokumentus — mēs rūpējamies par uzskaiti, atskaitēm un termiņiem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakti">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Kontakti</div>
+      <h2>Sazinieties ar mums</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div>
+            <h4>Biroja adrese</h4>
+            <p>Krišjāņa Valdemāra iela 18, 6. stāvs,<br>Rīga, LV-1010</p>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <div>
+            <h4>Tālrunis</h4>
+            <p>+371 29447131<br>+371 67338998</p>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div>
+            <h4>E-pasts</h4>
+            <p><a href="mailto:laine@gramatvedibasnams.lv">laine@gramatvedibasnams.lv</a></p>
+          </div>
+        </div>
+        <div class="photo photo-side" style="max-width:340px;margin-top:6px">
+          <img src="gn-main.jpg" alt="Grāmatvedības nams">
+        </div>
+      </div>
+      <form id="contact-form" novalidate>
+        <h3>Rakstiet mums</h3>
+        <p class="hint">Aizpildiet formu, un mēs sazināsimies ar Jums tuvākajā darba laikā.</p>
+        <label for="f-name">Vārds, uzvārds</label>
+        <input id="f-name" type="text" name="name" autocomplete="name" placeholder="Jūsu vārds">
+        <label for="f-contact">E-pasts vai tālrunis</label>
+        <input id="f-contact" type="text" name="contact" placeholder="kā ar Jums sazināties">
+        <label for="f-msg">Ziņojums</label>
+        <textarea id="f-msg" name="message" placeholder="Pastāstiet īsi, kāds pakalpojums Jums nepieciešams"></textarea>
+        <button class="btn" type="submit">Nosūtīt pieprasījumu</button>
+        <div class="form-note" id="form-note">Šī ir mājaslapas skice — forma pagaidām neko nesūta. Īstajā versijā pieprasījums nonāks uzņēmuma e-pastā.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      SIA "Grāmatvedības nams" · Reģ. Nr. 50003787521 · Dibināts 2005. gadā<br>
+      <a href="https://www.gramatvedibasnams.lv">www.gramatvedibasnams.lv</a> · <a href="mailto:laine@gramatvedibasnams.lv">laine@gramatvedibasnams.lv</a>
+    </div>
+    <div class="sketch-mark">Skice — sagatavoja TRILLIAN</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('form-note').style.display = 'block';
+  });
+</script>
+</body>
+</html>
