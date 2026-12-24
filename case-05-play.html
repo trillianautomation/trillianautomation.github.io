@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Quest — Case #5: The School Exhibition's Vanishing Ribbon (Play Online)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a; margin: 0; background: #f4ecd8; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 48px; }
+  h1, h2, h3, button { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  header { text-align: center; padding: 18px 0 4px; }
+  .series { letter-spacing: 3px; text-transform: uppercase; font-size: 13px; font-family: 'Trebuchet MS', sans-serif; }
+  h1 { font-size: 32px; margin: 6px 0 2px; line-height: 1.15; }
+  .sub { font-style: italic; color: #444; }
+  .card { background: #fffdf5; border: 2px solid #1a1a1a; border-radius: 10px; padding: 16px 18px; margin: 14px 0; box-shadow: 3px 3px 0 rgba(0,0,0,.18); }
+  .promise { border-style: dashed; }
+  .progress { font-family: 'Trebuchet MS', sans-serif; font-size: 14px; text-align: center; margin: 10px 0 0; }
+  .clue { cursor: pointer; }
+  .clue .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .clue .head h3 { margin: 0; font-size: 18px; }
+  .clue .state { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; white-space: nowrap; border: 2px solid #1a1a1a; border-radius: 20px; padding: 2px 10px; background: #ffe9a8; }
+  .clue.open .state { background: #bfe8bf; }
+  .clue .body { display: none; margin-top: 12px; border-top: 1.5px dashed #999; padding-top: 12px; line-height: 1.55; }
+  .clue.open .body { display: block; }
+  table.chart { border-collapse: collapse; width: 100%; margin: 8px 0; }
+  table.chart th, table.chart td { border: 1.5px solid #1a1a1a; padding: 7px; text-align: center; font-size: 14px; }
+  table.chart td.l, table.chart th.l { text-align: left; }
+  .note { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 17px; line-height: 1.6; background: #fff; border: 1.5px solid #1a1a1a; padding: 10px 14px; }
+  .receipt, .slip, .tuner { font-family: 'Courier New', monospace; background: #fff; border: 1.5px dashed #1a1a1a; padding: 10px 14px; font-size: 14px; margin-top: 10px; }
+  .menu { background: #fff; border: 1.5px solid #1a1a1a; padding: 10px 14px; margin-top: 10px; }
+  .photo { background: #222; color: #eee; border-radius: 8px; padding: 12px 14px; }
+  .photo .cap { font-family: 'Trebuchet MS', sans-serif; font-size: 13.5px; }
+  .drawing { background: #fff; border: 1.5px solid #1a1a1a; border-radius: 6px; padding: 10px 12px; }
+  label { display: block; font-family: 'Trebuchet MS', sans-serif; font-weight: bold; margin: 14px 0 5px; }
+  select, input[type=text] { width: 100%; font-size: 16px; padding: 9px; border: 2px solid #1a1a1a; border-radius: 6px; background: #fff; font-family: inherit; }
+  table.timeline input[type=text] { font-size: 14px; padding: 6px; }
+  button.check { display: block; width: 100%; margin-top: 20px; font-size: 19px; font-weight: bold; padding: 13px; background: #f2b705; border: 2.5px solid #1a1a1a; border-radius: 10px; cursor: pointer; }
+  button.check:hover { background: #ffc91f; }
+  #confirmBox { display: none; margin-top: 16px; border: 3px solid #b3001b; background: #fff3f3; border-radius: 10px; padding: 14px 16px; text-align: center; }
+  #confirmBox button { font-size: 16px; padding: 9px 18px; margin: 6px; border: 2px solid #1a1a1a; border-radius: 8px; cursor: pointer; }
+  #yesBtn { background: #b3001b; color: #fff; font-weight: bold; }
+  #noBtn { background: #fff; }
+  #solution { display: none; }
+  #solution ol, #solution ul { padding-left: 20px; }
+  #solution li { margin-bottom: 8px; line-height: 1.5; }
+  .verdict { font-family: 'Trebuchet MS', sans-serif; font-size: 17px; text-align: center; border: 2px dashed #1a1a1a; border-radius: 8px; padding: 10px; margin-bottom: 12px; background: #fffbe8; }
+  .herrings { background: #fdf1ec; border: 1.5px dashed #b3541e; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .locked-note { text-align: center; color: #555; font-size: 14px; font-family: 'Trebuchet MS', sans-serif; }
+  .mirror { display: inline-block; transform: scaleX(-1); font-family: 'Trebuchet MS', sans-serif; font-weight: bold; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="series">★ Family Quest ★</div>
+  <svg width="110" height="96" viewBox="0 0 120 104" aria-label="The Best Project ribbon — a blue rosette with two ribbon tails">
+    <circle cx="60" cy="38" r="24" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+    <circle cx="60" cy="38" r="13" fill="#f2b705" stroke="#1a1a1a" stroke-width="2.2"/>
+    <g stroke="#1a1a1a" stroke-width="2">
+      <line x1="60" y1="14" x2="60" y2="22"/><line x1="60" y1="54" x2="60" y2="62"/>
+      <line x1="36" y1="38" x2="44" y2="38"/><line x1="76" y1="38" x2="84" y2="38"/>
+      <line x1="43" y1="21" x2="49" y2="27"/><line x1="71" y1="49" x2="77" y2="55"/>
+      <line x1="77" y1="21" x2="71" y2="27"/><line x1="49" y1="49" x2="43" y2="55"/>
+    </g>
+    <path d="M48 58 L40 96 L52 86 L60 98 L62 62" fill="none" stroke="#1a1a1a" stroke-width="2.6"/>
+    <path d="M72 58 L80 92 L68 84 L62 62" fill="none" stroke="#1a1a1a" stroke-width="2.6"/>
+  </svg>
+  <h1>The School Exhibition's Vanishing Ribbon</h1>
+  <p class="sub">Case #5 · A Maplebrook Mystery · 1–4 detectives, ages 8+ (with a Detective+ layer for older kids, 10+, and grown-ups) · 45–60 minutes</p>
+</header>
+
+<div class="card">
+  <h3 style="margin-top:0;">Maplebrook needs you!</h3>
+  <p>Today is <strong>Spring Exhibition Day</strong> at Maplebrook Primary. The Main Hall is full of wonderful projects — volcanoes, river deltas, paper-plane laboratories — and at <strong>15:30</strong> the winners will be announced on the stage. The best project of all will receive the famous <strong>Best Project ribbon</strong>: blue silk, with a gold edge and a real brass pin.</p>
+  <p>But at <strong>14:40</strong>, Marta came running to the hall office: the ribbon was <strong>gone from the prize table</strong>! Teacher Paula opened the red ribbon box — <strong>empty</strong>. The exhibition event ends at 15:00, and the announcement is at 15:30. Without the ribbon, there can be no winner's moment!</p>
+  <p>Three people were near the prize table after lunch: <strong>Teacher Paula</strong> — she carried the ribbon box around all morning; <strong>Nino (age 10)</strong> — his volcano project, Mount Maple, is the favourite to win; and <strong>Aunt Zane the Photographer</strong> — she keeps moving things "for better pictures".</p>
+  <p>Nobody in Maplebrook believes the ribbon simply vanished. Detectives check <strong>clues</strong> — all fourteen of them. Build your timeline, cross out what can't be true, and find the ribbon before 15:30!</p>
+</div>
+<div class="card promise">
+  <strong>⭐ Your Detective Promise:</strong> Everyone in this story tells the truth about what they did — but nobody tells you <em>everything</em>. The clues do.
+</div>
+
+<p class="progress" id="progress">Clues opened: 0 / 14</p>
+
+<!-- CLUE 1 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 1 — The Exhibition Day Programme</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p><strong>The programme, pinned by the hall door — Exhibition Day at Maplebrook Primary:</strong></p>
+    <table class="chart">
+      <tr><td><strong>8:00</strong></td><td class="l">Doors open — the exhibition is in the Main Hall!</td></tr>
+      <tr><td><strong>9:00–12:00</strong></td><td class="l">Classes tour the projects</td></tr>
+      <tr><td><strong>13:00</strong></td><td class="l">Every exhibitor receives a <strong>blue paper rosette</strong> — wear it with pride!</td></tr>
+      <tr><td><strong>13:00–14:00</strong></td><td class="l">The judges walk the hall and sign their final scores</td></tr>
+      <tr><td><strong>15:00</strong></td><td class="l">The exhibition event ends — hall closes</td></tr>
+      <tr><td><strong>15:30</strong></td><td class="l">🏆 Winners' announcement on the stage!</td></tr>
+    </table>
+    <p>⭐ <strong>The prize:</strong> the <strong>Best Project ribbon</strong> — blue silk with a gold edge — waits in its red box on the <strong>prize table beside the stage</strong>. The winner's name is a <strong>secret until 15:30</strong>.</p>
+    <p>After lunch, only <strong>three suspects</strong> were near the prize table: Teacher Paula, Nino, and Aunt Zane.</p>
+  </div>
+</div>
+
+<!-- CLUE 2 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 2 — The Prize Table Inventory Card</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Secretary Līga keeps a card for everything on the prize table. Here is the ribbon box's card:</p>
+    <div class="receipt">
+      PRIZE TABLE — INVENTORY CARD<br>
+      ------------------------------------------<br>
+      Item: the ribbon box (red cardboard)<br>
+      Contents:<br>
+      · ONE Best Project ribbon — blue SILK,<br>
+      &nbsp;&nbsp;gold edge, a real brass pin on the back<br>
+      · two spare paper rosettes (blue)<br>
+      · one roll of tape<br>
+      ------------------------------------------<br>
+      Keeper's note (Līga): "The box lid folds<br>
+      back FLAT when the box is opened, and it<br>
+      leaves a crease across the lid. It has<br>
+      always done that — it is NOT damage."
+    </div>
+    <p>Read it carefully, detectives: the real ribbon is <strong>silk and shiny, with a gold edge</strong>. The exhibitors' rosettes are <strong>paper</strong>. They are not the same thing at all.</p>
+  </div>
+</div>
+
+<!-- CLUE 3 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 3 — Leo's Drawing (14:30)</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Leo is 6. This afternoon he drew the volcano table. His teacher wrote the time on the back: <strong>14:30</strong>.</p>
+    <div class="drawing">
+      <svg width="100%" height="280" viewBox="0 0 640 330" aria-label="Leo's drawing: the volcano project with cotton-wool smoke, and a big white sheet leaning over the whole table like a tent">
+        <line x1="20" y1="290" x2="620" y2="290" stroke="#1a1a1a" stroke-width="2.5"/>
+        <!-- table -->
+        <line x1="180" y1="240" x2="460" y2="240" stroke="#1a1a1a" stroke-width="3"/>
+        <line x1="200" y1="240" x2="200" y2="290" stroke="#1a1a1a" stroke-width="3"/>
+        <line x1="440" y1="240" x2="440" y2="290" stroke="#1a1a1a" stroke-width="3"/>
+        <!-- volcano -->
+        <path d="M250 240 L300 150 L330 176 L352 150 L400 240 Z" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+        <path d="M312 168 C 320 190, 306 206, 318 226" fill="none" stroke="#b3001b" stroke-width="3"/>
+        <!-- cotton smoke -->
+        <g fill="none" stroke="#1a1a1a" stroke-width="2.2">
+          <circle cx="300" cy="126" r="16"/><circle cx="330" cy="112" r="20"/><circle cx="362" cy="126" r="15"/>
+        </g>
+        <!-- big white sheet leaning over the table -->
+        <path d="M150 96 L486 84 L470 244 L168 246 Z" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="10 6"/>
+        <text x="196" y="66" font-size="15" font-family="Comic Sans MS, Segoe Print, cursive">a big white sheet over everything!</text>
+        <text x="238" y="316" font-size="14" font-family="Comic Sans MS, Segoe Print, cursive">Mount Maple — by Leo, age 6</text>
+      </svg>
+      <div class="note" style="margin-top:8px;">
+        Leo's caption: "Mount Maple under its big white blanket. I could not see its board at all."
+      </div>
+    </div>
+    <p>A big white blanket over the volcano? Leo draws what he sees, detectives. Keep his drawing in mind…</p>
+  </div>
+</div>
+
+<!-- CLUE 4 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 4 — Photo: The Prize Table (13:55)</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <div class="photo">
+      <p class="cap">📸 Aunt Zane, the school photographer, took this photo at <strong>13:55</strong>: the prize table beside the stage. Look at the red ribbon box — and look at what lies on top of it.</p>
+      <svg width="100%" height="300" viewBox="0 0 640 360" aria-label="Prize table photo at 13:55: the closed red ribbon box with the blue silk ribbon lying on top of it; judges with clipboards in the background">
+        <rect x="0" y="0" width="640" height="360" fill="#222"/>
+        <line x1="0" y1="298" x2="640" y2="298" stroke="#888" stroke-width="2"/>
+        <circle cx="66" cy="56" r="25" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="66" y2="38" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="80" y2="62" stroke="#eee" stroke-width="2.5"/>
+        <text x="48" y="100" fill="#eee" font-size="12" font-family="Trebuchet MS">13:55</text>
+        <!-- judges in background -->
+        <circle cx="520" cy="120" r="11" fill="#eee"/>
+        <path d="M520 131 L520 176 M520 144 L546 156" stroke="#eee" stroke-width="3" fill="none"/>
+        <rect x="542" y="146" width="26" height="34" fill="none" stroke="#eee" stroke-width="2"/>
+        <circle cx="580" cy="126" r="11" fill="#eee"/>
+        <path d="M580 137 L580 182" stroke="#eee" stroke-width="3" fill="none"/>
+        <text x="492" y="206" fill="#eee" font-size="11" font-family="Trebuchet MS">THE JUDGES</text>
+        <!-- prize table -->
+        <rect x="120" y="216" width="330" height="14" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="140" y1="230" x2="140" y2="298" stroke="#eee" stroke-width="2.5"/>
+        <line x1="430" y1="230" x2="430" y2="298" stroke="#eee" stroke-width="2.5"/>
+        <!-- closed ribbon box -->
+        <rect x="196" y="176" width="150" height="40" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="196" y1="188" x2="346" y2="188" stroke="#eee" stroke-width="1.6"/>
+        <text x="206" y="238" fill="#eee" font-size="11" font-family="Trebuchet MS">THE RIBBON BOX (CLOSED)</text>
+        <!-- ribbon lying on top -->
+        <circle cx="271" cy="160" r="17" fill="none" stroke="#f2b705" stroke-width="3"/>
+        <circle cx="271" cy="160" r="7" fill="#f2b705"/>
+        <path d="M260 174 L254 198 L266 188 L276 200 L278 176" fill="none" stroke="#f2b705" stroke-width="2.6"/>
+        <text x="300" y="150" fill="#f2b705" font-size="12" font-family="Trebuchet MS" font-weight="bold">THE BLUE SILK RIBBON —</text>
+        <text x="300" y="166" fill="#f2b705" font-size="12" font-family="Trebuchet MS" font-weight="bold">GOLD EDGE SHINING</text>
+      </svg>
+      <p class="cap">At <strong>13:55</strong> the ribbon was still exactly where it belonged: lying on top of the closed ribbon box, on the prize table.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CLUE 5 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 5 — The Ribbon Box Trip Log</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Every time the ribbon box leaves the prize table, secretary Līga writes it in her log — and signs it back in. The log is <strong>Līga's</strong>, not Teacher Paula's. Today's page:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">What happened</th><th class="l">Signed</th></tr>
+      <tr><td>9:05</td><td class="l">Box OUT with Teacher Paula — morning assembly</td><td class="l">L.</td></tr>
+      <tr><td>9:40</td><td class="l">Box BACK on the prize table</td><td class="l">L.</td></tr>
+      <tr><td>10:30</td><td class="l">Box OUT with Teacher Paula — staff room (a loose rosette to repair)</td><td class="l">L.</td></tr>
+      <tr><td>11:05</td><td class="l">Box BACK on the prize table — <strong>ribbon seen in the box</strong></td><td class="l">L.</td></tr>
+    </table>
+    <p>And after 11:05? <strong>No more trips.</strong> The log page ends there — the box stayed on the prize table for the rest of the day.</p>
+  </div>
+</div>
+
+<!-- CLUE 6 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 6 — Photo: The Volcano at 14:14</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <div class="photo">
+      <p class="cap">📸 Zane's photo <strong>D</strong>, taken at <strong>14:14</strong>: Mount Maple, Nino's volcano project. Look at the top right corner of its display board — and look at what stands at the left side of the table.</p>
+      <svg width="100%" height="320" viewBox="0 0 640 380" aria-label="Volcano photo at 14:14: the blue ribbon pinned on the top right corner of the volcano's display board; a tall white photo backdrop standing at the left side of the table">
+        <rect x="0" y="0" width="640" height="380" fill="#222"/>
+        <line x1="0" y1="318" x2="640" y2="318" stroke="#888" stroke-width="2"/>
+        <circle cx="66" cy="56" r="25" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="66" y2="38" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="78" y2="66" stroke="#eee" stroke-width="2.5"/>
+        <text x="48" y="100" fill="#eee" font-size="12" font-family="Trebuchet MS">14:14</text>
+        <!-- backdrop stand at left -->
+        <rect x="52" y="96" width="96" height="180" fill="#333" stroke="#eee" stroke-width="2.5"/>
+        <line x1="100" y1="276" x2="100" y2="318" stroke="#eee" stroke-width="2.5"/>
+        <line x1="76" y1="318" x2="124" y2="318" stroke="#eee" stroke-width="2.5"/>
+        <text x="30" y="86" fill="#eee" font-size="11" font-family="Trebuchet MS" font-weight="bold">WHITE PHOTO BACKDROP</text>
+        <text x="36" y="340" fill="#eee" font-size="11" font-family="Trebuchet MS">ON ITS STAND</text>
+        <!-- volcano table -->
+        <rect x="196" y="256" width="330" height="14" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="216" y1="270" x2="216" y2="318" stroke="#eee" stroke-width="2.5"/>
+        <line x1="506" y1="270" x2="506" y2="318" stroke="#eee" stroke-width="2.5"/>
+        <!-- display board behind volcano -->
+        <rect x="286" y="96" width="220" height="150" fill="none" stroke="#eee" stroke-width="2.2"/>
+        <text x="306" y="122" fill="#eee" font-size="12" font-family="Trebuchet MS" font-weight="bold">MOUNT MAPLE</text>
+        <text x="306" y="140" fill="#eee" font-size="11" font-family="Trebuchet MS">by Nino, age 10</text>
+        <!-- volcano -->
+        <path d="M316 256 L366 176 L386 196 L404 176 L452 256 Z" fill="none" stroke="#eee" stroke-width="2.8"/>
+        <path d="M378 190 C 384 208, 374 222, 382 240" fill="none" stroke="#f2b705" stroke-width="2.6"/>
+        <!-- ribbon pinned top right of board -->
+        <circle cx="478" cy="128" r="16" fill="none" stroke="#f2b705" stroke-width="3"/>
+        <circle cx="478" cy="128" r="6.5" fill="#f2b705"/>
+        <path d="M468 142 L462 164 L473 155 L482 166 L484 143" fill="none" stroke="#f2b705" stroke-width="2.4"/>
+        <text x="392" y="76" fill="#f2b705" font-size="12" font-family="Trebuchet MS" font-weight="bold">THE RIBBON — PINNED ON THE BOARD!</text>
+      </svg>
+      <p class="cap">At <strong>14:14</strong>, the blue silk ribbon was <strong>pinned on the top right corner of the volcano's display board</strong>, its brass pin right through the board's corner. The photo does not say <em>who</em> pinned it there. And notice: at 14:14, the white backdrop was still standing on its stand.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CLUE 7 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 7 — The Caretaker's Door &amp; Draught Log</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Mr. Ozols, the school caretaker, writes down every time the big hall doors are opened. Today's page:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Mr. Ozols's log</th></tr>
+      <tr><td><strong>14:20</strong></td><td class="l">Both hall doors opened <strong>WIDE</strong> — airing the hall before the announcement</td></tr>
+      <tr><td><strong>14:22</strong></td><td class="l">"A proper gust came through — <strong>the photographer's white backdrop by the volcano table went over forwards, right onto the table</strong>. I left it as it fell: young Marta said don't touch anything."</td></tr>
+      <tr><td><strong>14:35</strong></td><td class="l">Doors closed</td></tr>
+    </table>
+    <p>Now, detectives — go back and look at <strong>Clue 3</strong> again (Leo's drawing), and at <strong>Clue 6</strong> (the 14:14 photo). What has changed? 👀</p>
+  </div>
+</div>
+
+<!-- CLUE 8 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 8 — Photo: The Prize Table at 14:24</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <div class="photo">
+      <p class="cap">📸 Zane's photo <strong>F</strong>, taken at <strong>14:24</strong> — ten minutes after the volcano photo. The prize table again. Look at the ribbon box this time… and look at the volcano table in the background.</p>
+      <svg width="100%" height="300" viewBox="0 0 640 360" aria-label="Prize table photo at 14:24: the ribbon box open and empty, lid folded back flat with its crease; in the background the volcano table covered by the fallen white backdrop">
+        <rect x="0" y="0" width="640" height="360" fill="#222"/>
+        <line x1="0" y1="298" x2="640" y2="298" stroke="#888" stroke-width="2"/>
+        <circle cx="66" cy="56" r="25" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="66" y2="38" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="78" y2="66" stroke="#eee" stroke-width="2.5"/>
+        <text x="48" y="100" fill="#eee" font-size="12" font-family="Trebuchet MS">14:24</text>
+        <!-- volcano table under backdrop, background right -->
+        <path d="M452 226 L600 218 L592 268 L458 270 Z" fill="#333" stroke="#eee" stroke-width="2.2"/>
+        <text x="446" y="206" fill="#eee" font-size="11" font-family="Trebuchet MS" font-weight="bold">THE VOLCANO TABLE —</text>
+        <text x="446" y="288" fill="#eee" font-size="11" font-family="Trebuchet MS">UNDER THE FALLEN BACKDROP</text>
+        <!-- prize table -->
+        <rect x="100" y="216" width="300" height="14" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="120" y1="230" x2="120" y2="298" stroke="#eee" stroke-width="2.5"/>
+        <line x1="380" y1="230" x2="380" y2="298" stroke="#eee" stroke-width="2.5"/>
+        <!-- open empty box, lid folded back -->
+        <path d="M176 216 L176 178 L324 178 L324 216" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <path d="M176 178 L150 138 L298 138 L324 178" fill="none" stroke="#eee" stroke-width="2.2"/>
+        <line x1="160" y1="152" x2="310" y2="152" stroke="#eee" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="140" y="126" fill="#eee" font-size="11" font-family="Trebuchet MS" font-weight="bold">LID FOLDED BACK FLAT — WITH ITS CREASE</text>
+        <text x="196" y="202" fill="#f2b705" font-size="13" font-family="Trebuchet MS" font-weight="bold">EMPTY!</text>
+        <text x="176" y="252" fill="#eee" font-size="11" font-family="Trebuchet MS">THE RIBBON BOX — OPEN</text>
+      </svg>
+      <p class="cap">At <strong>14:24</strong> the ribbon box stood <strong>open and empty</strong>, its lid folded back flat — crease and all. And the volcano table behind it was covered by the fallen white backdrop.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CLUE 9 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 9 — The Judges' Score Sheet</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>The two judges signed their score sheet at <strong>14:00</strong>, and Teacher Paula countersigned it with them. Their marks:</p>
+    <table class="chart">
+      <tr><th>Place</th><th class="l">Project</th><th class="l">Exhibitor</th><th>Points</th></tr>
+      <tr><td><strong>1st 🏆</strong></td><td class="l">Mount Maple (the volcano)</td><td class="l">Nino, age 10</td><td><strong>47</strong></td></tr>
+      <tr><td>2nd</td><td class="l">River Delta</td><td class="l">Marta, age 9</td><td>45</td></tr>
+      <tr><td>3rd</td><td class="l">Paper Plane Lab</td><td class="l">The Plane Team</td><td>44</td></tr>
+    </table>
+    <p><strong>Judges' route note:</strong> "13:20 — Mount Maple: exhibitor present at his table, pump demonstrated."</p>
+    <p>So the winner was decided at 14:00 — the judges' <strong>scoring is finished</strong> and no mark can change after that. (The exhibition <em>event</em> itself runs on until 15:00, says the programme in Clue 1 — that is the event ending, not the judging.) But remember: the winner's name stays <strong>secret until 15:30</strong>.</p>
+  </div>
+</div>
+
+<!-- CLUE 10 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 10 — Zane's Photo Schedule Card</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>The school photographer carries a schedule card for the day. Read the very top of Zane's card first — that part is in <strong>Teacher Paula's handwriting</strong>:</p>
+    <div class="note">
+      "Zane — the winner is <strong>Mount Maple</strong>. SECRET until 15:30! Please take the <strong>ribbon photo at the volcano at 14:10</strong>, so it is ready for the announcement. — Paula <em>(written at 14:05)</em>"
+    </div>
+    <p>And here are Zane's own ticks on the card, in pencil:</p>
+    <ul style="line-height:1.9; font-size:16px;">
+      <li>13:55 — prize table ✓</li>
+      <li>14:14 — volcano + ribbon ✓</li>
+      <li>14:19 — ribbon close-up ✓</li>
+      <li>14:24 — prize table (box empty!) ✓</li>
+      <li>14:33 — backdrop still down — Marta guarding the table ✓</li>
+    </ul>
+    <p>Somebody <em>asked</em> for that ribbon photo, detectives. In secret. Who — and why?</p>
+  </div>
+</div>
+
+<!-- CLUE 11 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 11 — Three Witness Cards</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Three people wrote down exactly what they saw. Read all three cards:</p>
+    <div class="note">
+      <strong>Card A — Marta (9), the River Delta table:</strong><br>
+      "Nino never left his volcano table from 13:50 to 14:40, when I ran to the office myself to tell Teacher Paula. His pump kept leaking and he was fixing it the whole time. My table is right next to his — I would have seen him go."
+    </div>
+    <div class="note" style="margin-top:10px;">
+      <strong>Card B — Ana (12), Leo's big sister:</strong><br>
+      "At 13:30 I saw Nino holding something blue. It was his <strong>paper rosette</strong> — every exhibitor got one at 13:00; mine is on my own board. The real ribbon is silk and shiny; the rosettes are just paper."
+    </div>
+    <div class="note" style="margin-top:10px;">
+      <strong>Card C — Mr. Ozols, the caretaker:</strong><br>
+      "Teacher Paula was on the stage with the judges from 14:00, and at 14:40 she was in the hall office with me when Marta came running. She never went near the prize table after lunch — not until Marta raised the alarm, and then we all went together. I sweep that corridor; I would know."
+    </div>
+    <p>Three witnesses. Three different corners of the hall. Do their cards agree?</p>
+  </div>
+</div>
+
+<!-- CLUE 12 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 12 — Marta's Report</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <div class="note">
+      <strong>Marta's Report</strong> (Marta is 9. Her River Delta table stands right next to the volcano table.)<br><br>
+      "At <strong>14:22</strong> I heard a great <em>whoosh-flap</em> — and the big white backdrop fell forwards over the volcano table, <strong>like a tent</strong>. I told everyone: 'Don't touch it — it might be a mystery!' I guarded the table from 14:22 to <strong>14:40</strong>, and in all that time <strong>nobody touched it</strong>. At 14:40 I left it — just once — to run and tell Teacher Paula. Leo drew it at 14:30, still under its blanket. And when I came back with Teacher Paula, the backdrop was still lying there, exactly as I had left it — nobody had touched it while I was gone."<br><br>
+      "At <strong>14:14</strong> I saw Aunt Zane take photos at the volcano. Afterwards she walked away carrying <strong>only her camera — nothing blue in her hands</strong>."<br><br>
+      "And that blue scrap somebody found in the corridor? That's <strong>mine</strong> — blue tissue paper from my River Delta. I tore it at 13:45, carrying my project box back to my table. It is paper, not silk."
+    </div>
+    <p>One nine-year-old guard, on duty from 14:22 — and the very detective who raised the alarm at 14:40!</p>
+  </div>
+</div>
+
+<!-- CLUE 13 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 13 — The Hall Plan</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <svg width="100%" height="330" viewBox="0 0 640 400" aria-label="Main Hall plan: double entrance doors at the west end, the stage at the east end, the prize table beside the stage, project rows between, the volcano table in row 2">
+      <rect x="10" y="10" width="620" height="380" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+      <!-- stage -->
+      <rect x="500" y="28" width="110" height="344" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="516" y="60" font-size="13" font-family="Trebuchet MS" font-weight="bold">STAGE</text>
+      <text x="516" y="78" font-size="10" font-family="Trebuchet MS">announcement</text>
+      <text x="516" y="92" font-size="10" font-family="Trebuchet MS">at 15:30</text>
+      <!-- prize table -->
+      <rect x="428" y="160" width="58" height="90" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+      <text x="418" y="146" font-size="11" font-family="Trebuchet MS" font-weight="bold">PRIZE TABLE</text>
+      <text x="424" y="276" font-size="10" font-family="Trebuchet MS">beside the stage;</text>
+      <text x="424" y="290" font-size="10" font-family="Trebuchet MS">the ribbon box</text>
+      <!-- rows -->
+      <rect x="60" y="60" width="320" height="52" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+      <text x="72" y="90" font-size="11" font-family="Trebuchet MS">ROW 1 — Paper Plane Lab · The Moon Garden</text>
+      <rect x="60" y="140" width="320" height="70" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+      <text x="72" y="164" font-size="12" font-family="Trebuchet MS" font-weight="bold">ROW 2 — 🌋 THE VOLCANO TABLE (Mount Maple)</text>
+      <text x="72" y="184" font-size="10" font-family="Trebuchet MS">River Delta table right beside it (Marta's);</text>
+      <text x="72" y="198" font-size="10" font-family="Trebuchet MS">backdrop stand at the table's LEFT side, facing the doors</text>
+      <rect x="60" y="238" width="320" height="52" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+      <text x="72" y="268" font-size="11" font-family="Trebuchet MS">ROW 3 — Sunflower Clocks · The Weather Station</text>
+      <!-- entrance doors -->
+      <rect x="10" y="330" width="130" height="12" fill="#1a1a1a"/>
+      <text x="20" y="322" font-size="12" font-family="Trebuchet MS" font-weight="bold">ENTRANCE DOORS (double)</text>
+      <path d="M150 336 C 220 330, 300 326, 372 322" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="200" y="356" font-size="11" font-family="Trebuchet MS">the draught's path, 14:20 →</text>
+    </svg>
+    <p>Read the plan like a detective: the volcano table stands in <strong>row 2</strong> of the Main Hall, two steps from the prize table. The photographer's white backdrop stood on its stand at the <strong>left side of the volcano table</strong>, facing the entrance doors. When it fell forwards, it covered the <strong>whole volcano table</strong> — the project, its display board, and everything pinned on the board.</p>
+  </div>
+</div>
+
+<!-- CLUE 14 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 14 — Zane's Contact Sheet ⭐ Detective+</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Photographers keep a <strong>contact sheet</strong>: every photo of the day, lettered, with its time. Here is Zane's:</p>
+    <table class="chart">
+      <tr><th>Photo</th><th>Time</th><th class="l">Subject</th></tr>
+      <tr><td>A</td><td>13:40</td><td class="l">River Delta</td></tr>
+      <tr><td>B</td><td>13:48</td><td class="l">Paper Plane Lab</td></tr>
+      <tr><td>C</td><td>13:55</td><td class="l">Prize table — the ribbon on its box</td></tr>
+      <tr><td>D</td><td>14:14</td><td class="l">Volcano + ribbon</td></tr>
+      <tr><td>E</td><td>14:19</td><td class="l">Ribbon close-up</td></tr>
+      <tr><td>F</td><td>14:24</td><td class="l">Prize table — box empty</td></tr>
+      <tr><td>G</td><td>14:33</td><td class="l">Volcano table under the backdrop</td></tr>
+      <tr><td>H</td><td>14:38</td><td class="l">The judges on stage</td></tr>
+    </table>
+    <p>Every photo is accounted for — and the ribbon appears in three of them: <strong>C, D and E</strong>. In photo C (13:55) it lies on the prize table; in D and E it is pinned on the volcano. After 14:14, it appears only in D and E — always on the volcano.</p>
+    <p>⭐ <strong>Detective+ challenges</strong> (for older kids and grown-ups — you don't need these for your main report, but real detectives prove <em>everything</em>):</p>
+    <ul>
+      <li><strong>Challenge 1:</strong> Somebody found a blue scrap in the corridor. Prove from <em>two</em> documents that the scrap is <strong>not</strong> the ribbon.</li>
+      <li><strong>Challenge 2:</strong> Find the exact two minutes in which the backdrop fell — using two documents.</li>
+      <li><strong>Challenge 3:</strong> Prove Teacher Paula could not have pinned the ribbon herself.</li>
+    </ul>
+    <p>The Detective+ answers are waiting at the end of the solution. No peeking!</p>
+  </div>
+</div>
+
+<!-- CRAFT -->
+<div class="card">
+  <h2 style="margin-top:0;">🎀 Detective's Craft: Make Your Own Detective Rosette</h2>
+  <p>Every Maplebrook detective wears a rosette when a case is solved. Make yours now — or right after your report, as your prize!</p>
+  <p><strong>✂️ Grown-up step (marked at the start, as always):</strong> cutting with scissors is a job for a grown-up, or for careful older detectives with a grown-up nearby.</p>
+  <ul>
+    <li><strong>Normal version:</strong> Draw a big circle, fold a paper strip into zigzags around it, add two ribbon tails, and write your detective team name in the middle.</li>
+    <li><strong>Easy hands version</strong> (for our youngest detectives, 6–7): use the <em>biggest</em> circle you can, thick lines, and only two steps — colour the rosette, then stick on two ready-cut tails. Done!</li>
+  </ul>
+  <p>Psst — there is a <strong>hidden message</strong> in the middle of the champion's rosette. Hold it up to a mirror to read it:</p>
+  <p style="text-align:center; font-size:20px;"><span class="mirror">REAL DETECTIVES CHECK TWICE!</span></p>
+  <p>The craft is just for fun — no clue is hidden in it. The clues are all in the case!</p>
+</div>
+
+<!-- TIMELINE WORKSHEET -->
+<div class="card">
+  <h2 style="margin-top:0;">🕐 Detective's Timeline</h2>
+  <p>Real detectives build the day before they accuse anyone. These rows all come from <strong>Exhibition Day</strong>. Fill in each row as you investigate — <em>what happened, who was there, and which clue says so</em>. (This worksheet is not scored. It's your thinking tool — and stuck detectives should look for the clue they haven't used yet!)</p>
+  <table class="chart timeline">
+    <tr><th>Time</th><th class="l">What happened?</th><th class="l">Who was there?</th><th class="l">Clue №</th></tr>
+    <tr><td>8:00</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>11:05</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>13:00</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>13:20</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>13:30</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>13:55</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>14:00</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>14:10</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>14:14</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>14:20</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>14:22</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>14:24</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>14:30</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>14:40</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>15:30</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+  </table>
+</div>
+
+<!-- DETECTIVE REPORT -->
+<div class="card" id="reportCard">
+  <h2 style="margin-top:0;">🕵️ Detective Report</h2>
+  <p>Fill in all three answers, detectives — then check them. Choose carefully: once you open the solution, the case is closed!</p>
+
+  <label for="teamName">Detective team name (optional)</label>
+  <input type="text" id="teamName" placeholder="e.g. The Maple Street Sleuths">
+
+  <label for="who">1) WHO took the ribbon from the prize table?</label>
+  <select id="who">
+    <option value="">— choose a suspect —</option>
+    <option value="nino">Nino — the exhibitor whose volcano was favourite</option>
+    <option value="paula">Teacher Paula — the teacher who carried the box</option>
+    <option value="zane">Aunt Zane — the photographer who moves things</option>
+    <option value="ozols">Mr. Ozols — the caretaker who opens the doors</option>
+    <option value="liga">Secretary Līga — the secretary who keeps the log</option>
+  </select>
+
+  <label for="where">2) WHERE is the ribbon right now?</label>
+  <select id="where">
+    <option value="">— choose a place —</option>
+    <option value="corridor">In the school corridor, where it blew out through the open hall doors and landed by the lost-property box</option>
+    <option value="bag">Inside Aunt Zane's camera bag, carried away with her camera gear when she left the hall after lunch</option>
+    <option value="staffroom">Back in the staff room, inside the ribbon box, where Teacher Paula put it after the morning assembly</option>
+    <option value="volcano">Pinned on the top right corner of the volcano project's display board, on the volcano table in row 2 of the Main Hall, underneath the fallen white photo backdrop that lies over the whole table</option>
+    <option value="stage">Under the stage curtain at the side of the hall, where it fell from the prize table during the judging round</option>
+  </select>
+
+  <label for="why">3) WHY did they take it?</label>
+  <select id="why">
+    <option value="">— choose a reason —</option>
+    <option value="joke">To play a trick on the judges, so the announcement would have no ribbon at all</option>
+    <option value="photo">To photograph the winning project wearing its ribbon before the official announcement</option>
+    <option value="keep">To keep the ribbon for herself, because it was the prettiest prize in the whole school</option>
+    <option value="surprise">To surprise Nino early, because she is his aunt and wanted him to know first</option>
+  </select>
+
+  <label for="sure">How sure are you?</label>
+  <select id="sure">
+    <option value="1">☆ — just guessing</option>
+    <option value="2">☆☆ — a little sure</option>
+    <option value="3">☆☆☆ — quite sure</option>
+    <option value="4">☆☆☆☆ — very sure</option>
+    <option value="5">☆☆☆☆☆ — detective-certain!</option>
+  </select>
+
+  <button class="check" id="checkBtn" type="button">🔍 Check My Answer</button>
+  <p class="locked-note" id="needAll" style="display:none; color:#b3001b;">Please answer all three questions first!</p>
+
+  <div id="confirmBox">
+    <p style="font-size:18px; margin:4px 0;"><strong>🛑 Are you sure, detective?</strong></p>
+    <p>Opening the solution ends the case — no more investigating after this!</p>
+    <button id="yesBtn" type="button">Yes — reveal the solution</button>
+    <button id="noBtn" type="button">Not yet — keep thinking</button>
+  </div>
+</div>
+
+<!-- SOLUTION -->
+<div class="card" id="solution">
+  <h2 style="margin-top:0;">✅ The Solution</h2>
+  <div class="verdict" id="verdict"></div>
+  <p><strong>WHO:</strong> Aunt Zane, the school photographer, took the ribbon from the prize table.<br>
+  <strong>WHERE:</strong> It never left the hall. Right now it is <strong>pinned on the top right corner of the volcano project's display board, on the volcano table in row 2 of the Main Hall, underneath the fallen white photo backdrop that lies over the whole table</strong> — exactly where Zane pinned it at about 14:10.<br>
+  <strong>WHY:</strong> Zane didn't steal it. Teacher Paula told her the winner in secret at 14:05 — Mount Maple had won at 14:00, but the result had to stay secret until 15:30 — and asked her to photograph the winning project already wearing its ribbon, ready for the announcement. Then the caretaker aired the hall, a gust blew Zane's backdrop over the volcano table, and the ribbon was hidden — not gone.</p>
+
+  <div class="herrings">
+    <h3 style="margin-top:0;">🚧 Four false trails — and the clues that cleared them</h3>
+    <ul>
+      <li><strong>"Nino pinned it on himself — he couldn't wait to win!"</strong> His volcano was the favourite (Clues 1 + 9), and Ana saw him holding something blue at 13:30 (Clue 11). But the judges saw Nino at his own table at 13:20 (Clue 9), Marta — at the next table — saw him there from 13:50 to 14:40, fixing his leaking pump (Clue 11), and he was still there at 14:22 (Clue 12). The blue thing in his hand was his <strong>paper rosette</strong> — every exhibitor got one at 13:00 (Clues 1 + 11) — while the real ribbon is silk with a gold edge and a brass pin (Clue 2). And by 14:14 the ribbon was already pinned — by the photographer's secret photo session (Clues 6 + 10).</li>
+      <li><strong>"Teacher Paula lost it on one of her box trips!"</strong> She did carry the box all morning (Clue 5). But the trip log is secretary Līga's own log, and its last entry is the 11:05 return — with the ribbon seen in the box (Clue 5). The ribbon was photographed on the prize table at 13:55, hours after her last trip (Clue 4). And after lunch Paula was with the judges at 14:00 and never went near the prize table until the alarm (Clues 9 + 11).</li>
+      <li><strong>"It blew out of the open doors — it's that blue scrap in the corridor!"</strong> The doors really did stand wide open, and a gust really did blow through (Clue 7). But the ribbon was pinned on the volcano board at 14:14 — <em>before</em> the doors opened (Clues 6 + 10). The blue scrap in the corridor is Marta's own blue tissue paper from her River Delta project, torn at 13:45 (Clue 12) — paper, not silk with a gold edge (Clue 2). And in every later photo showing the ribbon, the ribbon is on the volcano (Clue 14).</li>
+      <li><strong>"Zane kept it — it's in her camera bag!"</strong> She was the last person seen at the volcano, and photographers do carry big bags. But Marta saw her walk away at 14:14 carrying only her camera — nothing blue in her hands (Clue 12). Her contact sheet accounts for every single photo, and after 14:14 the ribbon appears only in photos D and E — on the volcano (Clue 14). And she was <em>asked</em> to pin it there, by Teacher Paula, in writing (Clue 10). An open job — not a secret theft.</li>
+    </ul>
+  </div>
+
+  <h3>🔍 How you could have known</h3>
+  <ol>
+    <li><strong>The ribbon was on the prize table at 13:55.</strong> Zane's photo shows it lying on top of the closed ribbon box (Clue 4). The box had been back on the prize table since 11:05, with the ribbon seen inside it (Clue 5). Nothing took the ribbon before 13:55.</li>
+    <li><strong>Teacher Paula's box trips are innocent.</strong> The trip log belongs to secretary Līga — not to Paula — and its last entry is the 11:05 return, ribbon seen (Clue 5). After lunch, until the alarm, Paula never went near the prize table (Clue 11, Card C), and at 14:00 she was signing the score sheet with the judges (Clue 9).</li>
+    <li><strong>The winner was decided at 14:00 — and it was the volcano.</strong> The judges' score sheet is signed at 14:00: Mount Maple first, with 47 points (Clue 9). But the announcement is not until 15:30 (Clue 1) — so for an hour and a half, the result is a secret.</li>
+    <li><strong>Paula asked Zane to take the ribbon photo in secret.</strong> Paula's own handwriting on the schedule card names the winner, says "SECRET until 15:30", and asks for the ribbon photo at the volcano at 14:10 (Clue 10) — written at 14:05, just after the 14:00 signing (Clue 9).</li>
+    <li><strong>At 14:14 the ribbon was pinned on the volcano.</strong> Photo D shows it pinned on the top right corner of the display board, its brass pin through the board's corner (Clue 6). Zane's card ticks the same moment: "14:14 — volcano + ribbon ✓" (Clue 10).</li>
+    <li><strong>Zane did it openly, as her job — and kept nothing.</strong> Her assignment came from Paula, in writing (Clue 10). Marta saw her walk away from the volcano carrying only her camera, nothing blue in her hands (Clue 12). Her contact sheet accounts for every photo she took (Clue 14).</li>
+    <li><strong>Nino never left his table.</strong> The judges saw him at his volcano at 13:20, demonstrating his pump (Clue 9). Marta, at the next table, watched him there from 13:50 to 14:40, fixing the pump the whole time (Clue 11, Card A) — and he was still there when the backdrop fell at 14:22 (Clue 12).</li>
+    <li><strong>The blue thing in Nino's hand was a paper rosette.</strong> Every exhibitor received a blue paper rosette at 13:00 (Clue 1). Ana saw Nino's blue thing and knew it well — her own rosette is pinned on her own board (Clue 11, Card B). The real ribbon is silk, with a gold edge and a brass pin (Clue 2). Paper is not silk.</li>
+    <li><strong>The twist: at 14:22, the backdrop fell over the volcano table.</strong> Mr. Ozols opened both hall doors wide at 14:20, and his log records the gust — and the fall — at 14:22 (Clue 7). Marta heard the whoosh-flap and saw it fall "like a tent" (Clue 12). And now Leo's drawing makes sense: at 14:30, the volcano really was "under a big white blanket" (Clue 3).</li>
+    <li><strong>The empty box is not a theft scene.</strong> Photo F at 14:24 shows the box open and empty, its lid folded back flat (Clue 8) — and the lid <em>always</em> folds back flat and creases; the crease is not damage (Clue 2). The box is empty because the ribbon was taken out at about 14:10, for the photo (Clue 10) — not snatched away in a panic.</li>
+    <li><strong>The ribbon never went to the corridor.</strong> The blue scrap there is Marta's own blue tissue paper from the River Delta, torn at 13:45 (Clue 12). The ribbon is silk with a gold edge (Clue 2). And the contact sheet agrees: photo C shows the ribbon on the prize table at 13:55, and after 14:14 it appears only in photos D and E — on the volcano (Clue 14).</li>
+    <li><strong>Where — exactly.</strong> The ribbon is pinned on the top right corner of the volcano project's display board, on the volcano table in row 2 of the Main Hall, underneath the fallen white photo backdrop that lies over the whole table (Clues 6 + 7 + 12 + 13). Lift the backdrop, detectives — the announcement can go ahead at 15:30!</li>
+  </ol>
+
+  <div class="herrings">
+    <h3 style="margin-top:0;">⭐ Detective+ answers</h3>
+    <ul>
+      <li><strong>Challenge 1 — the blue scrap is not the ribbon:</strong> Marta says the scrap is her own blue tissue paper from the River Delta, torn at 13:45 (Clue 12). And the inventory card describes the real ribbon: blue <em>silk</em> with a gold edge and a brass pin (Clue 2). Tissue paper is not silk — the scrap could never be the ribbon.</li>
+      <li><strong>Challenge 2 — the backdrop fell at 14:22:</strong> the door log opens the doors at 14:20 and records the gust and the fall at 14:22 (Clue 7); the photos alone narrow it down — standing at 14:14 (Clue 6), down by 14:24 (Clue 8) — and the log pins the exact minute.</li>
+      <li><strong>Challenge 3 — Paula could not have pinned it herself:</strong> her last contact with the box was the 11:05 return in Līga's log (Clue 5); the ribbon was still on the prize table at 13:55 (Clue 4); and from 14:00 she was with the judges and never near the prize table after lunch, until the alarm (Clues 9 + 11, Card C).</li>
+    </ul>
+  </div>
+
+  <p><em>Zane's secret was a kind one — a surprise being prepared. But a surprise that nobody is told about can look exactly like a mystery. In Maplebrook, we always tell a friend! (And a good detectives' report might help the school make a new rule: ribbon photos AFTER the announcement — or at least, tell the caretaker!)</em></p>
+  <p><strong>🎉 The ribbon is found! Lift the backdrop, unpin the ribbon, and carry it to the stage — the winners' announcement goes ahead at 15:30!</strong></p>
+</div>
+
+<p style="text-align:center; color:#555; font-family:'Trebuchet MS',sans-serif; font-size:13px;">Family Quest · Case #5 — one of 12 cases in the full set!</p>
+
+</div>
+
+<script>
+(function () {
+  var opened = {};
+  var cards = document.querySelectorAll('[data-clue]');
+  var progress = document.getElementById('progress');
+  function updateProgress() {
+    var n = Object.keys(opened).length;
+    progress.textContent = 'Clues opened: ' + n + ' / 14' + (n === 14 ? ' — time to build your timeline and write your Detective Report! 🕵️' : '');
+  }
+  cards.forEach(function (card, i) {
+    var state = card.querySelector('.state');
+    card.querySelector('.head').addEventListener('click', function () {
+      card.classList.toggle('open');
+      var isOpen = card.classList.contains('open');
+      if (isOpen) { opened[i] = true; }
+      state.textContent = isOpen ? 'Opened ✓ (tap to close)' : 'Tap to open';
+      updateProgress();
+    });
+  });
+
+  var checkBtn = document.getElementById('checkBtn');
+  var confirmBox = document.getElementById('confirmBox');
+  var needAll = document.getElementById('needAll');
+  var solution = document.getElementById('solution');
+  var verdict = document.getElementById('verdict');
+
+  checkBtn.addEventListener('click', function () {
+    var who = document.getElementById('who').value;
+    var where = document.getElementById('where').value;
+    var why = document.getElementById('why').value;
+    if (!who || !where || !why) {
+      needAll.style.display = 'block';
+      confirmBox.style.display = 'none';
+      return;
+    }
+    needAll.style.display = 'none';
+    confirmBox.style.display = 'block';
+    confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('noBtn').addEventListener('click', function () {
+    confirmBox.style.display = 'none';
+    document.getElementById('reportCard').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('yesBtn').addEventListener('click', function () {
+    var score = 0;
+    if (document.getElementById('who').value === 'zane') score++;
+    if (document.getElementById('where').value === 'volcano') score++;
+    if (document.getElementById('why').value === 'photo') score++;
+    var team = document.getElementById('teamName').value.trim();
+    var name = team ? 'Well done, ' + team + '! ' : '';
+    if (score === 3) {
+      verdict.textContent = '🏆 ' + name + 'CASE SOLVED — 3 out of 3! The announcement goes ahead at 15:30. Maplebrook salutes you, detectives!';
+    } else if (score === 2) {
+      verdict.textContent = '🔎 ' + name + 'So close — 2 out of 3! Read the full solution below to see the one piece that slipped away.';
+    } else if (score === 1) {
+      verdict.textContent = '🧩 ' + name + '1 out of 3 — a tricky case! The full solution below shows how the clues fit together.';
+    } else {
+      verdict.textContent = '🌱 ' + name + '0 out of 3 this time — every great detective starts somewhere! Read the solution below, then try another case.';
+    }
+    confirmBox.style.display = 'none';
+    solution.style.display = 'block';
+    solution.scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
