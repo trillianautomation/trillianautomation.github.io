@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Quest — Case #4: The Campsite Lantern Mystery (Print &amp; Play)</title>
+<style>
+  @page { size: A4; margin: 7mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a; margin: 0; background: #fff; }
+  .page { page-break-after: always; page-break-inside: avoid; break-inside: avoid; padding: 1mm 2mm; max-width: 190mm; margin: 0 auto; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  .box, .clue, .note, .receipt, .slip, .photo, .verdict, .herrings { page-break-inside: avoid; break-inside: avoid; }
+  h1, h2, h3 { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  h1 { font-size: 28pt; margin: 3mm 0 2mm; line-height: 1.1; }
+  h2 { font-size: 15pt; margin: 0 0 2mm; }
+  h3 { font-size: 11.5pt; margin: 0 0 1.5mm; }
+  p, li { font-size: 10.3pt; line-height: 1.27; }
+  p { margin: 1mm 0; }
+  ul, ol { margin: 1.2mm 0; padding-left: 6mm; }
+  li { margin-bottom: 0.6mm; }
+  .center { text-align: center; }
+  .series { letter-spacing: 3px; text-transform: uppercase; font-size: 12pt; font-family: 'Trebuchet MS', sans-serif; }
+  .sub { font-style: italic; color: #444; }
+  .box { border: 2px solid #1a1a1a; border-radius: 6px; padding: 2mm 3.5mm; margin: 1.5mm 0; }
+  .promise { border-style: dashed; }
+  .clue { border: 2px solid #1a1a1a; border-radius: 6px; padding: 1.8mm 3.5mm; margin: 1.2mm 0 2mm 0; background: #fff; }
+  .clue .num { font-family: 'Trebuchet MS', sans-serif; font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; color: #666; }
+  table.chart { border-collapse: collapse; width: 100%; margin: 1.5mm 0; }
+  table.chart th, table.chart td { border: 1.5px solid #1a1a1a; padding: 0.7mm 2mm; text-align: center; font-size: 9.5pt; }
+  table.chart td.l, table.chart th.l { text-align: left; }
+  .note { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 10.3pt; line-height: 1.28; border: 1.5px solid #1a1a1a; padding: 2mm 3.5mm; }
+  .receipt, .slip { font-family: 'Courier New', monospace; border: 1.5px dashed #1a1a1a; padding: 2mm 3.5mm; font-size: 9.5pt; line-height: 1.22; margin: 1.5mm 0; }
+  .photo { background: #fff; color: #111; border: 3px solid #111; border-radius: 6px; padding: 2mm 3mm; }
+  .photo .cap { font-family: 'Trebuchet MS', sans-serif; font-size: 9.5pt; line-height: 1.3; }
+  .write-line { border-bottom: 1.5px solid #999; height: 7mm; }
+  table.wl td { border-bottom: 1.5px solid #999; height: 8mm; }
+  table.wl7 td { height: 6mm; }
+  .stars { font-size: 20pt; letter-spacing: 6px; }
+  .flip { transform: rotate(180deg); font-size: 8.3pt; line-height: 1.18; }
+  .flip h2 { font-size: 13pt; margin: 1.8mm 0 1mm 0; }
+  .flip h3 { font-size: 10pt; margin: 1.8mm 0 1mm 0; }
+  .flip p, .flip li { font-size: 8.3pt; line-height: 1.18; margin: 1.2mm 0; }
+  .verdict { font-family: 'Trebuchet MS', sans-serif; font-size: 11pt; text-align: center; border: 2px dashed #1a1a1a; border-radius: 6px; padding: 2mm; margin: 2mm 0; background: #fff; }
+  .herrings { border: 1.5px dashed #b3541e; border-radius: 6px; padding: 2mm 3mm; margin: 2mm 0; }
+  .big-btn { font-family: 'Trebuchet MS', sans-serif; font-size: 11pt; }
+  @media print { body { margin: 0; background: #fff; } .page { max-width: none; } .noprint { display: none; } }
+</style>
+</head>
+<body>
+
+<p class="noprint center" style="color:#fff; padding:10px;">🖨️ <span class="big-btn">Print this file: 8 pages, A4, margins "None", scale 100%. Then cut nothing — just fold, read, and play!</span></p>
+
+<!-- ================= PAGE 1 — COVER ================= -->
+<div class="page center">
+  <div class="series" style="margin-top:26mm;">★ Family Quest ★</div>
+  <svg width="150" height="150" viewBox="0 0 120 120" aria-label="The Guiding Lantern with the camp's gold pine-tree badge">
+    <line x1="60" y1="6" x2="60" y2="18" stroke="#1a1a1a" stroke-width="3"/>
+    <path d="M42 18 A 18 11 0 0 1 78 18" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+    <rect x="40" y="18" width="40" height="9" fill="#1a1a1a"/>
+    <rect x="45" y="27" width="30" height="56" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+    <path d="M60 40 L68 56 L61 56 L70 70 L50 70 L59 56 L52 56 Z" fill="#f2b705" stroke="#1a1a1a" stroke-width="1.2"/>
+    <rect x="38" y="83" width="44" height="8" fill="#1a1a1a"/>
+    <path d="M26 42 L14 34 M26 60 L12 60 M94 42 L106 34 M94 60 L108 60" stroke="#f2b705" stroke-width="3.5"/>
+  </svg>
+  <h1>The Campsite<br>Lantern Mystery</h1>
+  <p class="sub">Case #4 · A Maplebrook Mystery</p>
+  <div class="box" style="max-width:130mm; margin:14mm auto 0; text-align:left;">
+    <p style="margin:4px 0;">🕵️ <strong>Detectives:</strong> 1–4 players</p>
+    <p style="margin:4px 0;">🎂 <strong>Ages:</strong> 8+ — with a Detective+ layer for older kids (10+) and grown-ups</p>
+    <p style="margin:4px 0;">⏱️ <strong>Time:</strong> 45–60 minutes</p>
+    <p style="margin:4px 0;">✏️ <strong>You need:</strong> this printout, a pencil — and scissors for the badge below</p>
+    <p style="margin:4px 0;">🔎 <strong>The case:</strong> It is Campfire Night at Camp Pine Lake, and the camp's Guiding Lantern has vanished from its post — less than an hour before the Lantern Walk. Fourteen clues. Three suspects. One truth.</p>
+  </div>
+  <div class="box" style="max-width:130mm; margin:10mm auto 0; text-align:left;">
+    <h3 style="margin-top:0; text-align:center;">✂️ Print &amp; Cut: The Lantern Leader Badge</h3>
+    <p style="text-align:center; margin:1mm 0;">
+      <svg width="72" height="72" viewBox="0 0 100 100" aria-label="The Lantern Leader badge: a round badge with the gold pine tree">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M50 24 L59 42 L52 42 L61 56 L39 56 L48 42 L41 42 Z" fill="#f2b705" stroke="#1a1a1a" stroke-width="1.2"/>
+        <polygon points="50,60 51.8,64.2 56.3,64.4 53,67.2 54.1,71.6 50,69.2 45.9,71.6 47,67.2 43.7,64.4 48.2,64.2" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+        <text x="50" y="82" text-anchor="middle" font-size="8.5" font-family="Trebuchet MS" font-weight="bold">LANTERN LEADER</text>
+      </svg>
+    </p>
+    <p>Cut out the badge — tonight's Lantern Walk leader wears it! <strong>Easy hands (ages 6–7):</strong> cut only the big badge, along the thick dashed line, and tape it on — no hole needed. <strong>Grown-up step:</strong> a grown-up pokes the small star hole for the string — or skip it and use tape. The badge is a prop, never a clue. ⭐ Sharp eyes: somewhere in this case there is a <strong>hidden message</strong> — not evidence, just for you.</p>
+  </div>
+  <p style="margin-top:10mm; font-size:13px; color:#555;">Family Quest · Case #4 of 12 · Print &amp; Play Edition</p>
+</div>
+
+<!-- ================= PAGE 2 — HOW TO PLAY + STORY + BADGE + CLUES 1–2 ================= -->
+<div class="page">
+  <h2>📖 How to Play</h2>
+  <ol>
+    <li><strong>Read the story</strong> below together. A mystery has happened at Camp Pine Lake!</li>
+    <li><strong>Open the clues one at a time</strong>, in order (pages 2–6). Talk about each clue: <em>What does it tell us? What does it NOT tell us?</em></li>
+    <li><strong>Build your timeline</strong> on page 7 as you go. Real detectives write things down!</li>
+    <li><strong>Fill in the Detective Report</strong> (page 7): WHO did it, WHERE the lantern is, and WHY.</li>
+    <li><strong>Only then</strong> turn to page 8 — the solution is printed upside down, so nobody can peek by accident. Turn the page around and check your answers!</li>
+  </ol>
+  <div class="box promise">
+    <strong>⭐ Your Detective Promise:</strong> Everyone in this story tells the truth about what they did — but nobody tells you <em>everything</em>. The clues do.
+  </div>
+  <h2>🏕️ The Story</h2>
+  <p>It is Campfire Night at <strong>Camp Pine Lake</strong> — the best night of the summer! After the campfire songs, the whole camp will follow the <strong>Guiding Lantern</strong> — the camp's biggest, brightest lantern, with the gold pine-tree badge on its glass — down the shore path for the famous <strong>Lantern Walk</strong> at 20:30.</p>
+  <p>But at <strong>19:35</strong>, in the middle of the songs, Camp Leader Marta went to check the lantern post at the fire circle… and the post was <strong>EMPTY</strong>. The Guiding Lantern was gone — less than an hour before the walk!</p>
+  <p>Three people were near the fire circle this evening: <strong>Rosa the Camp Cook</strong> — her store tent is dark inside, and she needed light to work; <strong>Benny the Junior Camper</strong> (age 11) — the older kids dared him to "borrow something big"; and <strong>Mr. Alder the Night Watchman</strong> — his own lantern broke last week. Detectives don't guess — they check <strong>clues</strong>, all fourteen of them. Find the Guiding Lantern before 20:30!</p>
+
+  <div class="clue">
+    <div class="num">Clue 1 of 14</div>
+    <h3>📋 The Camp Day Board</h3>
+    <p><strong>The board by the camp gate — Camp Pine Lake, Campfire Night:</strong></p>
+    <table class="chart">
+      <tr><td><strong>15:00</strong></td><td class="l">Lake games — swimming, boats and shore games</td></tr>
+      <tr><td><strong>17:00</strong></td><td class="l">Tent time &amp; tidy-up</td></tr>
+      <tr><td><strong>18:30</strong></td><td class="l">Supper at the cook tent</td></tr>
+      <tr><td><strong>19:30</strong></td><td class="l">Campfire songs at the fire circle</td></tr>
+      <tr><td><strong>20:30</strong></td><td class="l">THE LANTERN WALK — the whole camp follows the Guiding Lantern</td></tr>
+      <tr><td><strong>21:30</strong></td><td class="l">Lights-out — sleep well, campers!</td></tr>
+    </table>
+    <p>⭐ <strong>Our treasure:</strong> The Guiding Lantern — the camp's biggest lantern, with the camp's <strong>gold pine-tree badge</strong> painted on its glass. It hangs on the <strong>lantern post at the fire circle</strong>, and it is the light the whole camp follows on the Lantern Walk.</p>
+    <p>Camp rule, known by heart by every camper: <em>after the Lantern Walk, the lantern is always hung back on its post.</em></p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 2 of 14</div>
+    <h3>📸 Photo: Setting Up the Fire Circle (18:05)</h3>
+    <div class="photo">
+      <p class="cap">📸 Camp Leader Marta took this photo at <strong>18:05</strong>, while the fire circle was being set up for the evening. Look at the lantern post — and at who is doing which job.</p>
+      <svg width="100%" height="94" viewBox="0 0 640 200" aria-label="Fire circle photo: the Guiding Lantern on its post, Rosa at the cook tent with a headlamp, Benny carrying the fork bucket">
+        <line x1="0" y1="168" x2="640" y2="168" stroke="#111" stroke-width="2"/>
+        <line x1="470" y1="168" x2="470" y2="34" stroke="#111" stroke-width="4"/>
+        <line x1="470" y1="34" x2="518" y2="34" stroke="#111" stroke-width="4"/>
+        <rect x="494" y="40" width="28" height="40" fill="none" stroke="#b8860b" stroke-width="3"/>
+        <path d="M508 48 L513 58 L509 58 L514 66 L502 66 L507 58 L503 58 Z" fill="#b8860b"/>
+        <text x="408" y="104" font-size="13" font-family="Trebuchet MS" font-weight="bold">THE GUIDING LANTERN — ON ITS POST</text>
+        <g fill="none" stroke="#111" stroke-width="2.5"><circle cx="110" cy="158" r="9"/><circle cx="138" cy="162" r="9"/><circle cx="166" cy="158" r="9"/></g>
+        <path d="M138 156 C 128 138, 136 128, 138 118 C 140 128, 148 138, 138 156 Z" fill="#b8860b"/>
+        <text x="76" y="192" font-size="12" font-family="Trebuchet MS">FIRE CIRCLE</text>
+        <path d="M252 168 L292 96 L332 168 Z" fill="none" stroke="#111" stroke-width="2.5"/>
+        <text x="238" y="192" font-size="12" font-family="Trebuchet MS">COOK TENT</text>
+        <circle cx="368" cy="118" r="9" fill="#111"/>
+        <circle cx="368" cy="112" r="5" fill="#b8860b"/>
+        <path d="M368 127 L368 156 M368 136 L384 146 M368 156 L358 168 M368 156 L378 168" stroke="#111" stroke-width="3" fill="none"/>
+        <text x="336" y="192" font-size="12" font-family="Trebuchet MS">ROSA — HEADLAMP ON</text>
+        <circle cx="566" cy="106" r="8" fill="#111"/>
+        <path d="M566 114 L566 142 M566 122 L548 132 M566 142 L557 164 M566 142 L576 164" stroke="#111" stroke-width="3" fill="none"/>
+        <path d="M530 132 L548 132 L545 152 L533 152 Z" fill="none" stroke="#111" stroke-width="2"/>
+        <text x="500" y="192" font-size="12" font-family="Trebuchet MS">BENNY — FORK BUCKET</text>
+      </svg>
+      <p class="cap">Rosa is at the cook-tent door with her <strong>headlamp</strong> on her forehead. Benny is carrying the <strong>fork bucket</strong> to the fire circle — that is his tent's job before supper. And the Guiding Lantern — big and round, with its gold pine badge — hangs on its post. <strong>It was still there at 18:05.</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 3 — CLUES 3–5 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 3 of 14</div>
+    <h3>📜 The Camp Log (Today)</h3>
+    <p><strong>The camp log, kept by Camp Leader Marta — every entry in her hand, signed M.:</strong></p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Entry</th></tr>
+      <tr><td>15:00</td><td class="l">Lake games — all campers accounted for</td></tr>
+      <tr><td>17:00</td><td class="l">Tent time &amp; tidy-up</td></tr>
+      <tr><td>18:05</td><td class="l">Guiding Lantern checked — hanging on its post ✓</td></tr>
+      <tr><td>18:30</td><td class="l">Supper served at the cook tent</td></tr>
+      <tr><td>19:30</td><td class="l">Campfire songs begin</td></tr>
+      <tr><td><strong>19:35</strong></td><td class="l"><strong>Lantern post found EMPTY — the Guiding Lantern is gone!</strong></td></tr>
+      <tr><td>20:30</td><td class="l">Lantern Walk — lantern needed!</td></tr>
+    </table>
+    <p>The log is a neutral camp record: Marta writes down what she sees, when she sees it. Between <strong>18:05</strong> and <strong>19:35</strong>, the lantern left its post. Everything else is up to you, detectives.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 4 of 14</div>
+    <h3>🍲 Rosa's Statement &amp; the Supper Menu</h3>
+    <p><strong>Rosa the Camp Cook, asked about her evening:</strong></p>
+    <div class="note">
+      <p style="margin:0;">"Supper ran from <strong>18:30 to 19:05</strong> — soup, then cocoa. My store tent is dark inside, so I worked with my <strong>headlamp</strong> on, like always — the campers say I look like a lighthouse! After supper I washed up at the outdoor sink until songs time. I never touched the Guiding Lantern — it is far too big for my little tent jobs."</p>
+    </div>
+    <div class="slip">
+      <strong>TONIGHT'S SUPPER</strong><br>
+      🍅 Tomato soup · 🍞 Bread · ☕ Cocoa<br>
+      <em>Served 18:30–19:05 — R.</em>
+    </div>
+    <p>That is Rosa's own account. Detectives believe statements only when the other clues agree with them — check hers as you go.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 5 of 14</div>
+    <h3>⚓ The Jetty Log, Page 1</h3>
+    <p><strong>The jetty log lives in the jetty box, down the shore path. Everyone who uses a boat or borrows jetty gear writes in it. Page 1:</strong></p>
+    <div class="receipt">
+      JETTY LOG — PAGE 1<br>
+      --------------------------------<br>
+      18:20 — Family Novaks: took the BLUE boat out (2 adults, 1 child). Back by 19:00. — N.<br>
+      18:50 — B. (junior camper): signed out 1 life vest, small size. For the shore games.<br>
+      19:00 — Novaks back: BLUE boat tied at jetty cleat 2. — N.<br>
+      --------------------------------<br>
+      <em>Please sign every boat and every borrowing. — the Camp Office</em>
+    </div>
+    <p>A log is a neutral record — the entries say what their writers saw, at the time they wrote them. Keep this page safe: logs sometimes have more than one page…</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 4 — CLUES 6–8 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 6 of 14</div>
+    <h3>✉️ Benny's Statement &amp; the Dare Note</h3>
+    <p><strong>Benny, junior camper, age 11 — asked what he borrowed:</strong></p>
+    <div class="note">
+      <p style="margin:0;">"The older kids dared me to borrow something BIG from the fire circle before songs. At <strong>18:50</strong> I took the <strong>long marshmallow fork</strong> from the fork bucket and hid it under the Marshmallow Bench by our tent. That's all I took — honest! Then I went down to the jetty to sign out a life vest for the shore games, and I watched the boats come in. The fork is still under the bench — go and look!"</p>
+    </div>
+    <div class="slip">
+      <strong>THE DARE NOTE</strong> (pencil, from the Big Tent — some letters are circled, for some reason):<br>
+      "<b>M</b>ister Benny! You <b>A</b>re da<b>R</b>ed: borrow <b>S</b>omething BIG from the fire circle before songs — the w<b>H</b>ole Big Tent is watching! Hide it by the <b>M</b>arshmallow Bench <b>A</b>fter supper and you wi<b>LL</b> be a legend. Fail, and you <b>O</b>we us three marshmallo<b>W</b>s!" — the Big Tent<br>
+      <em>Circled letters, in order: M · A · R · S · H · M · A · L · L · O · W. Benny says he never even noticed them.</em>
+    </div>
+    <p>Benny admits the dare — and admits taking something. Detectives now have to work out <em>exactly what</em> he took, and <em>when</em>. His statement alone doesn't prove it. The other clues will.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 7 of 14</div>
+    <h3>🌙 Mr. Alder's Statement</h3>
+    <p><strong>Mr. Alder the Night Watchman, asked about his evening:</strong></p>
+    <div class="note">
+      <p style="margin:0;">"I did my round as always: fire circle, tents, jetty, and back. My own lantern broke last week — I dropped it on the jetty stones — so this week I carry a <strong>torch in my pocket</strong>. At songs time I was by the fire circle, checking the woodpile. I take the Lantern Walk seriously; I would never leave this camp without light for the children."</p>
+    </div>
+    <p>Read it the detective way: everything he says can be checked — and remember, a true statement is not always the <em>whole</em> story. What did he <em>not</em> mention?</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 8 of 14</div>
+    <h3>📸 Photo: Supper at the Cook Tent (18:52)</h3>
+    <div class="photo">
+      <p class="cap">📸 A camper's parent took this photo at supper, <strong>18:52</strong>. Rosa is serving cocoa. Look at her forehead — and look at the very edge of the picture.</p>
+      <svg width="100%" height="118" viewBox="0 0 640 200" aria-label="Supper photo: Rosa serving by headlamp; the Guiding Lantern still on its post at the edge">
+        <line x1="0" y1="168" x2="640" y2="168" stroke="#111" stroke-width="2"/>
+        <rect x="180" y="120" width="220" height="10" fill="#111"/>
+        <line x1="200" y1="130" x2="200" y2="168" stroke="#111" stroke-width="3"/>
+        <line x1="380" y1="130" x2="380" y2="168" stroke="#111" stroke-width="3"/>
+        <g fill="none" stroke="#111" stroke-width="2"><circle cx="230" cy="108" r="8"/><circle cx="264" cy="108" r="8"/><circle cx="298" cy="108" r="8"/><circle cx="332" cy="108" r="8"/></g>
+        <circle cx="128" cy="82" r="11" fill="#111"/>
+        <circle cx="128" cy="75" r="6" fill="#b8860b"/>
+        <path d="M134 84 L226 112 L222 126 L130 100 Z" fill="#b8860b" opacity="0.3"/>
+        <path d="M128 93 L128 136 M128 106 L162 122 M128 136 L114 164 M128 136 L142 164" stroke="#111" stroke-width="3" fill="none"/>
+        <text x="40" y="192" font-size="12" font-family="Trebuchet MS">ROSA — SERVING BY HEADLAMP</text>
+        <g stroke="#111" stroke-width="3" fill="none">
+          <circle cx="468" cy="102" r="8"/><path d="M468 110 L468 146 M468 146 L459 166 M468 146 L477 166"/>
+          <circle cx="508" cy="106" r="8"/><path d="M508 114 L508 148 M508 148 L500 166 M508 148 L516 166"/>
+          <circle cx="548" cy="102" r="8"/><path d="M548 110 L548 146 M548 146 L540 166 M548 146 L556 166"/>
+        </g>
+        <text x="452" y="192" font-size="12" font-family="Trebuchet MS">THE COCOA QUEUE</text>
+        <line x1="612" y1="168" x2="612" y2="52" stroke="#111" stroke-width="4"/>
+        <line x1="612" y1="52" x2="588" y2="52" stroke="#111" stroke-width="4"/>
+        <rect x="576" y="58" width="22" height="32" fill="none" stroke="#b8860b" stroke-width="3"/>
+        <text x="512" y="42" font-size="12" font-family="Trebuchet MS" font-weight="bold">STILL THERE!</text>
+      </svg>
+      <p class="cap">The beam of the <strong>headlamp on Rosa's forehead</strong> is what lights the serving table. And at the edge of the picture stands the lantern post — with the <strong>Guiding Lantern still hanging on it at 18:52</strong>. (Benny is not in this photo at all.)</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 5 — CLUES 9–11 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 9 of 14</div>
+    <h3>📸 Photo: Sunset from the Shore Path (19:12)</h3>
+    <div class="photo">
+      <p class="cap">📸 A parent walked up the shore path at <strong>19:12</strong> and photographed the sunset from across the cove. The camera caught the far end of the jetty — and something nobody expected.</p>
+      <svg width="100%" height="118" viewBox="0 0 640 200" aria-label="Sunset photo: the blue boat loose against the rocks, away from the jetty">
+        <circle cx="80" cy="36" r="20" fill="#b8860b" opacity="0.8"/>
+        <path d="M0 128 C 90 118, 190 134, 300 124 C 420 114, 540 132, 640 122 L640 200 L0 200 Z" fill="#dfe9f2"/>
+        <path d="M330 130 L560 108 L560 122 L330 146 Z" fill="none" stroke="#111" stroke-width="3"/>
+        <circle cx="540" cy="106" r="5" fill="none" stroke="#111" stroke-width="2.5"/>
+        <rect x="598" y="52" width="42" height="76" fill="none" stroke="#111" stroke-width="2.5"/>
+        <text x="380" y="92" font-size="12" font-family="Trebuchet MS">THE JETTY</text>
+        <text x="556" y="42" font-size="12" font-family="Trebuchet MS">BOATHOUSE</text>
+        <path d="M96 140 L196 140 L178 160 L114 160 Z" fill="none" stroke="#2f6fb3" stroke-width="3.5"/>
+        <line x1="120" y1="140" x2="86" y2="126" stroke="#2f6fb3" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M56 168 l16 -12 l13 10 l15 -14 l14 12 l12 -9 l11 12 Z" fill="none" stroke="#111" stroke-width="2.2"/>
+        <text x="56" y="192" font-size="12" font-family="Trebuchet MS" font-weight="bold">THE BLUE BOAT — LOOSE, BY THE ROCKS</text>
+      </svg>
+      <p class="cap">The blue boat is <strong>not at the jetty</strong>. It is bumping against the rocks across the cove, its rope trailing in the water. (The jetty's lantern post is out of the picture, behind the boathouse.) But the jetty log said the boat was <strong>tied at 19:00</strong>… so what happened between 19:00 and 19:12?</p>
+    </div>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 10 of 14</div>
+    <h3>⚓ The Jetty Log, Page 2</h3>
+    <p><strong>Wait — the jetty log has a second page. Turn it over, detectives:</strong></p>
+    <div class="receipt">
+      JETTY LOG — PAGE 2<br>
+      --------------------------------<br>
+      19:20 — Blue boat found loose against the rocks — rope slipped off cleat 2. Re-tied at cleat 3 with the spare rope from the jetty box. — A.<br>
+      19:22 — Jetty box locked. Spare rope now on cleat 3. — A.<br>
+      --------------------------------<br>
+      Jetty box contents: spare rope (pale hemp) · boathook · this log.
+    </div>
+    <p>So somebody <em>was</em> at the jetty at 19:20, doing heavy two-handed work in the dark. The entry is signed with one letter only: <strong>"A."</strong> Who is A.? And what light did A. work by? Keep both questions open — the answers are coming.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 11 of 14</div>
+    <h3>📸 Photo: Campfire Songs (19:31)</h3>
+    <div class="photo">
+      <p class="cap">📸 Marta took this photo one minute after the songs began, <strong>19:31</strong>. Everyone is in it. Look at <em>where</em> each suspect is — and look closely at one sleeve.</p>
+      <svg width="100%" height="118" viewBox="0 0 640 200" aria-label="Songs photo: Alder at the woodpile with pale fibres on his sleeve, Rosa at the sink, Benny wearing the life vest">
+        <line x1="0" y1="168" x2="640" y2="168" stroke="#111" stroke-width="2"/>
+        <path d="M300 158 C 288 138, 298 124, 300 110 C 302 124, 314 138, 300 158 Z" fill="#b8860b"/>
+        <g fill="none" stroke="#111" stroke-width="2.5"><circle cx="254" cy="156" r="8"/><circle cx="282" cy="160" r="8"/><circle cx="318" cy="160" r="8"/><circle cx="346" cy="156" r="8"/></g>
+        <text x="226" y="192" font-size="12" font-family="Trebuchet MS">CAMPERS SINGING</text>
+        <circle cx="420" cy="112" r="8" fill="#111"/>
+        <path d="M420 120 L420 152 M420 152 L412 166 M420 152 L428 166" stroke="#111" stroke-width="3" fill="none"/>
+        <path d="M411 124 L429 124 L427 146 L413 146 Z" fill="#b8860b" opacity="0.7"/>
+        <text x="392" y="192" font-size="12" font-family="Trebuchet MS">BENNY — VEST ON</text>
+        <g fill="none" stroke="#111" stroke-width="2.2"><rect x="56" y="132" width="52" height="12"/><rect x="61" y="120" width="52" height="12"/><rect x="56" y="144" width="52" height="12"/></g>
+        <circle cx="156" cy="92" r="9" fill="#111"/>
+        <path d="M156 101 L156 136 M156 110 L132 126 M156 136 L145 164 M156 136 L168 164" stroke="#111" stroke-width="3" fill="none"/>
+        <path d="M132 126 q-8 4 -12 -2 M132 126 q-10 0 -13 -7" stroke="#b8860b" stroke-width="2.2" fill="none"/>
+        <text x="24" y="192" font-size="12" font-family="Trebuchet MS">MR. ALDER — WOODPILE</text>
+        <text x="24" y="66" font-size="12" font-family="Trebuchet MS" font-weight="bold">PALE FIBRES ON HIS SLEEVE!</text>
+        <rect x="522" y="126" width="60" height="9" fill="#111"/>
+        <line x1="533" y1="135" x2="533" y2="168" stroke="#111" stroke-width="3"/>
+        <line x1="571" y1="135" x2="571" y2="168" stroke="#111" stroke-width="3"/>
+        <circle cx="502" cy="100" r="9" fill="#111"/>
+        <circle cx="502" cy="94" r="5" fill="none" stroke="#111" stroke-width="2"/>
+        <path d="M502 109 L502 140 M502 118 L524 128 M502 140 L492 166 M502 140 L513 166" stroke="#111" stroke-width="3" fill="none"/>
+        <text x="486" y="192" font-size="12" font-family="Trebuchet MS">ROSA — AT THE SINK</text>
+      </svg>
+      <p class="cap">Mr. Alder is by the <strong>woodpile</strong>, exactly where he said he would be at songs time — and something <strong>pale and stringy clings to his sleeve</strong>. Rosa is at the <strong>outdoor sink</strong>, her headlamp dark now. Benny sits with the campers, still wearing the small <strong>life vest</strong>, hands empty.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 6 — CLUES 12–14 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 12 of 14</div>
+    <h3>🗄️ The Store-Tent Inventory Card</h3>
+    <p><strong>The inventory card hangs on the store-tent door, so anyone can check what the tent holds. Marta checked it herself on Monday (✓ M.):</strong></p>
+    <div class="receipt">
+      STORE TENT — EVERYTHING INSIDE<br>
+      (locked at 19:15 tonight; key tag initialled R.)<br>
+      --------------------------------<br>
+      · Flour sacks — 3<br>
+      · Cocoa tins — 6<br>
+      · Spare mugs — 12<br>
+      · Breakfast trays — 8<br>
+      · Headlamp batteries — 4<br>
+      · Lanterns: NONE — the Guiding Lantern is too big for these shelves; it lives on its post.<br>
+      · Headlamp: 1 — on Rosa's head.<br>
+      --------------------------------<br>
+      <em>Checked Monday — ✓ M.</em>
+    </div>
+    <p>This is a camp record, not Rosa's word: the camp leader checks this card herself. Whatever is — and is <em>not</em> — in the store tent is now a fact, not a claim.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 13 of 14</div>
+    <h3>🖍️ Lina's Two Drawings</h3>
+    <p><strong>Lina (age 7) draws everything she sees. Tonight she made two drawings:</strong></p>
+    <div class="photo" style="border-width:2px;">
+      <p class="cap"><strong>Drawing 1 — "The Hiding Place" (before songs):</strong> the juniors' tent and the Marshmallow Bench, with the long fork hidden underneath.</p>
+      <p class="note" style="margin:1mm 0;">"Benny hid the BIG fork under our bench. It is long and skinny, not big and round!"</p>
+      <p class="cap" style="margin-top:2mm;"><strong>Drawing 2 — "The Jetty" (19:10):</strong> Benny at the jetty rail, wearing his life vest, hands empty — and the blue boat drawn away from the jetty, bumping the rocks.</p>
+      <p class="note" style="margin:1mm 0;">"Benny stood at the jetty rail with his vest on. His hands were empty — he was just watching. The blue boat was NOT at the jetty. It was bumpy on the rocks!"</p>
+    </div>
+    <p>A drawing is a witness too: Lina draws what is in front of her, at the time she draws it.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 14 of 14</div>
+    <h3>🗺️ The Campsite Map &amp; the Watchman's Round Card</h3>
+    <svg width="100%" height="150" viewBox="0 0 640 190" aria-label="Campsite map: fire circle, cook and store tents, camper tents, shore path, jetty with boathouse, jetty box and cleats">
+      <rect x="6" y="6" width="628" height="178" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M6 152 C 130 140, 300 160, 460 148 C 540 142, 600 154, 634 150 L634 184 L6 184 Z" fill="#dcebf7"/>
+      <text x="16" y="174" font-size="12" font-family="Trebuchet MS" font-weight="bold">THE LAKE</text>
+      <circle cx="170" cy="58" r="22" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+      <path d="M170 66 C 164 54, 169 46, 170 38 C 171 46, 177 54, 170 66 Z" fill="#b8860b"/>
+      <line x1="170" y1="36" x2="170" y2="16" stroke="#1a1a1a" stroke-width="2.5"/>
+      <rect x="162" y="4" width="16" height="12" fill="none" stroke="#b3001b" stroke-width="2.2"/>
+      <text x="86" y="14" font-size="11" font-family="Trebuchet MS" font-weight="bold">FIRE CIRCLE — POST AT NORTH EDGE</text>
+      <path d="M30 100 L62 62 L94 100 Z" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="22" y="114" font-size="10" font-family="Trebuchet MS">COOK TENT</text>
+      <rect x="104" y="76" width="46" height="24" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="98" y="114" font-size="10" font-family="Trebuchet MS">STORE TENT</text>
+      <rect x="160" y="80" width="24" height="15" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="156" y="114" font-size="10" font-family="Trebuchet MS">SINK</text>
+      <path d="M400 66 L432 30 L464 66 Z" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M486 66 L514 34 L542 66 Z" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="404" y="82" font-size="10" font-family="Trebuchet MS">CAMPER TENTS</text>
+      <rect x="404" y="90" width="104" height="8" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="398" y="112" font-size="10" font-family="Trebuchet MS">MARSHMALLOW BENCH</text>
+      <g fill="none" stroke="#1a1a1a" stroke-width="2"><rect x="282" y="88" width="38" height="9"/><rect x="286" y="79" width="38" height="9"/></g>
+      <text x="276" y="112" font-size="10" font-family="Trebuchet MS">WOODPILE</text>
+      <path d="M186 78 C 240 108, 330 128, 420 146" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <text x="262" y="130" font-size="10" font-family="Trebuchet MS">SHORE PATH</text>
+      <path d="M420 148 L606 138 L606 152 L428 160 Z" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+      <rect x="428" y="124" width="34" height="20" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="404" y="118" font-size="10" font-family="Trebuchet MS">BOATHOUSE</text>
+      <rect x="566" y="116" width="22" height="15" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="540" y="110" font-size="10" font-family="Trebuchet MS">JETTY BOX</text>
+      <circle cx="500" cy="146" r="3.5" fill="#1a1a1a"/><circle cx="538" cy="144" r="3.5" fill="#1a1a1a"/><circle cx="574" cy="142" r="3.5" fill="#1a1a1a"/>
+      <text x="478" y="162" font-size="9" font-family="Trebuchet MS">CLEAT 1</text>
+      <text x="516" y="160" font-size="9" font-family="Trebuchet MS">CLEAT 2</text>
+      <text x="552" y="158" font-size="9" font-family="Trebuchet MS">CLEAT 3</text>
+      <line x1="606" y1="136" x2="606" y2="112" stroke="#b3001b" stroke-width="3"/>
+      <rect x="598" y="98" width="16" height="14" fill="none" stroke="#b3001b" stroke-width="2.2"/>
+      <text x="420" y="92" font-size="10.5" font-family="Trebuchet MS" font-weight="bold" fill="#b3001b">JETTY LANTERN POST — FAR END, LEFT SIDE</text>
+    </svg>
+    <p>Read the map like a detective: <strong>the jetty lantern post stands at the far end of the jetty, on the left-hand side just past cleat 3, beside the jetty box. Campers hang a lantern on it when they need light to work on the boats. From the fire circle you cannot see it — the boathouse stands in the way.</strong></p>
+    <div class="receipt">
+      THE WATCHMAN'S ROUND CARD (pinned in the camp office):<br>
+      Night Watchman's round, every evening: fire circle → tents → shore path → jetty (check the boats and cleats) → back to the fire circle.<br>
+      Watchman on duty tonight: Mr. Alder.<br>
+      Jetty log initials: A. = Mr. Alder (Night Watchman) · N. = the Novak family (guests) · B. = Benny (junior camper — life-vest sign-outs only).
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 7 — TIMELINE + DETECTIVE+ + REPORT ================= -->
+<div class="page">
+  <h2>🕐 Detective's Timeline</h2>
+  <p>Fill in each row — <em>what happened, who was there, and which clue says so</em>. Stuck? Look for the clue you haven't used yet!</p>
+  <table class="chart wl wl7">
+    <tr><th>Time</th><th class="l">What happened?</th><th class="l">Who was there?</th><th class="l">Clue №</th></tr>
+    <tr><td><strong>15:00</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>17:00</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:05</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:30</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:50</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:52</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>19:00</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>19:10</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>19:12</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>19:20</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>19:31</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>19:35</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>20:30</strong></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="box" style="padding:1.5mm 3mm;">
+    <h3 style="margin:0 0 1mm;">🔬 Detective+ Challenge <span style="font-size:9.5pt;">(older kids, 10+, and grown-ups — optional!)</span></h3>
+    <ol style="margin:0;">
+      <li>Prove with <strong>two clues</strong> that the Guiding Lantern was still on its post <em>after</em> Benny took the fork.</li>
+      <li>Prove Mr. Alder was at the jetty between 19:00 and 19:31 using two documents that are <strong>not</strong> his own statement.</li>
+      <li>The jetty log's 19:20 entry is signed "A." List everyone it could <strong>not</strong> be — and the clue that rules each person out.</li>
+    </ol>
+    <p style="margin:0;">The Detective+ answers are at the end of the solution, on page 8. No peeking!</p>
+  </div>
+
+  <h2 style="margin-top:4mm;">🕵️ Detective Report</h2>
+  <p>Detective team name:</p>
+  <div class="write-line"></div>
+  <p><strong>1) WHO took the Guiding Lantern from its post?</strong> (circle one)</p>
+  <p style="font-size:15px; line-height:1.3;">Rosa, the camp cook who serves the supper · Benny, the junior camper who took a dare · Mr. Alder, the watchman who walks the round · Marta, the camp leader who keeps the log · Nobody at all — the wind blew the lantern away</p>
+  <p><strong>2) WHERE is the Guiding Lantern right now?</strong> (circle one)</p>
+  <p style="font-size:15px; line-height:1.3;">Inside the locked store tent beside the cook tent, on the shelf between the flour sacks and the cocoa tins · Under the Marshmallow Bench by the juniors' tent at the east end of the camp, next to a long fork · Inside the blue boat tied at the jetty, under the wooden seat at the back, wrapped in a spare life vest · On the jetty lantern post at the far end of the jetty, on the left-hand side just past cleat 3, beside the jetty box · Behind the woodpile at the fire circle, under the canvas cover, beside the axe stump and the spare logs</p>
+  <p><strong>3) WHY did they take it?</strong> (circle one)</p>
+  <p style="font-size:15px; line-height:1.3;">To light the store tent while setting out the breakfast trays for the morning · To light the jetty while re-tying a drifting boat with both hands · To win a dare for the older campers by borrowing the biggest thing at camp · To keep the lantern safe indoors because the evening wind was rising</p>
+  <p><strong>How sure are you?</strong> Colour in the stars:</p>
+  <p class="stars">☆ ☆ ☆ ☆ ☆</p>
+  <div class="box center">
+    <strong>🛑 STOP!</strong> Do not turn the page until your Detective Report is finished.<br>
+    The solution on page 8 is printed upside down on purpose!
+  </div>
+</div>
+
+<!-- ================= PAGE 8 — SOLUTION (UPSIDE DOWN) ================= -->
+<div class="page">
+  <div class="flip">
+    <h2>✅ The Solution — Case #4: The Campsite Lantern Mystery</h2>
+    <p><strong>WHO:</strong> Mr. Alder, the Night Watchman, took the Guiding Lantern.<br>
+    <strong>WHERE:</strong> It is <strong>on the jetty lantern post at the far end of the jetty, on the left-hand side just past cleat 3, beside the jetty box</strong> — where he hung it while he worked, and where it still hangs now.<br>
+    <strong>WHY:</strong> On his round he found the Novak family's blue boat drifting loose in the dark. Re-tying a boat takes light and both hands — and his own lantern was broken. So he borrowed the camp's one big working lantern, hung it on the jetty post, saved the boat… and told nobody, because to a watchman, that is simply the round. He never stole anything — but he never mentioned it either, and his secret cost the camp an evening of panic.</p>
+    <div class="verdict">🏆 <strong>Score yourselves:</strong> all three answers right = CASE SOLVED, Maplebrook salutes you! · Two right = so close, detectives! · One or none = a tricky case — read "How you could have known" and try Case #5 when it arrives!</div>
+    <div class="herrings">
+      <h3 style="margin-top:0;">🚧 Three false trails — and the clues that cleared them</h3>
+      <ul>
+        <li><strong>"Benny took it — he was dared to borrow something BIG!"</strong> The dare is real (Clue 6), and Benny really did take something from the fire circle at 18:50 (Clue 6). But what he took was the long marshmallow fork — and the Guiding Lantern still hangs on its post in the supper photo at 18:52, two minutes later (Clue 8). The fork is long and skinny; the lantern is big and round (Clues 13 + 2). And at the jetty, Benny's business was a life-vest sign-out (Clue 5) — Lina drew him there at 19:10 with the vest on and his hands completely empty (Clue 13).</li>
+        <li><strong>"Rosa hid it in the store tent — she needed light in there!"</strong> Her tent is dark, and she did lock it at 19:15 (Clues 4 + 12). But Rosa's light is her own headlamp: the supper photo shows it on her forehead, lighting the serving table (Clue 8), and the inventory card — checked by Marta herself — lists "Headlamp: 1 — on Rosa's head" and <em>no lantern of any kind</em> inside the tent (Clue 12). At 19:31 she is at the outdoor sink, exactly where her statement said she would be (Clues 11 + 4).</li>
+        <li><strong>"Nobody took it — the wind blew it away!"</strong> A lakeside evening, a vanished lantern… but the jetty log shows a person re-tying a boat at the jetty at 19:20 (Clue 10), in the very minutes the camp's working lantern is missing — and no clue anywhere reports broken lantern glass or a fallen lantern. The lantern didn't blow away. It was carried, by someone who needed light to work by (Clues 10 + 14).</li>
+      </ul>
+    </div>
+    <h3>🔍 How you could have known</h3>
+    <ol>
+      <li><strong>The window is 18:52 to 19:35.</strong> The lantern hangs on its post at 18:05 (Clues 2 + 3) — and it is <em>still</em> there at 18:52, at the edge of the supper photo (Clue 8). At 19:35 Marta finds the post empty (Clue 3). Whoever took it came after 18:52.</li>
+      <li><strong>Benny's "something BIG" was the fork, not the lantern.</strong> The dare demanded something big from the fire circle (Clue 6); Benny took the long marshmallow fork at 18:50 (Clue 6) — and the lantern was still on its post at 18:52 (Clue 8). The fork is long and skinny; the lantern is big and round (Clues 13 + 2).</li>
+      <li><strong>Benny was at the jetty for a vest, empty-handed.</strong> The jetty log records his life-vest sign-out at 18:50 (Clue 5); Lina drew him at the jetty rail at 19:10 wearing the vest, hands empty (Clue 13). He never carried anything big anywhere.</li>
+      <li><strong>Rosa's light was her own headlamp.</strong> The 18:52 supper photo shows the headlamp on her forehead lighting the serving table (Clue 8); the store-tent inventory card lists "Headlamp: 1 — on Rosa's head" (Clue 12). She never needed the Guiding Lantern.</li>
+      <li><strong>The store tent holds no lantern.</strong> The inventory card — checked by Marta on Monday — lists everything in the locked tent: no lantern of any kind, and the Guiding Lantern is too big for its shelves (Clue 12). The lantern's home is its post (Clue 1).</li>
+      <li><strong>The twist: the blue boat came loose.</strong> The jetty log says the Novaks tied it at cleat 2 at 19:00 (Clue 5). But the 19:12 sunset photo shows it bumping the rocks, away from the jetty, rope trailing in the water (Clue 9) — and Lina's 19:10 drawing shows the same loose boat (Clue 13). Two pictures beat one log line: the rope had slipped.</li>
+      <li><strong>Someone re-tied it in the dark, with both hands.</strong> The jetty log's second page: at 19:20 the boat was found loose and re-tied at cleat 3 with the spare rope (Clue 10). Hauling a boat in and tying a rope takes two hands — and at 19:20 the jetty is dark. Whoever did it needed a proper light, hung up, not held.</li>
+      <li><strong>"A." is Mr. Alder.</strong> The round card's initials key says A. = Mr. Alder, the Night Watchman (Clue 14) — and the watchman's round includes checking the boats and cleats at the jetty (Clue 14).</li>
+      <li><strong>He needed the Guiding Lantern — and he took it.</strong> His own lantern broke last week; all he carries is a torch in his pocket (Clue 7) — and a pocket torch lights nothing while both hands haul a rope. The camp's one big working lantern is the Guiding Lantern (Clue 1). And the pale fibres of the pale hemp spare rope (Clue 10) still cling to his sleeve in the songs photo (Clue 11).</li>
+      <li><strong>He was back by songs — and never went back to the jetty.</strong> The 19:31 photo shows him at the woodpile (Clue 11), exactly where his statement says he was at songs time (Clue 7). The post was found empty at 19:35 (Clue 3). There was no minute to fetch the lantern back — it is still at the jetty.</li>
+      <li><strong>Where — exactly.</strong> He hung it on the jetty lantern post at the far end of the jetty, on the left-hand side just past cleat 3, beside the jetty box (Clue 14), while he worked on the boats at cleats 2 and 3 (Clue 10). It is still hanging there. Run down the shore path, detectives — the Lantern Walk can start!</li>
+    </ol>
+    <div class="herrings">
+      <h3 style="margin-top:0;">🔬 Detective+ answers</h3>
+      <ul>
+        <li><strong>Challenge 1:</strong> Benny took the fork at 18:50 (Clue 6) — and the Guiding Lantern still hangs on its post in the supper photo at 18:52 (Clue 8). Two documents, two minutes apart: the fork and the lantern are different takings.</li>
+        <li><strong>Challenge 2:</strong> The jetty log's second page records the 19:20 re-tie, signed "A." (Clue 10), and the round card's key says A. = Mr. Alder (Clue 14). Neither document is his statement. Bonus: the pale fibres on his sleeve in the 19:31 photo (Clue 11) match the pale hemp spare rope (Clue 10).</li>
+        <li><strong>Challenge 3:</strong> Not N. — the Novaks are guests, and their entries are boat sign-outs (Clues 5 + 14). Not B. — Benny signs life-vest sign-outs only (Clue 14) and was drawn at the jetty rail with empty hands (Clue 13). Not R. — Rosa initials the store-tent key tag (Clue 12) and never signs the jetty log (Clue 14). Not M. — Marta signs the camp log (Clue 3).</li>
+      </ul>
+    </div>
+    <p><em>The biggest secret of detective work: the person who looks most suspicious is often just the person who was doing their job. Mr. Alder saved a family's boat and told nobody, because the round is just what a watchman does. But even kind secrets can cause an evening of panic. In Maplebrook, we always tell a friend!</em></p>
+    <p><strong>🎉 The Lantern Walk is saved! Fetch the Guiding Lantern from the jetty post together — two detectives carry it, it is THAT big — pin on the Lantern Leader badge, and let the walk begin!</strong></p>
+  </div>
+</div>
+
+</body>
+</html>
