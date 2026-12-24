@@ -269,7 +269,7 @@
 
 <div class="card report">
   <p style="line-height:1.65; margin-top:2px;" id="report-finds"></p>
-  <p style="line-height:1.65;"><strong>Your totals after Day 3:</strong> <span id="report-totals"></span></p>
+  <p style="line-height:1.65;"><strong id="report-totals-label">Your totals so far:</strong> <span id="report-totals"></span></p>
   <p style="line-height:1.65; font-style:italic;">"On Day 14 you will stand in the Vael's last room. What you wrote on Days 1–13 decides what you find there —
   and what you choose: the Archive, the Seal, or the Return."</p>
   <p style="line-height:1.65;"><span id="report-doors"></span> And the question under everything —
@@ -401,13 +401,17 @@
     if (hasRelic(TOKEN)) finds.push('a token paid for by being known');
     if (hasRelic(COMPASS)) finds.push('a brass compass taken from a camp that never came home');
     if (state.rolls[3] === 1) finds.push('a word in your own hand that you do not remember writing');
+    var daysPlayed = (state.rolls[1] ? 1 : 0) + (state.rolls[2] ? 1 : 0) + (state.rolls[3] ? 1 : 0);
+    var dayLabel = daysPlayed === 1 ? 'One day in' : daysPlayed === 2 ? 'Two days in' : 'Three days in';
+    document.getElementById('report-totals-label').textContent =
+      daysPlayed ? 'Your totals after Day ' + daysPlayed + ':' : 'Your totals so far:';
     var f = document.getElementById('report-finds');
-    if (!state.rolls[1] && !state.rolls[2] && !state.rolls[3]) {
-      f.textContent = 'Your journal is still blank — roll the die on Day 1 and begin. Three days in, it may hold things no Archive map admits: a word only you can read, a token paid for by being known, a relic from a camp that never came home.';
+    if (!daysPlayed) {
+      f.textContent = 'Your journal is still blank — roll the die on Day 1 and begin. By Day 3, it may hold things no Archive map admits: a word only you can read, a token paid for by being known, a relic from a camp that never came home.';
     } else if (finds.length) {
-      f.textContent = 'Three days in, your journal already holds things no Archive map admits: ' + joinList(finds) + '.';
+      f.textContent = dayLabel + ', your journal already holds things no Archive map admits: ' + joinList(finds) + '.';
     } else {
-      f.textContent = 'Three days in, your journal holds your own road — the quiet finds, the ones no Archive map admits either. Every expedition writes a different Vael.';
+      f.textContent = dayLabel + ', your journal holds your own road — the quiet finds, the ones no Archive map admits either. Every expedition writes a different Vael.';
     }
     document.getElementById('report-totals').textContent =
       'Supplies ' + state.supplies + ' · Wonder ' + state.wonder + ' · Relics ' + state.relics.length +

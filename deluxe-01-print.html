@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Family Quest DELUXE — The Grand Hotel Mystery (Print &amp; Play)</title>
+<style>
+  @page { size: A4; margin: 7mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #111; margin: 0; background: #fff; }
+  .page { page-break-after: always; page-break-inside: avoid; break-inside: avoid; padding: 1mm 2mm; max-width: 190mm; margin: 0 auto; }
+  .page:last-child { page-break-after: auto; }
+  .doc, .note, .receipt, .slip, .tuner, .kid, .poster, .stop, .flipped, .answerbox, .menu { page-break-inside: avoid; break-inside: avoid; }
+  h1, h2, h3 { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  .pagenum { text-align: right; font-size: 9pt; color: #111; border-top: 1px solid #999; padding-top: 1mm; margin-top: 0.5mm; font-family: 'Trebuchet MS', sans-serif; }
+  .clue-tag { display: inline-block; border: 2px solid #111; border-radius: 10px; padding: 0.6mm 3.5mm; font-family: 'Trebuchet MS', sans-serif; font-weight: bold; font-size: 9.5pt; letter-spacing: 1px; }
+  .doc { border: 2px solid #111; padding: 2mm 3.5mm; margin: 1.5mm 0 2.5mm 0; background: #fff; font-size: 9.8pt; line-height: 1.24; }
+  .doc h3 { margin-top: 1mm; margin-bottom: 2mm; }
+  .doc p, .photo p, .note p, .kid p { margin: 1.2mm 0; }
+  .small { font-family: 'Trebuchet MS', sans-serif; font-size: 10pt; }
+  .cover { text-align: center; padding-top: 5mm; }
+  .cover .series { font-family: 'Trebuchet MS', sans-serif; letter-spacing: 4px; font-size: 13pt; text-transform: uppercase; }
+  .cover h1 { font-size: 30pt; margin: 4mm 0 2mm 0; line-height: 1.1; }
+  .cover .case { font-size: 14pt; font-style: italic; }
+  .deluxe { display: inline-block; background: #111; color: #fff; font-family: 'Trebuchet MS', sans-serif; font-weight: bold; letter-spacing: 2px; padding: 1mm 5mm; border-radius: 10px; font-size: 11pt; margin-top: 3mm; }
+  .intro-box { text-align: left; border: 3px double #111; padding: 5mm 6mm; margin: 5mm auto 0 auto; max-width: 165mm; font-size: 11.5pt; line-height: 1.42; }
+  .promise { border: 2px dashed #111; padding: 4mm 6mm; margin-top: 4mm; font-size: 11.5pt; }
+  .need { margin-top: 4mm; font-size: 11pt; font-family: 'Trebuchet MS', sans-serif; }
+  .photo { background: #fff; color: #111; border: 3px solid #111; padding: 2.5mm 3.5mm; margin: 1.5mm 0 2.5mm 0; }
+  .photo h3 { color: #111; margin-top: 1mm; }
+  .photo .cap { font-family: 'Trebuchet MS', sans-serif; font-size: 9.5pt; }
+  .note { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 10.5pt; line-height: 1.33; border: 2px solid #111; background: repeating-linear-gradient(#fff, #fff 8mm, #ddd 8mm, #ddd 8.3mm); padding: 2.5mm 4.5mm; margin: 1.5mm 0 2.5mm 0; }
+  .receipt { font-family: 'Courier New', monospace; border: 1.5px dashed #111; padding: 2mm 3.5mm; font-size: 10.5pt; margin-top: 2.5mm; background: #fff; }
+  .menu { border: 1.5px solid #111; padding: 2.5mm 4mm; margin-top: 2.5mm; font-size: 10.5pt; background: #fff; }
+  .slip, .tuner { border: 1.5px solid #111; padding: 2mm 3.5mm; font-family: 'Courier New', monospace; font-size: 9.5pt; line-height: 1.22; margin-top: 2.5mm; background: #fff; }
+  .kid { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 11pt; border: 2px solid #111; padding: 2mm 4.5mm; line-height: 1.35; margin: 1.5mm 0 2.5mm 0; }
+  table.chart { border-collapse: collapse; width: 100%; margin-top: 2mm; }
+  table.chart th, table.chart td { border: 1.5px solid #111; padding: 0.7mm 2mm; text-align: center; font-size: 9.5pt; }
+  table.chart th { font-family: 'Trebuchet MS', sans-serif; }
+  table.chart td.l, table.chart th.l { text-align: left; }
+  table.tl { border-collapse: collapse; width: 100%; }
+  table.tl th, table.tl td { border: 1.2px solid #111; padding: 0.9mm 2mm; font-size: 10pt; }
+  table.tl th { font-family: 'Trebuchet MS', sans-serif; }
+  table.tl td.t { font-weight: bold; font-family: 'Trebuchet MS', sans-serif; white-space: nowrap; }
+  .answerbox { border: 2px solid #111; min-height: 14mm; padding: 3mm 5mm; margin: 1.5mm 0 3mm 0; }
+  .answerbox .q { font-family: 'Trebuchet MS', sans-serif; font-weight: bold; font-size: 12.5pt; }
+  .stars { font-size: 20pt; letter-spacing: 6px; margin: 1mm 0; }
+  .line { border-bottom: 1.5px dotted #666; height: 8mm; }
+  .checkpoint { border: 3px double #111; padding: 3mm 5mm; margin-top: 3mm; font-size: 10.5pt; line-height: 1.35; }
+  .act { border: 2px solid #111; padding: 3mm 4.5mm; margin: 2mm 0 3mm 0; font-size: 10.5pt; line-height: 1.35; page-break-inside: avoid; break-inside: avoid; }
+  .act h3 { margin: 1mm 0 2mm 0; }
+  .easy { border: 1.5px dashed #111; padding: 2mm 3.5mm; margin-top: 2mm; font-size: 10pt; }
+  .cut { border: 2px dashed #555; padding: 3mm; margin-top: 2mm; text-align: center; }
+  .stop { border: 4px solid #111; text-align: center; padding: 3mm 5mm; font-family: 'Trebuchet MS', sans-serif; }
+  .stop .big { font-size: 18pt; font-weight: bold; letter-spacing: 3px; }
+  .stop p { margin: 2mm 0; }
+  .flipped { transform: rotate(180deg); margin-top: 3mm; border: 2px solid #111; padding: 2.5mm 3.5mm; font-size: 9.5pt; line-height: 1.24; }
+  .flipped h3 { margin: 1.8mm 0 1mm 0; }
+  .flipped h3:first-child { margin-top: 0; }
+  .flipped p { margin: 1.2mm 0; }
+  .flipped ol, .flipped ul { padding-left: 6mm; margin: 1.2mm 0; }
+  .flipped li { margin-bottom: 0.6mm; }
+  .print-note { border: 2px solid #111; background: #f4f4f4; padding: 3mm 5mm; margin-bottom: 6mm; font-family: 'Trebuchet MS', sans-serif; font-size: 10.5pt; text-align: left; }
+  @media print { body { margin: 0; } .page { max-width: none; } .print-note { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : COVER ============ -->
+<div class="page cover">
+  <div class="print-note">🖨️ <strong>Printing?</strong> Print this file from the browser: Paper A4, Margins: None, Scale: 100%, Background graphics: On. You should get exactly 12 pages.</div>
+  <div class="series">★ Family Quest ★</div>
+  <div><span class="deluxe">✦ DELUXE ✦</span></div>
+  <svg width="110" height="110" viewBox="0 0 100 100" aria-label="Golden pocket watch with a chain and the hotel crest on its lid" style="margin-top:4mm;">
+    <path d="M50 4 C 30 4, 26 14, 14 20" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <rect x="44" y="10" width="12" height="10" rx="3" fill="none" stroke="#111" stroke-width="2.5"/>
+    <circle cx="50" cy="55" r="34" fill="none" stroke="#111" stroke-width="3.5"/>
+    <circle cx="50" cy="55" r="26" fill="none" stroke="#111" stroke-width="2"/>
+    <polygon points="50,38 52.2,45.5 60,45.7 53.8,50.4 55.9,58 50,53.6 44.1,58 46.2,50.4 40,45.7 47.8,45.5" fill="#111"/>
+    <text x="50" y="76" text-anchor="middle" font-size="10" font-family="Trebuchet MS" font-weight="bold" fill="#111">AURELIA</text>
+  </svg>
+  <h1>The Grand Hotel Mystery</h1>
+  <div class="case">Deluxe Case D1 · A Two-Evening Mystery · For 1–6 detectives, ages 8+ · Detective+ challenges built in · 2 × 45–60 minutes</div>
+
+  <div class="intro-box">
+    <h3 style="margin-top:0;">Welcome to the Grand Hotel Aurelia! 🏨</h3>
+    <p>Tonight the hotel celebrates <strong>one hundred years</strong> with a grand gala. At 18:00, the owner, <strong>August Vane</strong>, placed his famous <strong>gold pocket watch</strong> — engraved <em>"A.V. 1926"</em>, with the hotel crest on its lid — in the glass display case in the lobby, ready for the anniversary presentation at 20:00.</p>
+    <p>At 19:58, the case was opened for the presentation… and the watch was <strong>GONE</strong>. The glass was closed. Nothing was broken.</p>
+    <p><strong>Eight people</strong> were near the lobby that evening: <strong>Martha Vane</strong> (manager), <strong>Victor Stahl</strong> (jeweller), <strong>Dr. Nina Hart</strong> (watch expert), <strong>Lena Moreau</strong> (singer), <strong>Chef Henri Blanc</strong>, <strong>Tomas Birch</strong> (bell captain), <strong>Felix Adler</strong> (photographer) and <strong>Greta Weiss</strong> (head housekeeper). One of them knows where the watch is.</p>
+    <p>This is a <strong>two-evening case</strong>: Part One (clues 1–9, pages 2–4) tonight, Part Two (clues 10–18, pages 5–7) tomorrow. The Timeline is on page 8, the Activity Book on pages 9–10, your Detective Report on page 11.</p>
+    <div class="promise"><strong>⭐ Your Detective Promise:</strong> Everyone in this story tells the truth about what they did — but nobody tells you <em>everything</em>. The clues do.</div>
+    <p class="need"><strong>You need:</strong> these printed pages, a pencil, and sharp eyes. Print in colour if you like — black &amp; white works just as well.</p>
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 1 of 12</div>
+</div>
+
+<!-- ============ PAGE 2 : CLUES 1 + 2 + 3 ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 1</span>
+  <div class="doc">
+    <h3>🏨 The Gala Programme</h3>
+    <table class="chart">
+      <tr><td><strong>18:00</strong></td><td class="l">The Golden Watch is placed in the lobby display case</td></tr>
+      <tr><td><strong>18:30</strong></td><td class="l">Gala begins — music, dancing, dinner</td></tr>
+      <tr><td><strong>20:00</strong></td><td class="l">⭐ The Anniversary Presentation: Mr. Vane presents the Golden Watch</td></tr>
+      <tr><td><strong>20:05</strong></td><td class="l">Lena Moreau sings</td></tr>
+      <tr><td><strong>24:00</strong></td><td class="l">The Midnight Toast</td></tr>
+    </table>
+    <p class="small"><em>With thanks to our staff and guests: Martha Vane (manager) · Chef Henri Blanc · Tomas Birch (bell captain) · Greta Weiss (housekeeping) · Felix Adler (photography) · and our guests Victor Stahl, Dr. Nina Hart and Lena Moreau.</em> The watch was placed at 18:00 and presented at 20:00. Somewhere in those two hours, it vanished.</p>
+  </div>
+
+  <span class="clue-tag">CLUE 2</span>
+  <div class="doc">
+    <h3>📖 The Concierge's Display Case Log</h3>
+    <p class="small">Mr. Hill, the concierge, keeps a log book for the lobby display case. Gala day:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Entry</th></tr>
+      <tr><td><strong>18:00</strong></td><td class="l">Golden Watch placed in the case by Mr. August Vane and Miss Martha Vane. <em>Signed: A. Vane · M. Vane · Hill, concierge.</em></td></tr>
+      <tr><td><strong>18:52</strong></td><td class="l">Mr. Stahl (jeweller, Room 208) tried the case glass with his fingers — said he was "checking the light on the engraving". Reminded him, politely, not to touch the case.</td></tr>
+      <tr><td><strong>19:58</strong></td><td class="l">Dr. Hart reports: THE CASE IS EMPTY. Glass found <strong>closed</strong>, lock and glass <strong>undamaged</strong>.</td></tr>
+    </table>
+    <p class="small">No broken glass. No forced lock. Whoever opened that case, opened it <em>gently</em>…</p>
+  </div>
+
+  <span class="clue-tag">CLUE 3</span>
+  <div class="photo">
+    <h3>📸 Felix's Photo: The Lobby at 18:45</h3>
+    <p class="cap">Felix, the gala photographer, took this photograph at <strong>18:45</strong>. Study everything — including the little dial on the wall by the service door.</p>
+    <svg width="100%" height="120" viewBox="0 0 640 300" aria-label="Lobby photo at 18:45: watch in its display case, chess game behind, dumbwaiter indicator at GROUND">
+      <rect x="0" y="0" width="640" height="300" fill="none" stroke="#111" stroke-width="2.5"/>
+      <line x1="0" y1="252" x2="640" y2="252" stroke="#111" stroke-width="2"/>
+      <rect x="40" y="90" width="110" height="150" fill="none" stroke="#111" stroke-width="2.5"/>
+      <circle cx="95" cy="140" r="22" fill="none" stroke="#111" stroke-width="3"/>
+      <polygon points="95,128 96.6,133.5 102.4,133.6 97.8,137.2 99.3,142.8 95,139.6 90.7,142.8 92.2,137.2 87.6,133.6 93.4,133.5" fill="#111"/>
+      <text x="34" y="80" fill="#111" font-size="12" font-family="Trebuchet MS" font-weight="bold">DISPLAY CASE</text>
+      <text x="40" y="262" fill="#111" font-size="11" font-family="Trebuchet MS">the watch is there ✓</text>
+      <rect x="250" y="140" width="150" height="60" fill="none" stroke="#111" stroke-width="2"/>
+      <g fill="#111"><circle cx="280" cy="125" r="8"/><circle cx="370" cy="125" r="8"/></g>
+      <text x="252" y="222" fill="#111" font-size="11" font-family="Trebuchet MS">CHESS — Victor &amp; Dr. Hart</text>
+      <rect x="480" y="80" width="120" height="160" fill="none" stroke="#111" stroke-width="2"/>
+      <text x="492" y="70" fill="#111" font-size="11" font-family="Trebuchet MS" font-weight="bold">SERVICE DOOR</text>
+      <circle cx="540" cy="120" r="26" fill="none" stroke="#111" stroke-width="2"/>
+      <line x1="540" y1="120" x2="540" y2="142" stroke="#111" stroke-width="3"/>
+      <text x="492" y="166" fill="#111" font-size="11" font-family="Trebuchet MS">dumbwaiter dial:</text>
+      <text x="506" y="182" fill="#111" font-size="11" font-family="Trebuchet MS">▼ GROUND</text>
+      <text x="470" y="222" fill="#111" font-size="10" font-family="Trebuchet MS">(the little lift that carries food</text>
+      <text x="470" y="236" fill="#111" font-size="10" font-family="Trebuchet MS">and linen between floors)</text>
+    </svg>
+    <p class="cap">At 18:45 everything is as it should be: the watch in its case, chess in the Palm Court corner, and the dumbwaiter dial pointing at <strong>GROUND</strong> — the little service lift is down by the kitchen. Remember this photograph, detectives. <em>All</em> of it.</p>
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 2 of 12</div>
+</div>
+
+<!-- ============ PAGE 3 : CLUES 4 + 5 + 6 ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 4</span>
+  <div class="doc">
+    <h3>🔧 The Maintenance Book</h3>
+    <p class="small">Every repair in the hotel is written in the maintenance book. Two entries matter:</p>
+    <div class="slip">
+      MAINTENANCE BOOK — SATURDAY<br>
+      ------------------------------<br>
+      09:20 — Report by G. Weiss (housekeeping):<br>
+      DISPLAY CASE LOCK IS FAULTY. The lock does<br>
+      not catch. The glass can be lifted with the<br>
+      brass cleaning hook. "The watch is NOT safe<br>
+      in this case until it is mended."<br><br>
+      11:00 — Note by Hill (concierge): Glass<br>
+      lifted with the brass hook for cleaning —<br>
+      went up easily. Lock STILL faulty.<br>
+      Repair booked for MONDAY.
+    </div>
+    <p class="small">So the case could be opened <strong>without any key at all</strong> — by anyone who had the brass hook… or knew about the lock.</p>
+  </div>
+
+  <span class="clue-tag">CLUE 5</span>
+  <div class="doc">
+    <h3>🗝️ The Cleaning Cupboard Sign-Out Book</h3>
+    <p class="small">The brass hook hangs in the cleaning cupboard, and the <strong>concierge</strong> writes down every borrowing. Saturday's page:</p>
+    <table class="chart">
+      <tr><th>Out</th><th>In</th><th class="l">Item</th><th class="l">Taken by</th></tr>
+      <tr><td>11:00</td><td>11:20</td><td class="l">Brass hook</td><td class="l">Hill (concierge) — for the cleaning</td></tr>
+      <tr><td><strong>19:18</strong></td><td><strong>19:31</strong></td><td class="l">Brass hook</td><td class="l"><strong>G.W.</strong></td></tr>
+    </table>
+    <p class="small">Only two borrowings all day. One at lunchtime… and one right in the middle of the gala evening. Who is "G.W."? The staff list on page 1 can help you.</p>
+  </div>
+
+  <span class="clue-tag">CLUE 6</span>
+  <div class="doc">
+    <h3>✒️ The Guest Register</h3>
+    <p class="small">Every guest signs the great leather register at the reception desk. Martha welcomes the special guests herself — and signs beside them:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Signature</th><th class="l">Note</th></tr>
+      <tr><td>18:10</td><td class="l">Lena Moreau</td><td class="l">the singer arrives</td></tr>
+      <tr><td>18:40</td><td class="l">Victor Stahl · Dr. Nina Hart</td><td class="l">"the chess evening begins!"</td></tr>
+      <tr><td><strong>19:15</strong></td><td class="l">The Berg family — <em>welcomed by M. Vane</em></td><td class="l">signed by Martha at the desk</td></tr>
+      <tr><td><strong>19:40</strong></td><td class="l">The Mayor &amp; Mrs. Mayor — <em>welcomed by M. Vane</em></td><td class="l">signed by Martha at the desk</td></tr>
+    </table>
+    <p class="small">A manager's evening is written in other people's signatures. Keep Martha's two times in mind…</p>
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 3 of 12</div>
+</div>
+
+<!-- ============ PAGE 4 : CLUES 7 + 8 + 9 + CHECKPOINT ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 7</span>
+  <div class="doc">
+    <h3>🎨 Lily's Drawing (19:20)</h3>
+    <svg width="100%" height="105" viewBox="0 0 640 310" aria-label="Lily's drawing of the lobby at 19:20: the linen lady at the open, empty display case, her trolley beside her">
+      <rect x="30" y="30" width="580" height="240" fill="none" stroke="#111" stroke-width="3"/>
+      <line x1="30" y1="228" x2="610" y2="228" stroke="#111" stroke-width="2"/>
+      <rect x="70" y="90" width="110" height="138" fill="none" stroke="#111" stroke-width="2.5"/>
+      <line x1="70" y1="90" x2="46" y2="58" stroke="#111" stroke-width="2.5"/>
+      <text x="52" y="48" font-size="14" font-family="Comic Sans MS, cursive">the shiny box — OPEN!</text>
+      <text x="66" y="252" font-size="13" font-family="Comic Sans MS, cursive">and EMPTY!!</text>
+      <circle cx="330" cy="110" r="14" fill="none" stroke="#111" stroke-width="2.5"/>
+      <path d="M330 124 L330 190 M330 144 L296 128 M330 144 L356 168 M330 190 L308 226 M330 190 L352 226" stroke="#111" stroke-width="3" fill="none"/>
+      <path d="M296 128 L282 92" stroke="#111" stroke-width="4"/>
+      <text x="238" y="80" font-size="14" font-family="Comic Sans MS, cursive">the hook!</text>
+      <rect x="420" y="130" width="110" height="70" fill="none" stroke="#111" stroke-width="2.5"/>
+      <g stroke="#111" stroke-width="2"><path d="M432 148 H518 M432 164 H518 M432 180 H518"/></g>
+      <circle cx="440" cy="212" r="9" fill="none" stroke="#111" stroke-width="2.5"/>
+      <circle cx="510" cy="212" r="9" fill="none" stroke="#111" stroke-width="2.5"/>
+      <text x="416" y="252" font-size="13" font-family="Comic Sans MS, cursive">her towel trolley</text>
+      <text x="300" y="292" font-size="14" font-family="Comic Sans MS, cursive">the linen lady at the shiny box, by Lily, age 9</text>
+    </svg>
+    <p class="small">Lily, a guest aged 9, sat in the lobby with her crayons while her parents danced. Her mother wrote the time on the back: <strong>19:20</strong>. Children draw exactly what they see: a lady with a linen trolley, a long brass hook — and the display case standing <strong>open and empty</strong>.</p>
+  </div>
+
+  <span class="clue-tag">CLUE 8</span>
+  <div class="note">
+    <strong>Statement of Greta Weiss, head housekeeper</strong> (written down by the concierge)<br>
+    "I began my linen round at <strong>19:15</strong>, as I do every evening. The watch was safe in its case when I began my round — I saw it there myself.<br>
+    Just before that — at about <strong>18:55</strong> — I was passing the service door and I saw the jeweller, Mr. Stahl, lift the case glass a finger's width with his fingertips. I said nothing at the time. A case like that is no place for a treasure tonight — I reported that lock myself, in the morning.<br>
+    After my round I was upstairs with the linen. That is all I know."
+  </div>
+  <p class="small">Everything Greta says is true. Read it once more, detectives… is it <em>everything</em>?</p>
+
+  <span class="clue-tag">CLUE 9</span>
+  <div class="doc">
+    <h3>🍽️ Kitchen Tickets &amp; the Porter's Notebook</h3>
+    <p class="small">The kitchen printer stamps every order ticket itself — nobody can change the times afterwards. Chef Henri's gala tickets:</p>
+    <div class="receipt">
+      KITCHEN — GALA DINNER<br>
+      Ticket 118 · <strong>19:05</strong> · Soup, Table 4<br>
+      Ticket 121 · <strong>19:18</strong> · Fish, Table 9<br>
+      Ticket 124 · <strong>19:33</strong> · Roast, Table 2<br>
+      Ticket 127 · <strong>19:47</strong> · Dessert, Table 7<br>
+      — Chef H. Blanc on the pass all evening —
+    </div>
+    <div class="kid">
+      Porter's notebook, by the kitchen door of the dumbwaiter (the little service lift that carries food and linen between the kitchen and the floors above):<br>
+      <strong>18:50</strong> — Sent the Chef's dessert up in the dumbwaiter. All normal.<br>
+      <strong>19:26</strong> — The dumbwaiter bell rang from the first floor… but the car <strong>never arrived</strong> down here! Waited ten minutes. In the end the first-floor dessert went up by the stairs. Odd. And the only person working up on the first floor at that hour was the housekeeping linen round.
+    </div>
+    <p class="small">A bell at 19:26 — and a little lift that set off… and never arrived. Where can a lift <em>stop</em>, detectives?</p>
+  </div>
+
+  <div class="checkpoint">
+    <strong>🌙 NIGHT ONE CHECKPOINT — seal your notebook!</strong> Part One ends here. Talk about three questions (Part Two is tomorrow!): 1) The case could be opened gently, without a key. What was needed — and who held it, and when? 2) Whose evening is already fully written down by <em>other people's</em> documents? 3) At 18:50 the dumbwaiter worked perfectly; at 19:26 its bell rang — and it never arrived. What might that mean? <strong>Write your three best ideas down, close the notebook, and sleep on the case. 🛌</strong>
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 4 of 12</div>
+</div>
+
+<!-- ============ PAGE 5 : CLUES 10 + 11 + 12 ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 10</span>
+  <div class="photo">
+    <h3>📸 Felix's Contact Sheet</h3>
+    <p class="cap">Felix prints a contact sheet of his gala photographs, each stamped with its time by the camera itself. Five frames matter:</p>
+    <p class="cap">📸 <strong>19:12 — The Ballroom.</strong> Dancers, the band, the chandelier. Felix was behind his camera in the ballroom.<br>
+    📸 <strong>19:22 — The Palm Court, from the ballroom doors.</strong> The chess table: Victor bent over the board, Dr. Hart opposite. On the score sheet: <em>move 19</em>.<br>
+    📸 <strong>19:30 — The Chess Table.</strong> Victor and Dr. Hart at the board. On the score sheet beside the board you can read: <em>move 23</em>.<br>
+    📸 <strong>19:52 — The Dressing-Room Corridor.</strong> Lena's door, and on her chair: a <strong>gold sequinned shawl</strong>, glittering in the light.<br>
+    📸 <strong>19:56 — The Lobby, Wide Shot.</strong> The display case — <strong>empty</strong>. Tomas at the entrance with a luggage trolley. Martha at the reception desk. And on the wall by the service door, the little dumbwaiter dial…</p>
+    <svg width="100%" height="62" viewBox="0 0 640 160" aria-label="The dumbwaiter dial at 19:56: the needle points BETWEEN floors">
+      <rect x="0" y="0" width="640" height="160" fill="none" stroke="#111" stroke-width="2"/>
+      <circle cx="320" cy="80" r="52" fill="none" stroke="#111" stroke-width="2.5"/>
+      <line x1="320" y1="80" x2="344" y2="52" stroke="#111" stroke-width="4"/>
+      <text x="252" y="52" fill="#111" font-size="12" font-family="Trebuchet MS">1st FLOOR</text>
+      <text x="330" y="146" fill="#111" font-size="12" font-family="Trebuchet MS">GROUND</text>
+      <text x="392" y="86" fill="#111" font-size="13" font-family="Trebuchet MS" font-weight="bold">the needle points</text>
+      <text x="392" y="104" fill="#111" font-size="13" font-family="Trebuchet MS" font-weight="bold">BETWEEN the floors!</text>
+    </svg>
+    <p class="cap">Compare this dial with the dial in Clue 3. At 18:45 it pointed at GROUND. At 19:56 it points <strong>between the floors</strong>. The little lift set off — and stopped where no door can reach it. Whoever sent it… <em>parked</em> it there.</p>
+  </div>
+
+  <span class="clue-tag">CLUE 11</span>
+  <div class="doc">
+    <h3>♟️ The Chess Score Sheet</h3>
+    <p class="small">Serious chess players write down every move, with the time. Victor and Dr. Hart are very serious chess players:</p>
+    <table class="chart">
+      <tr><th>Move</th><th>Time</th><th class="l">Note</th></tr>
+      <tr><td>1</td><td>18:40</td><td class="l">The game begins (both players sign)</td></tr>
+      <tr><td>10</td><td>18:47</td><td class="l">Nina takes a pawn</td></tr>
+      <tr><td>—</td><td>18:48–19:02</td><td class="l"><strong>BREAK — refreshments.</strong> Both players leave the board (both sign the break). The case-glass try in Clue 2 happened in this break, in front of the concierge</td></tr>
+      <tr><td>11</td><td>19:04</td><td class="l">The game goes on</td></tr>
+      <tr><td>19</td><td><strong>19:22</strong></td><td class="l">(the move in Felix's photograph, Clue 10)</td></tr>
+      <tr><td>23</td><td>19:30</td><td class="l">(also in Felix's photographs, Clue 10)</td></tr>
+      <tr><td>31</td><td>19:44</td><td class="l">Nina offers a draw</td></tr>
+      <tr><td>36</td><td>19:50</td><td class="l">Draw agreed. <em>Signed: V. Stahl · N. Hart</em></td></tr>
+    </table>
+    <p class="small">Two players, one board — and one honest break, signed by both, while the game was stopped. Once the game is running again, a move falls every few minutes: neither player can slip away without the other noticing an empty chair.</p>
+  </div>
+
+  <span class="clue-tag">CLUE 12</span>
+  <div class="doc">
+    <h3>🧳 The Bell Captain's Log</h3>
+    <p class="small">Tomas writes every luggage trip in his log — and the guest signs for their bags at the room door:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Trip</th><th class="l">Signed by the guest</th></tr>
+      <tr><td><strong>19:02</strong></td><td class="l">Two suitcases to Room 204</td><td class="l">E. Berg ✓</td></tr>
+      <tr><td><strong>19:21</strong></td><td class="l">A hat box and a case to Room 317</td><td class="l">Room 317 guest ✓</td></tr>
+      <tr><td><strong>19:38</strong></td><td class="l">One heavy trunk to Room 110</td><td class="l">Room 110 guest ✓</td></tr>
+    </table>
+    <p class="small">Yes, Tomas has a master key — bell captains do. But a master key is only suspicious if its owner is unaccounted for. Tomas's evening is signed for, room by room, by the guests themselves.</p>
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 5 of 12</div>
+</div>
+
+<!-- ============ PAGE 6 : CLUES 13 + 14 + 15 ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 13</span>
+  <div class="doc">
+    <h3>🎤 The Stage Cue Sheet</h3>
+    <p class="small">The stage manager's cue sheet — every entrance, every rehearsal, timed and signed:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Cue</th><th class="l">Signed</th></tr>
+      <tr><td>18:15–19:10</td><td class="l">Lena Moreau: sound check &amp; rehearsal on stage, with Mr. Reed at the piano</td><td class="l">Stage Manager ✓ · Reed (piano) ✓</td></tr>
+      <tr><td>19:10–20:00</td><td class="l">Lena in her dressing room: costume, rest, tea</td><td class="l">Stage Manager ✓</td></tr>
+      <tr><td>20:05</td><td class="l">Lena on stage: the gala songs</td><td class="l">Stage Manager ✓</td></tr>
+    </table>
+    <p class="small">A singer's evening runs on a cue sheet. But a cue sheet alone is just paper — check it against what other people saw. (Mrs. Pell saw something, in Clue 14…)</p>
+  </div>
+
+  <span class="clue-tag">CLUE 14</span>
+  <div class="note">
+    "At <strong>19:35</strong> I passed Miss Moreau's dressing room — the door stood open a crack — and I saw <strong>GOLD glittering</strong> inside! Gold, in the singer's room, on the very evening the golden watch vanished!"<br>
+    — Mrs. Pell, guest, Room 204
+  </div>
+  <div class="doc">
+    <h3>👗 Lena's Costume Inventory</h3>
+    <p class="small">Mrs. Pell is telling the truth: she really saw gold. But <em>what</em> gold? Every costume Lena travels with is written on her costume inventory:</p>
+    <div class="menu">
+      <p style="margin:0; line-height:1.7;"><strong>LENA MOREAU — COSTUME INVENTORY:</strong> Blue stage dress · Silver shoes · Feather boa · <strong>Gold sequinned shawl</strong> · <strong>Gold microphone</strong> (her lucky one) · Red gloves</p>
+    </div>
+    <p class="small">Gold sequins glitter exactly like a treasure — especially through a crack in a door. Detectives check <em>which</em> gold they are looking at. (And Clue 10 has a photograph of that very shawl…)</p>
+  </div>
+
+  <span class="clue-tag">CLUE 15</span>
+  <div class="doc">
+    <h3>📜 The Appraisal Certificate &amp; the Offer Letter</h3>
+    <div class="slip">
+      APPRAISAL CERTIFICATE — V. STAHL, JEWELLER<br>
+      ------------------------------------------<br>
+      Examined at the hotel, today at 17:00:<br>
+      Gold pocket watch, hotel crest on the lid,<br>
+      engraved "A.V. 1926". Identifying marks:<br>
+      a tiny STAR-SHAPED SCRATCH on the back,<br>
+      serial № 4417. Genuine. Very valuable.
+    </div>
+    <div class="kid">
+      Dear Mr. Vane,<br>
+      As agreed this afternoon: I will <strong>buy</strong> the Golden Watch, and we will sign the papers together at the <strong>Midnight Toast</strong>, in front of all your guests.<br>
+      — Victor Stahl<br>
+      <em>Countersigned: A. Vane ✓ (this afternoon)</em>
+    </div>
+    <p class="small">So Victor did not need to <em>take</em> the watch at all. At midnight it would have been his — legally, in front of everyone, with the owner's own signature already on the letter. What would stealing it have cost him? Everything.</p>
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 6 of 12</div>
+</div>
+
+<!-- ============ PAGE 7 : CLUES 16 + 17 + 18 ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 16</span>
+  <div class="doc">
+    <h3>🧺 The Laundry Count Sheet</h3>
+    <p class="small">Rosa, in the laundry, counts every piece of hotel linen — out and back. Napkins are marked with the floor they belong to: "1F" means first floor.</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Count</th><th class="l">Signed</th></tr>
+      <tr><td>18:00</td><td class="l">First-floor linen sent up: <strong>12 napkins</strong> (mark "1F")</td><td class="l">Rosa, laundry ✓</td></tr>
+      <tr><td>20:30</td><td class="l">First-floor bundle counted back: <strong>11 napkins</strong></td><td class="l">Rosa, laundry ✓</td></tr>
+    </table>
+    <p class="small">Twelve napkins went up. Eleven came back. One first-floor napkin is missing, detectives. Where do you suppose it is?</p>
+  </div>
+
+  <span class="clue-tag">CLUE 17</span>
+  <div class="note">
+    <strong>Greta's Linen Round Book — page two</strong><br>
+    <strong>19:15</strong> — Linen round begins, first floor. <em>Signed: Anna, floor maid ✓</em><br>
+    <strong>19:40–20:20</strong> — Room 112: a little boy locked himself in the bathroom! He was too frightened to turn the key, so Greta talked to him through the door until, at 20:20, he opened it himself and was hugged better. <em>Signed: Mrs. Lindqvist, Room 112 ✓</em><br>
+    And in Greta's own hand, at the bottom of the page: <em>"19:20 — case lock STILL broken. Something must be done before the presentation. Tell Martha everything at 20:10."</em>
+  </div>
+  <p class="small">"Tell Martha <strong>everything</strong>", detectives. Everything about <em>what</em>? And why did the telling never happen at 20:10?</p>
+
+  <span class="clue-tag">CLUE 18</span>
+  <div class="doc">
+    <h3>📋 The Manager's Memo &amp; the Hotel Plan</h3>
+    <div class="slip">
+      MANAGER'S MEMO — M. VANE, SUNDAY 08:10<br>
+      ----------------------------------------<br>
+      Following the porter's notebook (19:26), I<br>
+      took the service key this morning and brought<br>
+      the dumbwaiter car up, level with the first-<br>
+      floor service-room door, and opened it.<br>
+      INSIDE THE CAR, on its wooden shelf, lay the<br>
+      GOLDEN WATCH — wrapped in a white linen<br>
+      napkin with the laundry mark "1F".<br>
+      Star scratch on the back ✓ · Serial № 4417 ✓<br>
+      The watch is unharmed. It is the real one.
+    </div>
+    <svg width="100%" height="100" viewBox="0 0 640 360" aria-label="Hotel plan: lobby with the display case, and the dumbwaiter shaft between the kitchen door and the first-floor service-room door">
+      <rect x="10" y="10" width="620" height="340" fill="none" stroke="#111" stroke-width="3"/>
+      <rect x="36" y="240" width="130" height="70" fill="none" stroke="#111" stroke-width="2.5"/>
+      <text x="48" y="268" font-size="13" font-family="Trebuchet MS" font-weight="bold">DISPLAY CASE</text>
+      <text x="48" y="286" font-size="11" font-family="Trebuchet MS">(in the lobby, by</text>
+      <text x="48" y="300" font-size="11" font-family="Trebuchet MS">the main staircase)</text>
+      <rect x="36" y="60" width="130" height="60" fill="none" stroke="#111" stroke-width="2"/>
+      <text x="48" y="86" font-size="12" font-family="Trebuchet MS" font-weight="bold">RECEPTION</text>
+      <text x="48" y="104" font-size="11" font-family="Trebuchet MS">(register desk)</text>
+      <rect x="230" y="240" width="130" height="70" fill="none" stroke="#111" stroke-width="2"/>
+      <text x="242" y="268" font-size="12" font-family="Trebuchet MS" font-weight="bold">KITCHEN</text>
+      <text x="242" y="286" font-size="11" font-family="Trebuchet MS">(ground floor)</text>
+      <rect x="230" y="60" width="130" height="60" fill="none" stroke="#111" stroke-width="2"/>
+      <text x="242" y="82" font-size="12" font-family="Trebuchet MS" font-weight="bold">SERVICE ROOM</text>
+      <text x="242" y="100" font-size="11" font-family="Trebuchet MS">(first floor — linen store)</text>
+      <rect x="430" y="60" width="60" height="250" fill="none" stroke="#111" stroke-width="2.5"/>
+      <rect x="438" y="176" width="44" height="52" fill="#ffe9a8" stroke="#111" stroke-width="2.5"/>
+      <text x="460" y="160" text-anchor="middle" font-size="11" font-family="Trebuchet MS" font-weight="bold">THE CAR</text>
+      <text x="460" y="248" text-anchor="middle" font-size="10" font-family="Trebuchet MS">stopped</text>
+      <text x="500" y="120" font-size="11" font-family="Trebuchet MS">door: SERVICE ROOM</text>
+      <text x="500" y="300" font-size="11" font-family="Trebuchet MS">door: KITCHEN</text>
+      <text x="36" y="336" font-size="11" font-family="Trebuchet MS">DUMBWAITER SHAFT — runs between the two doors</text>
+    </svg>
+    <p class="small">Read the plan like a detective: the dumbwaiter shaft runs <strong>between the kitchen door on the ground floor and the service-room door on the first floor</strong>. A car stopped between floors is level with <strong>neither</strong> door — and its doors stay locked until the car is brought level with the service key. The watch was found <strong>inside that car, wrapped in a first-floor linen napkin, on the car's wooden shelf</strong>. The watch has been found — but <em>who</em> put it there, and <em>why</em>?</p>
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 7 of 12</div>
+</div>
+
+<!-- ============ PAGE 8 : TIMELINE ============ -->
+<div class="page">
+  <h2 style="text-align:center; margin-bottom:1mm;">🕐 DETECTIVE'S TIMELINE 🕐</h2>
+  <p class="small" style="text-align:center; margin-top:0;">Real detectives build the evening before they accuse anyone. Fill in each row: <strong>what happened · who was there · which clue says so</strong>. Stuck? Look for the clue you haven't used yet!</p>
+  <table class="tl">
+    <tr><th>Time</th><th>What happened?</th><th>Who was there?</th><th>Clue №</th></tr>
+    <tr><td class="t">18:00</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">18:45</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">18:50</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">18:52</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:02</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:05</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:12</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:15</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:18</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:20</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:22</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:26</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:30</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:31</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:35</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:40</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:44</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:52</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:56</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">19:58</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">20:30</td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 8 of 12</div>
+</div>
+
+<!-- ============ PAGE 9 : ACTIVITY BOOK I ============ -->
+<div class="page">
+  <h2 style="text-align:center; margin-bottom:1mm;">🎨 ACTIVITY BOOK — PART ONE 🎨</h2>
+  <p class="small" style="text-align:center; margin-top:0;">Things to make and crack while you investigate. No activity is needed to solve the case — these are your detective treasures.</p>
+
+  <div class="act">
+    <h3>⌚ Activity 1 — Make Your Own Golden Watch (the special item)</h3>
+    <p><strong>Grown-up step:</strong> the cutting is for a grown-up or an older detective — the scissors come out <em>before</em> the fun, not halfway through.</p>
+    <p>Cut out the big watch below, fold the crest lid over the face along the fold line, and hang it on a ribbon. This is <strong>your</strong> Aurelia watch — nearly as big as the hotel's own! When you solve the case, trace its crest on your Detective Report (page 11)!</p>
+    <div class="cut" style="padding:1.5mm;">
+      <svg width="630" height="319" viewBox="0 4 340 172" aria-label="Cut-out golden pocket watch about 61 millimetres wide, with a folding crest lid">
+        <rect x="6" y="6" width="328" height="168" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <path d="M78 30 C 58 10, 38 8, 24 18" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="86" y="20" width="16" height="12" rx="3" fill="none" stroke="#111" stroke-width="2.2"/>
+        <circle cx="94" cy="102" r="62" fill="none" stroke="#111" stroke-width="3.5"/>
+        <circle cx="94" cy="102" r="47" fill="none" stroke="#111" stroke-width="2"/>
+        <line x1="94" y1="102" x2="94" y2="72" stroke="#111" stroke-width="3.5"/>
+        <line x1="94" y1="102" x2="116" y2="112" stroke="#111" stroke-width="3.5"/>
+        <circle cx="94" cy="102" r="4.5" fill="#111"/>
+        <text x="94" y="142" text-anchor="middle" font-size="10.5" font-family="Trebuchet MS" font-weight="bold" fill="#111">A.V. 1926</text>
+        <line x1="172" y1="22" x2="172" y2="168" stroke="#111" stroke-width="1.6" stroke-dasharray="3 4"/>
+        <text x="167" y="100" text-anchor="middle" font-size="9.5" font-family="Trebuchet MS" font-weight="bold" fill="#111" transform="rotate(-90 167 100)">FOLD HERE</text>
+        <circle cx="250" cy="102" r="62" fill="none" stroke="#111" stroke-width="3.5"/>
+        <circle cx="250" cy="102" r="47" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/>
+        <polygon points="250,72 254.7,88.5 271.5,88.8 258.2,99 262.7,114.7 250,105.8 237.3,114.7 241.8,99 228.5,88.8 245.3,88.5" fill="#111"/>
+        <text x="250" y="142" text-anchor="middle" font-size="11" font-family="Trebuchet MS" font-weight="bold" fill="#111">AURELIA</text>
+        <text x="250" y="30" text-anchor="middle" font-size="9.5" font-family="Trebuchet MS" fill="#111">— THE LID —</text>
+      </svg>
+      <p class="small" style="margin:1mm 0 0 0;">✂ Cut around the big dashed box. Fold along the FOLD line so the crest lid covers the watch face — just like a real pocket watch!</p>
+    </div>
+    <div class="easy"><strong>Easy hands (ages 6–7):</strong> a grown-up pre-cuts the watch before the game starts, along the big square only — the young detective does all the colouring and the chain (a strip of paper links is perfect).</div>
+  </div>
+
+  <div class="act">
+    <h3>🔐 Activity 2 — The Watchmaker's Code (a hidden message)</h3>
+    <p>The old watchmaker of the Aurelia hid a message in the hotel safe — in shapes, not letters. Use the key, and write the message in the boxes. It is the most important sentence in the whole case…</p>
+    <table class="chart">
+      <tr><th>★ = T</th><th>● = E</th><th>▲ = L</th><th>♥ = S</th><th>◆ = O</th><th>■ = M</th><th>♣ = N</th></tr>
+    </table>
+    <p style="font-size:16pt; text-align:center; letter-spacing:4px; margin:1.5mm 0;">★ ● ▲ ▲ &nbsp; ♥ ◆ ■ ● ◆ ♣ ●</p>
+    <table class="chart"><tr>
+      <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td style="border:none;">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+    </tr></table>
+    <div class="easy"><strong>Easy hands (ages 6–7):</strong> a grown-up reads the shapes aloud one by one; the young detective only finds each letter in the key and writes it. Fewer shapes, same treasure.</div>
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 9 of 12</div>
+</div>
+
+<!-- ============ PAGE 10 : ACTIVITY BOOK II ============ -->
+<div class="page">
+  <h2 style="text-align:center; margin-bottom:1mm;">⭐ ACTIVITY BOOK — PART TWO: DETECTIVE+ ⭐</h2>
+  <p class="small" style="text-align:center; margin-top:0;">The main case can be solved without these — but Detective+ families prove <em>everything twice</em>. Answers are inside the Sealed Solution (page 12).</p>
+
+  <div class="act">
+    <h3>Detective+ Challenges — prove it twice!</h3>
+    <ol style="line-height:1.6; margin:1mm 0;">
+      <li><strong>Narrow the window.</strong> The watch was taken between 18:45 and 19:58. Using two more documents, narrow the taking to a window of less than ten minutes. Which clues do it?</li>
+      <li><strong>Prove it twice.</strong> Victor's alibi rests on the chess sheet. Find a second, completely different kind of evidence that puts him at the chess table inside the window.</li>
+      <li><strong>The dial.</strong> Explain, in one sentence, what the dumbwaiter dial proves — and which two photographs you compared.</li>
+      <li><strong>Find the omission.</strong> Greta's statement (Clue 8) is entirely true. Write down the three things it does <em>not</em> say.</li>
+      <li><strong>The real watch.</strong> The found watch might have been a copy! Which two identifying marks — from which two documents — prove it is the real one?</li>
+    </ol>
+    <div class="line"></div><div class="line"></div>
+    <div class="easy"><strong>Easy hands (ages 6–7):</strong> younger detectives pick just ONE challenge — № 3, "The dial" — and answer it with a drawing of the two dials instead of a sentence.</div>
+  </div>
+
+  <div class="act">
+    <h3>🏨 Activity 3 — Draw Your Own Grand Hotel</h3>
+    <p>Every grand hotel hides one secret room. Draw yours in the frame: the lobby, the staircase, the dumbwaiter shaft… and one secret that only your family knows about. Write its name under the door.</p>
+    <svg width="100%" height="300" viewBox="0 0 640 440" aria-label="A big empty hotel frame to draw in">
+      <rect x="20" y="20" width="600" height="390" fill="none" stroke="#111" stroke-width="2.5"/>
+      <path d="M20 60 L320 14 L620 60" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="7 5"/>
+      <rect x="280" y="290" width="80" height="120" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="320" y="428" text-anchor="middle" font-size="12" font-family="Comic Sans MS, cursive">the secret is behind this door…</text>
+    </svg>
+    <div class="easy"><strong>Easy hands (ages 6–7):</strong> skip the frame — draw the hotel on a big separate sheet, with the biggest crayons. The secret door must be GOLD.</div>
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 10 of 12</div>
+</div>
+
+<!-- ============ PAGE 11 : DETECTIVE REPORT ============ -->
+<div class="page">
+  <h2 style="text-align:center; margin-bottom:1mm;">🕵️ DETECTIVE REPORT 🕵️</h2>
+  <p class="small" style="text-align:center; margin-top:0;">Family Detective Club — Deluxe Case D1: The Grand Hotel Mystery<br>Fill in ALL three boxes <strong>before</strong> you open the Sealed Solution Page!</p>
+
+  <p style="font-family:'Trebuchet MS',sans-serif; font-size:11pt;">Detective team name: ________________________________________</p>
+
+  <div class="answerbox">
+    <span class="q">1) WHO took the Golden Watch?</span>
+    <div class="line"></div>
+  </div>
+  <div class="answerbox">
+    <span class="q">2) WHERE was the watch hidden?</span>
+    <div class="line"></div>
+  </div>
+  <div class="answerbox">
+    <span class="q">3) WHY did they take it?</span>
+    <div class="line"></div>
+  </div>
+
+  <p style="font-family:'Trebuchet MS',sans-serif; font-size:11.5pt;">How sure are you? Colour in the stars:</p>
+  <p class="stars">☆ ☆ ☆ ☆ ☆</p>
+
+  <div class="act">
+    <h3>⌚ Trace the Aurelia Crest</h3>
+    <p>Solved the case? A detective carries no stamp — a detective carries a <strong>pencil</strong>! Lay your pencil on the dashed line and trace right around the big Aurelia crest below, slowly, all the way round the star. Then sign underneath: <em>this family found the watch</em>.</p>
+    <div class="cut">
+      <svg width="190" height="190" viewBox="0 0 100 100" aria-label="The big Aurelia crest outline to trace around with a pencil">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <polygon points="50,17 55.6,36.3 75.3,36.6 59.7,48.3 65,67.3 50,56.6 35,67.3 40.3,48.3 24.7,36.6 44.4,36.3" fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="4 3"/>
+      </svg>
+    </div>
+    <p style="font-family:'Trebuchet MS',sans-serif; font-size:11pt;">Signed: ________________________________________</p>
+  </div>
+
+  <div class="promise" style="border:2px dashed #111; padding:3mm 5mm; font-size:11pt; margin-top:3mm;">
+    <strong>Detective's honour:</strong> We solved this by ourselves, without peeking at the solution. ☐ Yes, that's true!
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 11 of 12</div>
+</div>
+
+<!-- ============ PAGE 12 : SEALED SOLUTION ============ -->
+<div class="page">
+  <div class="stop">
+    <div class="big">🛑 STOP! 🛑</div>
+    <p style="font-size:11.5pt;">This is the <strong>SEALED SOLUTION PAGE</strong>.</p>
+    <p style="font-size:10.5pt;">Open it <strong>only</strong> after your Detective Report (page 11) is completely filled in.<br>
+    To read the solution, turn this page <strong>upside down</strong>. No peeking, detectives!</p>
+    <p style="font-size:15pt;">🔒</p>
+  </div>
+
+  <div class="flipped">
+    <h3>✅ THE SOLUTION</h3>
+    <p><strong>WHO:</strong> Greta Weiss, the head housekeeper.<br>
+    <strong>WHERE:</strong> Inside the dumbwaiter car, stopped in the shaft <strong>between the kitchen door on the ground floor and the service-room door on the first floor</strong> — in a first-floor linen napkin, on the car's wooden shelf.<br>
+    <strong>WHY:</strong> Not theft — protection. Greta had reported the broken lock herself that morning (Clue 4) and at ~18:55 saw the jeweller lift the glass (Clue 8). She meant to tell Martha everything at 20:10 (Clue 17) — but at 20:10 she was still in Room 112 (the emergency ran 19:40–20:20), the alarm had gone up at 19:58, and when she came down everyone was hunting a thief. Afraid nobody would believe her, she said nothing.</p>
+
+    <h3>🚧 Three false trails</h3>
+    <ul>
+      <li><strong>Victor?</strong> He tried the glass at 18:52 — in the chess game's signed break (18:48–19:02), in front of the concierge (Clues 2, 11). After the 19:04 restart, timed moves cover the taking window, and Felix photographed him at the board at 19:22 and 19:30 (Clue 10). And the watch would have been his legally at midnight anyway (Clue 15).</li>
+      <li><strong>Felix?</strong> His own timestamps place him in the ballroom (19:12), at the Palm Court doors (19:22), at the chess table (19:30), in the corridor (19:52) and in the lobby (19:56) (Clue 10); at 18:45 he was photographing the full case (Clue 3).</li>
+      <li><strong>Lena's room?</strong> The gold Mrs. Pell saw at 19:35 (Clue 14) was the sequinned shawl and gold microphone on Lena's own list (Clue 14), photographed on her chair at 19:52 (Clue 10).</li>
+    </ul>
+
+    <h3>🔍 How you could have known</h3>
+    <ol>
+      <li><strong>The window is 18:45–19:58:</strong> placed 18:00, photographed in its case 18:45, reported empty 19:58 (Clues 2, 3).</li>
+      <li><strong>No force, no key:</strong> glass closed and undamaged (Clue 2); the faulty lock let it be lifted with the brass hook (Clue 4).</li>
+      <li><strong>The hook was out; Lily saw the taking:</strong> hook out 19:18–19:31 to "G.W." (Clue 5); at 19:20 Lily drew the linen lady at the open, empty case (Clue 7).</li>
+      <li><strong>Victor and Nina are ruled out:</strong> chess 18:40–19:50 with a signed break 18:48–19:02; after the restart, timed moves cover the window — move 19 at 19:22 — and photos show them at the board at 18:45, 19:22 and 19:30 (Clues 11, 3, 10).</li>
+      <li><strong>Victor had no motive:</strong> a legal midnight purchase, already countersigned (Clue 15).</li>
+      <li><strong>Tomas is ruled out:</strong> guest-signed visits 19:02, 19:21, 19:38 (Clue 12); at the entrance in the 19:56 photo (Clue 10).</li>
+      <li><strong>Martha is ruled out:</strong> register signatures 19:15 and 19:40 (Clue 6); at the reception desk at 19:56 (Clue 10).</li>
+      <li><strong>Lena is ruled out:</strong> cue sheet 18:15–19:10 and 20:05 (Clue 13); her gold is explained above.</li>
+      <li><strong>The chef is ruled out:</strong> four printer-stamped tickets 19:05–19:47; his dessert rode the dumbwaiter normally at 18:50 (Clue 9).</li>
+      <li><strong>Felix is ruled out:</strong> his timestamps (Clue 10); the full-case photo at 18:45 is his (Clue 3).</li>
+      <li><strong>The twist — follow the little lift:</strong> dial at GROUND at 18:45 (Clue 3), BETWEEN floors at 19:56 (Clue 10); its bell rang from the first floor at 19:26 and the car never arrived (Clue 9).</li>
+      <li><strong>The napkin gives the floor:</strong> twelve "1F" napkins up, eleven back (Clue 16); the found napkin is "1F" (Clue 18); the first-floor round was Greta's (Clue 17).</li>
+      <li><strong>It was Greta:</strong> she held the hook (Clue 5) and Lily drew her (Clue 7); the porter puts the dumbwaiter bell on her floor at 19:26, when only the linen round was up there (Clue 9), and the dial photo shows the car parked between floors (Clue 10).</li>
+      <li><strong>Why — proven twice:</strong> the lock was broken (her 09:20 report and the concierge's cleaning note, Clue 4) and she saw the danger herself at ~18:55 (Clue 8; logged 18:52, Clue 2); her round book shows the protective plan — "Tell Martha everything at 20:10" (Clue 17) — defeated by Room 112 (19:40–20:20) and the 19:58 alarm. The found watch is the real one: star scratch and serial № 4417 (Clues 15 + 18).</li>
+    </ol>
+
+    <h3>⭐ Detective+ Answers</h3>
+    <p>1) <strong>Window:</strong> hook out 19:18–19:31 (Clue 5) + bell at 19:26 (Clue 9). 2) <strong>Twice:</strong> Felix's 19:22 photograph (Clue 10) shows Victor at the board inside that window, the score sheet in it reading move 19 — just as the chess sheet says (Clue 11); the 18:45 and 19:30 photos back it up. 3) <strong>Dial:</strong> the car was sent from a floor and stopped between floors inside the window (Clues 3 vs 10). 4) <strong>Omission:</strong> the hook, taking the watch, the dumbwaiter. 5) <strong>Real watch:</strong> star scratch + serial № 4417 (Clues 15, 18).</p>
+    <p><em>The person who looks most suspicious is often just the person doing their job. Greta's mistake wasn't taking the watch — it was not telling anyone. In the Grand Hotel Aurelia, we always tell a friend!</em></p>
+    <p><strong>🎉 Case closed! Mr. Vane has ordered a new lock for the case — and a very big thank-you cake for the housekeeping team.</strong></p>
+  </div>
+  <div class="pagenum">Family Quest DELUXE · The Grand Hotel Mystery · Page 12 of 12</div>
+</div>
+
+</body>
+</html>

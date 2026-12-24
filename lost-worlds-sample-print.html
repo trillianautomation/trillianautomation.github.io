@@ -56,11 +56,29 @@
   .p-day2 .sidebox { margin-top: 3mm; padding: 1.5mm 3mm 2mm; }
   .p-day2 .tracker { margin-top: 3mm; }
   .p-day2 .carry { margin-top: 3mm; padding-top: 2mm; }
+  /* Round 4 (Jess re-QA L2): the Day 2 footer still sat on the frame's bottom border —
+     footer margin cut and one writing line removed (line height unchanged). */
+  .p-day2 .footer { margin-top: 2mm; }
   /* Page 5: AI note sat on the frame border and the footer crowded the page edge —
      shorter map rows and tighter block spacing give the closing block real clearance. */
   .p5 .mapgrid div { height: 6.6mm; }
   .p5 h2 { margin: 3mm 0 1.5mm; }
   .p5 .footer { margin-top: 3mm; }
+  /* Round 4 (Jess re-QA L3+L4): the conditional Report fill-ins and the printed feedback URL
+     pushed the honest note and footer past the frame — shorter map rows and tighter
+     leading/margins win the space back. Handwriting lines (.wl) are not on this page. */
+  .p5 .mapgrid div { height: 5.6mm; }
+  .p5 p, .p5 li { line-height: 1.30; }
+  .p5 h2 { margin: 2mm 0 1mm; }
+  .p5 .footer { margin-top: 2mm; }
+  /* Round 4, second pass: the zoom check showed the honest note's first line still ON the
+     bottom border and the footer below the frame — win ~9mm more from the map rows,
+     the dayband and list spacing. */
+  .p5 .mapgrid div { height: 4.3mm; }
+  .p5 .footer { margin-top: 1mm; }
+  .p5 .dayband { padding: 1.8mm 4mm; }
+  .p5 ul.compact li { margin-bottom: 0.8mm; }
+  .p5 ol.howto li { margin-bottom: 1.2mm; }
 </style>
 </head>
 <body>
@@ -152,7 +170,7 @@
   <div class="label">Your entry — write the prompt you rolled, then your entry</div>
   <div class="writebox">
     <div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
-    <div class="wl"></div><div class="wl"></div><div class="wl"></div>
+    <div class="wl"></div><div class="wl"></div>
   </div>
 
   <div class="sidebox">
@@ -228,14 +246,17 @@
   <div class="mapgrid" id="mapgrid"></div>
 
   <h2>Expedition Report</h2>
-  <p style="margin-top:0;">Three days in, your journal already holds things no Archive map admits: the milestone word only you can
-  read, a token paid for by being known, a word in your own hand that you do not remember writing.</p>
+  <p style="margin-top:0;">Three days in, your journal is no longer the Archive's — it is yours. This printed page cannot
+  know your rolls, so the finds are left to the only person who was there. Write them in:</p>
+  <p style="margin:1mm 0;">The find I cannot stop thinking about: ________________________________________</p>
+  <p style="margin:1mm 0;">Relics I carry (name them): ________________________________________</p>
+  <p style="margin:1mm 0;">Relics I saw but left behind: ________________________________________</p>
   <p><strong>Your totals after Day 3:</strong> Supplies _______ · Wonder _______ · Relics _______</p>
   <p style="font-style:italic;">"On Day 14 you will stand in the Vael's last room. What you wrote on Days 1–13 decides what you
   find there — and what you choose: the Archive, the Seal, or the Return."</p>
-  <p>The sample opened three doors it did not close. The names you copied on Day 2 return on Days 9–11. The cartographer's
-  compass has a pair — and finding it changes the ending. And the question under everything — <em>what ended the Vael?</em> —
-  can only be answered across all 14 days.</p>
+  <p>The sample opened doors it did not close. You may have copied names on Day 2 that return on Days 9–11. A relic you
+  found — or chose to leave behind — may have a pair, and finding it changes the ending. And the question under
+  everything — <em>what ended the Vael?</em> — can only be answered across all 14 days.</p>
   <p><span class="price">The full expedition — €12–15</span></p>
   <ul class="compact" style="margin:2mm 0; padding-left:6mm;">
     <li><strong>14 days</strong>, each a full journal page with its own prompt table — plus a night entry every night from Day 4.</li>
@@ -252,6 +273,8 @@
     <li>Where did you get stuck?</li>
     <li>Would you pay €12–15 for the full 14 days?</li>
   </ol>
+  <p style="font-size:9.5pt; margin:2mm 0;">Send your three answers in our playtest topic on itch.io:<br>
+  <span style="word-break:break-all;">https://itch.io/t/7906574/family-quest-12-free-printable-family-mystery-cases-looking-for-playtest-families</span></p>
   <p style="font-size:10pt;"><strong>An honest note on how this was made:</strong> AI tools help us draft stories, prompts and art —
   every page is human-checked for logic, fairness and sense before it reaches you.</p>
 
