@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Quest — Case #3: The Library Book That Walks at Night (Print &amp; Play)</title>
+<style>
+  @page { size: A4; margin: 7mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a; margin: 0; background: #fff; }
+  .page { page-break-after: always; page-break-inside: avoid; break-inside: avoid; padding: 1mm 2mm; max-width: 190mm; margin: 0 auto; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  .box, .clue, .note, .receipt, .slip, .photo, .verdict, .herrings, .plusbox { page-break-inside: avoid; break-inside: avoid; }
+  .plusbox { border: 2px solid #111; padding: 1mm 3.5mm; margin: 1mm 0; background: #fff; font-size: 9.3pt; line-height: 1.18; }
+  .plusbox h3 { margin: 1mm 0; }
+  .plusbox ol { margin: 1mm 0; padding-left: 6mm; }
+  .plusbox p { margin: 1.2mm 0; }
+  h1, h2, h3 { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  h1 { font-size: 28pt; margin: 3mm 0 2mm; line-height: 1.1; }
+  h2 { font-size: 15pt; margin: 0 0 2mm; }
+  h3 { font-size: 11.5pt; margin: 0 0 1.5mm; }
+  p, li { font-size: 10.3pt; line-height: 1.27; }
+  p { margin: 1mm 0; }
+  ul, ol { margin: 1.2mm 0; padding-left: 6mm; }
+  li { margin-bottom: 0.6mm; }
+  .center { text-align: center; }
+  .series { letter-spacing: 3px; text-transform: uppercase; font-size: 12pt; font-family: 'Trebuchet MS', sans-serif; }
+  .sub { font-style: italic; color: #444; }
+  .box { border: 2px solid #1a1a1a; border-radius: 6px; padding: 2mm 3.5mm; margin: 1.5mm 0; }
+  .promise { border-style: dashed; }
+  .clue { border: 2px solid #1a1a1a; border-radius: 6px; padding: 1.8mm 3.5mm; margin: 1.2mm 0 2mm 0; background: #fff; }
+  .clue .num { font-family: 'Trebuchet MS', sans-serif; font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; color: #666; }
+  table.chart { border-collapse: collapse; width: 100%; margin: 1.5mm 0; }
+  table.chart th, table.chart td { border: 1.5px solid #1a1a1a; padding: 0.45mm 2mm; text-align: center; font-size: 9.5pt; }
+  table.chart td.l, table.chart th.l { text-align: left; }
+  .note { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 10.3pt; line-height: 1.28; border: 1.5px solid #1a1a1a; padding: 2mm 3.5mm; }
+  .receipt, .slip { font-family: 'Courier New', monospace; border: 1.5px dashed #1a1a1a; padding: 2mm 3.5mm; font-size: 9.5pt; line-height: 1.22; margin: 1.5mm 0; }
+  .photo { background: #fff; color: #111; border: 3px solid #111; border-radius: 6px; padding: 2mm 3mm; }
+  .photo .cap { font-family: 'Trebuchet MS', sans-serif; font-size: 9.5pt; line-height: 1.3; }
+  .write-line { border-bottom: 1.5px solid #999; height: 7mm; }
+  table.wl td { border-bottom: 1.5px solid #999; height: 5.4mm; }
+  .stars { font-size: 17pt; letter-spacing: 6px; }
+  .flip { transform: rotate(180deg); font-size: 8.1pt; line-height: 1.15; }
+  .flip h2 { font-size: 13pt; margin: 1.8mm 0 1mm 0; }
+  .flip h3 { font-size: 10pt; margin: 1.8mm 0 1mm 0; }
+  .flip p, .flip li { font-size: 8.1pt; line-height: 1.15; margin: 1.2mm 0; }
+  .verdict { font-family: 'Trebuchet MS', sans-serif; font-size: 11pt; text-align: center; border: 2px dashed #1a1a1a; border-radius: 6px; padding: 2mm; margin: 2mm 0; background: #fff; }
+  .herrings { border: 1.5px dashed #b3541e; border-radius: 6px; padding: 2mm 3mm; margin: 2mm 0; }
+  .big-btn { font-family: 'Trebuchet MS', sans-serif; font-size: 11pt; }
+  @media print { body { margin: 0; background: #fff; } .page { max-width: none; } .noprint { display: none; } }
+</style>
+</head>
+<body>
+
+<p class="noprint center" style="color:#fff; padding:10px;">🖨️ <span class="big-btn">Print this file: 8 pages, A4, margins "None", scale 100%. Then cut nothing — just fold, read, and play!</span></p>
+
+<!-- ================= PAGE 1 — COVER ================= -->
+<div class="page center">
+  <div class="series" style="margin-top:26mm;">★ Family Quest ★</div>
+  <svg width="170" height="136" viewBox="0 0 120 96" aria-label="The Story Atlas, an open book with a star map">
+    <path d="M60 18 C 46 8, 26 6, 12 12 L 12 78 C 26 72, 46 74, 60 84 C 74 74, 94 72, 108 78 L 108 12 C 94 6, 74 8, 60 18 Z" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+    <line x1="60" y1="18" x2="60" y2="84" stroke="#1a1a1a" stroke-width="2.4"/>
+    <path d="M22 34 C 32 28, 42 30, 52 36 M22 52 C 32 46, 42 48, 52 54" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <polygon points="84,26 86.2,32.6 93.2,32.8 87.6,37 89.6,43.8 84,39.9 78.4,43.8 80.4,37 74.8,32.8 81.8,32.6" fill="#f2b705" stroke="#1a1a1a" stroke-width="1.4"/>
+    <circle cx="74" cy="60" r="3" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+    <path d="M74 60 C 80 54, 88 54, 96 58" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-dasharray="4 3"/>
+  </svg>
+  <h1>The Library Book<br>That Walks at Night</h1>
+  <p class="sub">Case #3 · A Maplebrook Mystery</p>
+  <div class="box" style="max-width:130mm; margin:14mm auto 0; text-align:left;">
+    <p style="margin:4px 0;">🕵️ <strong>Detectives:</strong> 1–4 players</p>
+    <p style="margin:4px 0;">🎂 <strong>Ages:</strong> 8+ (with a Detective+ layer for older kids, 10+, and grown-ups)</p>
+    <p style="margin:4px 0;">⏱️ <strong>Time:</strong> 30–45 minutes</p>
+    <p style="margin:4px 0;">✏️ <strong>You need:</strong> this printout and a pencil</p>
+    <p style="margin:4px 0;">🔎 <strong>The case:</strong> The library's one-of-a-kind Story Atlas keeps turning up on the wrong shelf in the morning — and today it is GONE, one hour before the Story Festival. A book cannot walk… can it? Thirteen clues. Three suspects. One truth.</p>
+  </div>
+  <p style="margin-top:16mm; font-size:13px; color:#555;">Family Quest · Case #3 of 12 · Print &amp; Play Edition</p>
+</div>
+
+<!-- ================= PAGE 2 — HOW TO PLAY + CLUES 1–2 ================= -->
+<div class="page">
+  <h2>📖 How to Play</h2>
+  <ol>
+    <li><strong>Read the story</strong> below together. A crime — well, a mystery — has happened in Maplebrook!</li>
+    <li><strong>Open the clues one at a time</strong>, in order (pages 2–6). Talk about each clue: <em>What does it tell us? What does it NOT tell us?</em></li>
+    <li><strong>Build your timeline</strong> on page 7 as you go. Real detectives write things down!</li>
+    <li><strong>Fill in the Detective Report</strong> (page 7): WHO did it, WHERE the atlas is, and WHY.</li>
+    <li><strong>Only then</strong> turn to page 8 — the solution is printed upside down, so nobody can peek by accident. Turn the page around and check your answers!</li>
+  </ol>
+  <div class="box promise">
+    <strong>⭐ Your Detective Promise:</strong> Everyone in this story tells the truth about what they did — but nobody tells you <em>everything</em>. The clues do.
+  </div>
+  <h2>📚 The Story</h2>
+  <p>The Maplebrook Story Atlas is the library's greatest treasure — a huge book of hand-drawn maps and stories, the only one in the whole world. It lives in a glass cabinet in the Children's Corner. But lately, something very strange has been happening: on some mornings, the atlas is <strong>not in its cabinet</strong>. It turns up on the reading nook's low shelf instead — as if the book <strong>walks at night</strong>!</p>
+  <p>This morning at 8:10, Mrs. Fern unlocked the cabinet to get ready for the <strong>Story Festival</strong> (it starts at 10:00!) — and the atlas was <strong>GONE</strong>. She even looked on the nook's low shelf, where it has turned up before… and saw nothing there but the toddlers' book fort.</p>
+  <p>Three people were in the library yesterday evening, after the atlas was last seen at 17:30: <strong>Mrs. Fern the Librarian</strong> — she has the only key to the atlas cabinet; <strong>Sam the After-School Page</strong> — he reshelves books last and leaves latest; and <strong>Professor Owl (Mr. Okafor), the Evening Reader</strong> — he asks to borrow the atlas almost every day.</p>
+  <p>Some people in Maplebrook whisper that the library has a <em>ghost</em>. Detectives don't trust whispers — and they don't believe in walking books. Detectives check <strong>clues</strong> — all thirteen of them. Find the atlas before the Festival begins!</p>
+
+  <div class="clue">
+    <div class="num">Clue 1 of 13</div>
+    <h3>📋 The Library Day Poster</h3>
+    <p><strong>Poster from the library wall — a day in our library:</strong></p>
+    <table class="chart">
+      <tr><td><strong>8:30</strong></td><td class="l">Doors open — welcome!</td></tr>
+      <tr><td><strong>9:30</strong></td><td class="l">Morning Story Circle in the Reading Nook</td></tr>
+      <tr><td><strong>15:30</strong></td><td class="l">Afternoon Story Circle</td></tr>
+      <tr><td><strong>16:00</strong></td><td class="l">Homework Club at the Long Table</td></tr>
+      <tr><td><strong>18:00</strong></td><td class="l">Closing time — see you tomorrow!</td></tr>
+      <tr><td><strong>Sat–Sun</strong></td><td class="l">CLOSED — even libraries need a rest!</td></tr>
+    </table>
+    <p>⭐ <strong>Our treasure:</strong> The Maplebrook Story Atlas — the only one in the whole world, drawn by hand long ago. It lives in the glass cabinet in the Children's Corner. Only <strong>Mrs. Fern</strong> has the cabinet key, and she always wears her <strong>white gloves</strong> to touch it.</p>
+    <p>Yesterday evening, after the atlas was last seen at 17:30, only <strong>three suspects</strong> were still in the library: Mrs. Fern, Sam and Professor Owl.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 2 of 13</div>
+    <h3>✅ Mrs. Fern's Closing Checklist (Tuesday)</h3>
+    <p>Mrs. Fern's clipboard, from yesterday evening. She ticks each job when it is done:</p>
+    <ul style="line-height:1.8;">
+      <li>17:30 — Children's Corner checked: Story Atlas in its cabinet ✓</li>
+      <li>17:45 — Reading Room checked ✓</li>
+      <li>17:50 — Returns desk tidied ✓</li>
+      <li>18:00 — Atlas cabinet LOCKED ✓</li>
+      <li>18:05 — Library doors locked ✓</li>
+    </ul>
+    <p>Every tick is true, detectives. But a tick only says what it says… read each one <em>very</em> exactly.</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 3 — CLUES 3–5 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 3 of 13</div>
+    <h3>📸 Photo: Last Week's Story Circle (Wednesday 9:35)</h3>
+    <div class="photo">
+      <p class="cap">📸 A parent took this photo at last Wednesday's Story Circle, <strong>9:35</strong>. Mrs. Fern is reading the Story Atlas in the reading nook. Look at where the atlas rests — and look at its home shelf, back in the cabinet.</p>
+      <svg width="100%" height="230" viewBox="0 0 640 360" aria-label="Story Circle photo: the atlas open on the nook's low shelf; the glass cabinet with its high shelf and step stool behind">
+        <rect x="0" y="0" width="640" height="360" fill="#222"/>
+        <line x1="0" y1="298" x2="640" y2="298" stroke="#888" stroke-width="2"/>
+        <circle cx="66" cy="56" r="25" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="66" y2="38" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="80" y2="62" stroke="#eee" stroke-width="2.5"/>
+        <text x="48" y="100" fill="#eee" font-size="12" font-family="Trebuchet MS">9:35</text>
+        <rect x="36" y="110" width="110" height="170" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="91" y1="110" x2="91" y2="280" stroke="#eee" stroke-width="1.5"/>
+        <line x1="36" y1="150" x2="146" y2="150" stroke="#eee" stroke-width="2"/>
+        <rect x="58" y="128" width="66" height="18" fill="none" stroke="#f2b705" stroke-width="2.2"/>
+        <text x="30" y="100" fill="#eee" font-size="11" font-family="Trebuchet MS" font-weight="bold">GLASS CABINET — HIGH SHELF</text>
+        <path d="M158 280 L158 252 L178 252 L178 264 L196 264 L196 280" fill="none" stroke="#eee" stroke-width="2.2"/>
+        <text x="150" y="296" fill="#eee" font-size="11" font-family="Trebuchet MS">STEP STOOL</text>
+        <rect x="330" y="196" width="230" height="84" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="330" y1="238" x2="560" y2="238" stroke="#eee" stroke-width="2"/>
+        <path d="M445 224 C 432 214, 414 212, 402 216 L 402 196 C 414 192, 432 194, 445 202 C 458 194, 476 192, 488 196 L 488 216 C 476 212, 458 214, 445 224 Z" fill="none" stroke="#f2b705" stroke-width="2.4"/>
+        <g fill="#eee"><rect x="352" y="248" width="26" height="24"/><rect x="386" y="248" width="26" height="24"/><rect x="478" y="248" width="26" height="24"/><rect x="512" y="248" width="26" height="24"/></g>
+        <text x="352" y="188" fill="#f2b705" font-size="12" font-family="Trebuchet MS" font-weight="bold">THE ATLAS — ON THE LOW SHELF</text>
+        <text x="376" y="296" fill="#eee" font-size="11" font-family="Trebuchet MS">READING NOOK — LOW BOOKCASE</text>
+        <circle cx="300" cy="196" r="10" fill="#eee"/>
+        <path d="M300 206 L300 240 M300 216 L326 226 M300 240 L288 272 M300 240 L312 272" stroke="#eee" stroke-width="3" fill="none"/>
+        <text x="258" y="296" fill="#eee" font-size="11" font-family="Trebuchet MS">MRS. FERN READING</text>
+        <circle cx="586" cy="226" r="8" fill="#eee"/>
+        <path d="M586 234 L586 262 M586 242 L562 232" stroke="#eee" stroke-width="3" fill="none"/>
+        <circle cx="238" cy="232" r="8" fill="#eee"/>
+        <path d="M238 240 L238 268 M238 248 L262 240" stroke="#eee" stroke-width="3" fill="none"/>
+        <text x="520" y="216" fill="#eee" font-size="11" font-family="Trebuchet MS">CHILDREN REACH IT THEMSELVES</text>
+      </svg>
+      <p class="cap">At Story Circle, the atlas sits on the nook's <strong>low shelf</strong>, and the children can reach it and turn the pages all by themselves. But its home — the cabinet shelf — is <strong>high</strong>: nobody can reach it without the step stool, not even Mrs. Fern.</p>
+    </div>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 4 of 13</div>
+    <h3>🗂️ The Atlas's Checkout Card</h3>
+    <div class="receipt">
+      THE MAPLEBROOK STORY ATLAS — CHECKOUT CARD<br>
+      ------------------------------------------<br>
+      Rule (in Mrs. Fern's handwriting):<br>
+      "The Story Atlas NEVER leaves the library.<br>
+      It is too precious to lend. It may be read<br>
+      in the Children's Corner only."<br>
+      ------------------------------------------<br>
+      Borrowed by: ............... Date: .......<br>
+      Borrowed by: ............... Date: .......<br>
+      Borrowed by: ............... Date: .......<br>
+      (five years of lines — ALL of them empty)
+    </div>
+    <p>Every book in the library has a checkout card. In five years, the atlas has <strong>never once</strong> been checked out.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 5 of 13</div>
+    <h3>📝 Professor Owl's Request Slips</h3>
+    <p>Readers who want a special book leave a slip at the desk. Here are Mr. Okafor's latest two:</p>
+    <div class="slip">
+      REQUEST SLIP — Monday<br>
+      "The Atlas, please, after lunch — for the<br>
+      chapter on the Night Sky. — O."
+    </div>
+    <div class="slip">
+      REQUEST SLIP — Tuesday, 17:00<br>
+      "The Atlas this evening, if I may.<br>
+      Just for an hour. — O."<br>
+      <br>
+      Scribbled underneath, in Mrs. Fern's writing:<br>
+      "Not this week, Professor — Festival week!<br>
+      The Atlas stays in the Children's Corner. — F."
+    </div>
+    <p>Mr. Okafor asks for the atlas almost every day. Yesterday, Mrs. Fern said <strong>no</strong>.</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 4 — CLUES 6–8 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 6 of 13</div>
+    <h3>✍️ The Evening Sign-Out Log (Tuesday)</h3>
+    <p>Everyone in the library after 17:00 writes in the desk log — jobs done, and goodbyes at the door. Yesterday's page:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Who</th><th class="l">Note</th></tr>
+      <tr><td>17:35</td><td class="l">Sam</td><td class="l">returns box emptied</td></tr>
+      <tr><td>17:50</td><td class="l">Sam</td><td class="l">trolley through to the Children's Corner</td></tr>
+      <tr><td>17:50</td><td class="l">Mrs. Fern</td><td class="l">returns desk count (desk log)</td></tr>
+      <tr><td>17:55</td><td class="l">Mr. Okafor</td><td class="l">"in the Reading Room all evening; returned 2 books at the returns box on my way out"</td></tr>
+      <tr><td>18:00</td><td class="l">Sam</td><td class="l">"round finished"</td></tr>
+      <tr><td>18:05</td><td class="l">Mrs. Fern</td><td class="l">locked up</td></tr>
+    </table>
+    <p><strong>Mrs. Fern's note, at the bottom of the page:</strong> "Mr. Okafor returned his two books and left empty-handed. And nobody could smuggle the atlas out under a coat anyway — it is far too big!"</p>
+    <p>Logs don't have opinions, detectives. Logs just remember.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 7 of 13</div>
+    <h3>🌅 Mrs. Fern's Morning Log (This Week)</h3>
+    <p>Every morning, Mrs. Fern checks the atlas cabinet first — and writes down what she finds:</p>
+    <table class="chart">
+      <tr><th>Morning</th><th class="l">What Mrs. Fern found</th></tr>
+      <tr><td><strong>Thursday</strong></td><td class="l">Atlas NOT in its cabinet. It was on the nook's low shelf! <strong>Chalk dust</strong> on the rug.</td></tr>
+      <tr><td><strong>Friday</strong></td><td class="l">Atlas in its cabinet. ✓ All quiet.</td></tr>
+      <tr><td><strong>Monday</strong></td><td class="l">Atlas on the nook's low shelf AGAIN. <strong>Chalk dust</strong> again.</td></tr>
+      <tr><td><strong>Tuesday</strong></td><td class="l">Atlas in its cabinet. ✓</td></tr>
+      <tr><td><strong>Wednesday (TODAY)</strong></td><td class="l"><strong>GONE!</strong> Not in the cabinet — and I cannot see it on the nook shelf either (only that book fort!). My paper bookmark — the one that always lives inside the atlas — was under the story-circle cushion! <strong>Chalk dust</strong> on the cabinet handle! The Story Festival starts at 10:00!!</td></tr>
+    </table>
+    <p><strong>Mrs. Fern's extra note, added this morning (Wednesday, 8:10):</strong> "One more look before the doors opened! I got down on my knees beside the cushions and peeked at the fort from <strong>floor level</strong>, the way the toddlers do. From down there I could see just under the blanket's bottom edge — and there it was: <strong>one golden corner of a very big book</strong>, on the low shelf! I did not move the blanket. Some discoveries are for detectives. — F."</p>
+    <p>A book that walks on <em>some</em> nights and not on others… what is different about those nights, detectives?</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 8 of 13</div>
+    <h3>📸 Photo: The Book Fort (Tuesday 16:45)</h3>
+    <div class="photo">
+      <p class="cap">📸 The Toddler Club sent this photo to the library newsletter yesterday at <strong>16:45</strong>: <em>"Our book fort in the reading nook! Nobody can see our secret shelf!"</em></p>
+      <svg width="100%" height="230" viewBox="0 0 640 360" aria-label="The book fort: a blanket hangs over the front of the nook's low bookcase, hiding the low shelf; cushions piled in front">
+        <rect x="0" y="0" width="640" height="360" fill="#222"/>
+        <line x1="0" y1="298" x2="640" y2="298" stroke="#888" stroke-width="2"/>
+        <circle cx="66" cy="56" r="25" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="66" y2="38" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="78" y2="66" stroke="#eee" stroke-width="2.5"/>
+        <text x="46" y="100" fill="#eee" font-size="12" font-family="Trebuchet MS">16:45</text>
+        <rect x="200" y="110" width="280" height="170" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <path d="M196 118 L484 118 L484 236 C 440 218, 420 252, 384 236 C 348 220, 330 254, 292 238 C 258 224, 226 252, 196 234 Z" fill="#3a3a3a" stroke="#eee" stroke-width="2.5"/>
+        <g stroke="#eee" stroke-width="1.6"><path d="M250 130 L250 226"/><path d="M320 130 L320 236"/><path d="M390 130 L390 228"/><path d="M450 130 L450 224"/></g>
+        <polygon points="340,158 342,164 348,164.2 343.4,167.6 345,173.4 340,170 335,173.4 336.6,167.6 332,164.2 338,164" fill="#f2b705"/>
+        <text x="238" y="100" fill="#eee" font-size="12" font-family="Trebuchet MS" font-weight="bold">THE BOOK FORT BLANKET</text>
+        <text x="206" y="262" fill="#f2b705" font-size="11" font-family="Trebuchet MS">the low shelf is BEHIND this blanket —</text>
+        <text x="206" y="278" fill="#f2b705" font-size="11" font-family="Trebuchet MS">nobody can see it at all</text>
+        <rect x="216" y="282" width="70" height="18" rx="8" fill="none" stroke="#eee" stroke-width="2.2"/>
+        <rect x="300" y="282" width="70" height="18" rx="8" fill="none" stroke="#eee" stroke-width="2.2"/>
+        <rect x="384" y="282" width="70" height="18" rx="8" fill="none" stroke="#eee" stroke-width="2.2"/>
+        <text x="500" y="180" fill="#eee" font-size="11" font-family="Trebuchet MS">story-circle</text>
+        <text x="500" y="196" fill="#eee" font-size="11" font-family="Trebuchet MS">cushions</text>
+        <circle cx="530" cy="252" r="13" fill="none" stroke="#eee" stroke-width="2.2"/>
+        <circle cx="519" cy="241" r="5" fill="none" stroke="#eee" stroke-width="2"/>
+        <circle cx="541" cy="241" r="5" fill="none" stroke="#eee" stroke-width="2"/>
+        <circle cx="525" cy="250" r="1.8" fill="#eee"/><circle cx="535" cy="250" r="1.8" fill="#eee"/>
+        <ellipse cx="530" cy="258" rx="4" ry="3" fill="none" stroke="#eee" stroke-width="1.8"/>
+        <text x="502" y="296" fill="#eee" font-size="11" font-family="Trebuchet MS">the fort guard 🧸</text>
+      </svg>
+      <p class="cap">A big blanket hangs over the <strong>front of the nook's low bookcase</strong>, and the story-circle cushions are piled in front of it. The fort went up yesterday afternoon — and it is <strong>still up this morning</strong>. From the nook's doorway, the low shelf cannot be seen at all — the blanket hangs right down to the floor, and the cushions are piled against its bottom edge.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 5 — CLUES 9–11 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 9 of 13</div>
+    <h3>🗓️ The Evening Rota</h3>
+    <p>The last job of every library day is the <strong>reshelving round</strong>. This rota hangs in the staff corner — it is the same every week:</p>
+    <table class="chart">
+      <tr><th>Evening</th><th class="l">Who does the last round?</th></tr>
+      <tr><td><strong>Monday</strong></td><td class="l">Mia (the weekend page)</td></tr>
+      <tr><td><strong>Tuesday</strong></td><td class="l"><strong>Sam</strong></td></tr>
+      <tr><td><strong>Wednesday</strong></td><td class="l"><strong>Sam</strong></td></tr>
+      <tr><td><strong>Thursday</strong></td><td class="l">Mia (the weekend page)</td></tr>
+      <tr><td><strong>Friday</strong></td><td class="l"><strong>Sam</strong></td></tr>
+    </table>
+    <p>The last round starts at <strong>17:30</strong>, when Homework Club ends.</p>
+    <p>Now, detectives — lay this rota beside Mrs. Fern's Morning Log (Clue 7). Look at the mornings the atlas "walked"… and look at whose round came the evening before. 👀</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 10 of 13</div>
+    <h3>🛒 Sam's Trolley List</h3>
+    <p>Sam keeps his round list clipped to the book trolley. It always goes in this order:</p>
+    <ul style="line-height:1.8;">
+      <li><strong>1.</strong> Empty the returns box</li>
+      <li><strong>2.</strong> Reading Room — shelve the returns</li>
+      <li><strong>3.</strong> Homework table — tidy the pencils and chalk</li>
+      <li><strong>4.</strong> Children's Corner — <strong>LAST</strong>: plump the story-circle cushions; <em>story circle shelf ready for 9:30</em> ✓</li>
+    </ul>
+    <div class="note">
+      (In pencil, at the bottom:)<br>
+      "Asked Mrs. F. last month about the low shelf. Answer: NO. — S."
+    </div>
+    <p>Sam wrote <em>"story circle shelf"</em>. He never wrote the word "atlas" on this list. Detectives notice things like that.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 11 of 13</div>
+    <h3>✏️ The Homework Club Register</h3>
+    <table class="chart">
+      <tr><th class="l">Homework Club</th><th class="l">Details</th></tr>
+      <tr><td class="l">Where</td><td class="l">The Long Table, by the big chalkboard</td></tr>
+      <tr><td class="l">When</td><td class="l">Every school day, 16:00–17:30</td></tr>
+      <tr><td class="l">Club leader</td><td class="l"><strong>Sam</strong> (the Page)</td></tr>
+    </table>
+    <div class="slip">
+      CHALK BOX SIGN-OUT<br>
+      Out: S. — Homework Club<br>
+      Back: "chalk dust everywhere, sorry! — S."
+    </div>
+    <p>Mia's name is <strong>not</strong> on this register. Mia never runs Homework Club.</p>
+    <p>Chalk dust… where have detectives seen chalk dust this week?</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 6 — CLUES 12–13 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 12 of 13</div>
+    <h3>🧒 Amara's Report</h3>
+    <div class="note">
+      <strong>Amara's Report</strong> (Amara is 7. She goes to Homework Club and Story Circle.)<br><br>
+      "Mr. Sam's sleeves are <strong>ALWAYS white with chalk</strong>. He writes our sums on the big chalkboard."<br><br>
+      "At Story Circle the Atlas sits on the low shelf and we can turn the pages <strong>OURSELVES</strong>. The cabinet shelf is too high — even Mrs. Fern stands on the step stool."<br><br>
+      "Yesterday, after Homework Club, I saw Mr. Sam push his trolley to the Children's Corner. He always does the Children's Corner <strong>LAST</strong>."<br><br>
+      "And yesterday I saw a <strong>FEATHER</strong> on the floor by the cabinet!! Is there a real owl in the library?? It looks just like the feathers on <strong>Professor Hoot</strong> — the old stuffed owl who sits on top of the cabinet. He is very old and his feathers fall out."
+    </div>
+    <p>Four little observations. Each one is a thread — pull them gently, detectives.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 13 of 13</div>
+    <h3>🗺️ The Library Map</h3>
+    <svg width="100%" height="300" viewBox="0 0 640 400" aria-label="Library floor plan">
+      <rect x="10" y="10" width="620" height="380" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+      <rect x="30" y="28" width="290" height="180" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="42" y="50" font-size="13" font-family="Trebuchet MS" font-weight="bold">CHILDREN'S CORNER</text>
+      <rect x="46" y="66" width="86" height="96" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+      <text x="52" y="86" font-size="11" font-family="Trebuchet MS" font-weight="bold">GLASS</text>
+      <text x="52" y="101" font-size="11" font-family="Trebuchet MS" font-weight="bold">CABINET</text>
+      <line x1="46" y1="118" x2="132" y2="118" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="52" y="136" font-size="10" font-family="Trebuchet MS">(HIGH shelf;</text>
+      <text x="52" y="150" font-size="10" font-family="Trebuchet MS">step stool beside it;</text>
+      <text x="52" y="164" font-size="10" font-family="Trebuchet MS">Professor Hoot 🦉 on top)</text>
+      <rect x="170" y="66" width="130" height="96" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="180" y="86" font-size="11" font-family="Trebuchet MS" font-weight="bold">READING NOOK</text>
+      <text x="180" y="103" font-size="10" font-family="Trebuchet MS">low bookcase against</text>
+      <text x="180" y="116" font-size="10" font-family="Trebuchet MS">the wall; cushions in</text>
+      <text x="180" y="129" font-size="10" font-family="Trebuchet MS">front; fort blanket</text>
+      <text x="180" y="142" font-size="10" font-family="Trebuchet MS">over the bookcase front</text>
+      <rect x="350" y="28" width="260" height="120" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="362" y="50" font-size="13" font-family="Trebuchet MS" font-weight="bold">READING ROOM</text>
+      <text x="362" y="70" font-size="11" font-family="Trebuchet MS">Professor Owl's armchair;</text>
+      <text x="362" y="86" font-size="11" font-family="Trebuchet MS">the big reading stand</text>
+      <rect x="350" y="160" width="260" height="48" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="362" y="182" font-size="12" font-family="Trebuchet MS" font-weight="bold">MRS. FERN'S OFFICE</text>
+      <text x="362" y="198" font-size="10" font-family="Trebuchet MS">(her desk, her teacup, no books)</text>
+      <rect x="30" y="230" width="290" height="70" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="42" y="254" font-size="13" font-family="Trebuchet MS" font-weight="bold">THE LONG TABLE</text>
+      <text x="42" y="272" font-size="11" font-family="Trebuchet MS">Homework Club, 16:00–17:30</text>
+      <rect x="238" y="238" width="66" height="40" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="244" y="262" font-size="10" font-family="Trebuchet MS">CHALK-</text>
+      <text x="244" y="275" font-size="10" font-family="Trebuchet MS">BOARD</text>
+      <rect x="350" y="230" width="260" height="70" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="362" y="254" font-size="13" font-family="Trebuchet MS" font-weight="bold">RETURNS DESK</text>
+      <text x="362" y="272" font-size="11" font-family="Trebuchet MS">returns box beside the Children's Corner door</text>
+      <rect x="230" y="378" width="120" height="12" fill="#1a1a1a"/>
+      <text x="238" y="368" font-size="13" font-family="Trebuchet MS" font-weight="bold">ENTRANCE</text>
+    </svg>
+    <p>Read the map like a detective: the reading nook's low bookcase stands against the wall of the Children's Corner. Its <strong>low shelf is at child height</strong>. The book-fort blanket hangs over the <strong>front</strong> of the bookcase and <strong>hides the low shelf completely</strong> — you cannot see the shelf from the nook's doorway.</p>
+  </div>
+  <p class="center" style="margin-top:10mm;"><strong>That's all thirteen clues, detectives!</strong><br>Now turn to page 7: build your timeline, then write your Detective Report. 🕵️</p>
+</div>
+
+<!-- ================= PAGE 7 — TIMELINE + REPORT ================= -->
+<div class="page">
+  <h2>🕐 Detective's Timeline</h2>
+  <p>Real detectives build the day before they accuse anyone. These rows run from <strong>yesterday afternoon</strong> to <strong>this morning</strong>. Fill in each row — <em>what happened, who was there, and which clue says so</em>. Stuck? Look for the clue you haven't used yet!</p>
+  <table class="chart wl">
+    <tr><th>Time</th><th class="l">What happened?</th><th class="l">Who was there?</th><th class="l">Clue №</th></tr>
+    <tr><td><strong>15:30</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>16:00</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>16:45</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>17:00</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>17:30</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>17:50</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>17:55</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:00</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:05</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>8:10</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>9:30</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>10:00</strong></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="plusbox">
+    <h3>🔬 Detective+ Challenge <span style="font-size:9.5pt;">(older kids, 10+, and grown-ups — optional!)</span></h3>
+    <ol>
+      <li>Mrs. Fern counted returns at the desk at <strong>17:50</strong> (Clue 6), and the cabinet stood unlocked until <strong>18:00</strong> (Clue 2). When exactly could the atlas have been moved, and who was where?</li>
+      <li>The Wednesday morning log shows chalk dust on the cabinet handle (Clue 7), and Mrs. Fern always wears white gloves (Clue 1). Explain why this is not her handprint, then name the two clues that connect the chalk to a person.</li>
+      <li>Amara's trolley sighting (Clue 12) and the desk log (Clue 6) both place Sam near the cabinet. Which one could be wrong without breaking the solution, and what would the other still rest on?</li>
+      <li>One golden corner (Clue 7) shows the atlas was still on the low shelf at 8:10. Why is one corner not proof of the whole solution, and which two other clues turn it into a location?</li>
+    </ol>
+    <p>The Detective+ answers are at the end of the solution, on page 8. No peeking!</p>
+  </div>
+
+  <h2 style="margin-top:2mm;">🕵️ Detective Report</h2>
+  <p>Detective team name:</p>
+  <div class="write-line"></div>
+  <p><strong>1) WHO moves the Story Atlas at night?</strong> (circle one)</p>
+  <p style="font-size:15px;">Mrs. Fern, the librarian with the cabinet key · Sam, the page who reshelves the books last · Professor Owl, the reader who asks for the atlas · Nobody at all — the book really walks by itself</p>
+  <p><strong>2) WHERE is the atlas right now?</strong> (circle one)</p>
+  <p style="font-size:15px;">Carried home by Professor Owl, hidden under his long coat, to read in his armchair in the evening · Locked inside Mrs. Fern's office for the night, on the high shelf beside her desk, to keep it safe for the Festival · Left open on the big reading stand in the Reading Room, with a cushion under it, ready to read in the morning · On the low shelf of the reading nook's bookcase, behind the book-fort blanket that hangs over the front of the bookcase · Back inside the glass cabinet, pushed far behind the other big books on the high shelf, where nobody would look</p>
+  <p><strong>3) WHY do they move it?</strong> (circle one)</p>
+  <p style="font-size:15px;">To keep it for themselves — a real theft of the library's greatest treasure · To keep it extra safe for the Story Festival, hidden away from everyone · So the story-circle children can reach it by themselves in the morning · As a clever joke — to make everyone in Maplebrook think the book walks</p>
+  <p><strong>How sure are you?</strong> Colour in the stars:</p>
+  <p class="stars">☆ ☆ ☆ ☆ ☆</p>
+  <div class="box center">
+    <strong>🛑 STOP!</strong> Do not turn the page until your Detective Report is finished.<br>
+    The solution on page 8 is printed upside down on purpose!
+  </div>
+</div>
+
+<!-- ================= PAGE 8 — SOLUTION (UPSIDE DOWN) ================= -->
+<div class="page">
+  <div class="flip">
+    <h2>✅ The Solution — Case #3: The Library Book That Walks at Night</h2>
+    <p><strong>WHO:</strong> Sam the After-School Page moves the Story Atlas.<br>
+    <strong>WHERE:</strong> It never leaves the library. Right now it is <strong>on the low shelf of the reading nook's bookcase, behind the book-fort blanket that hangs over the front of the bookcase</strong> — exactly where Sam put it yesterday evening.<br>
+    <strong>WHY:</strong> Sam doesn't steal it. Every evening on his round, he moves the atlas from the cabinet's high shelf to the nook's low shelf, so that at the 9:30 Story Circle the children can reach it and turn the pages themselves. He never puts it back in the morning — he can't: only Mrs. Fern has the cabinet key. On the mornings after Mia's rounds, the atlas is back in its cabinet because Mia never moves it — and whenever Mrs. Fern finds it on the low shelf, she carries her treasure back to its cabinet herself. But yesterday was Sam's round, and this morning the book fort hid the shelf, so nobody could see it.</p>
+    <div class="verdict">🏆 <strong>Score yourselves:</strong> all three answers right = CASE SOLVED, Maplebrook salutes you! · Two right = so close, detectives! · One or none = a tricky case — read "How you could have known" and try Case #4 when it arrives!</div>
+    <div class="herrings">
+      <h3 style="margin-top:0;">🚧 Three false trails — and the clues that cleared them</h3>
+      <ul>
+        <li><strong>"Professor Owl took it home!"</strong> He asks for the atlas every day (Clue 5), Mrs. Fern refused him at 17:00 yesterday (Clue 5), and a feather lay by the cabinet (Clue 12). But the atlas has never been checked out in five years and never leaves the library (Clue 4); Mr. Okafor signed out at 17:55, and Mrs. Fern's desk note says he returned his two books and left empty-handed (Clue 6); the atlas is far too big to tuck under a coat (Clue 6); and the feather belongs to Professor Hoot, the old stuffed owl who sits on top of the cabinet (Clues 12 + 13).</li>
+        <li><strong>"Mrs. Fern hid it in her office, to keep it safe for the Festival!"</strong> She has the only key (Clue 1), and her checklist is the only record of the cabinet (Clue 2). But the atlas was on the nook shelf on Thursday and Monday mornings — both after Sam's rounds, and never after Mia's (Clues 7 + 9). And the chalky smudge on the cabinet handle can't be hers: Mrs. Fern always wears white gloves to touch the atlas (Clue 1), while the chalk comes from the Homework Club (Clue 11).</li>
+        <li><strong>"It's on the Reading Room stand!"</strong> Mr. Okafor reads in the Reading Room every evening, and he wanted the atlas (Clue 5). But Mrs. Fern's own paper bookmark, which lives inside the atlas, was found under the story-circle cushion <em>in the nook</em> (Clue 7) — the atlas spent the night in the nook, not the Reading Room. And Sam's round ends at the Children's Corner, across the hall from the Reading Room (Clues 10 + 13).</li>
+      </ul>
+    </div>
+    <h3>🔍 How you could have known</h3>
+    <ol>
+      <li><strong>The window is 17:30 to 18:00.</strong> The atlas was in its cabinet at 17:30 (Clue 2), and Mrs. Fern locked the cabinet at 18:00 (Clue 2). It was gone at 8:10 this morning (Clue 7). So it was moved after her check — but before the lock clicked, while the cabinet still stood open.</li>
+      <li><strong>It never left the library.</strong> Its checkout card is blank — it has never been borrowed in five years, and its rule says it never leaves the building (Clue 4). Everyone signed out by 18:05 and the doors were locked (Clues 6 + 2). Nobody carried the atlas out — it is still inside.</li>
+      <li><strong>The twist: the "walking" follows a rota.</strong> Mrs. Fern's log shows the atlas on the nook shelf on Thursday and Monday mornings, and in its cabinet on Friday and Tuesday mornings (Clue 7). The Evening Rota shows Sam does the last round on Tuesday, Wednesday and Friday evenings — and Mia on Mondays and Thursdays (Clue 9). Mornings after Sam's rounds: nook. Mornings after Mia's rounds: cabinet. And Monday morning follows Friday evening directly — the library is closed all weekend (Clue 1), so Friday's move was still in place. The ghost has a timetable — and it is Sam's.</li>
+      <li><strong>Professor Owl is ruled out.</strong> He asked for the atlas at 17:00 and Mrs. Fern refused (Clue 5). He signed out at 17:55 — and Mrs. Fern's note on the same page says he returned his two books and left empty-handed (Clue 6). The atlas never leaves the library (Clue 4) and is far too big to tuck under a coat (Clue 6). And the feather by the cabinet fell from Professor Hoot, the old stuffed owl who sits on top of the cabinet (Clues 12 + 13).</li>
+      <li><strong>Mrs. Fern is ruled out.</strong> The atlas was on the nook shelf on Thursday and Monday mornings, both after Sam's rounds, and never after Mia's (Clues 7 + 9) — the walking follows Sam's rota, not hers. And she always wears white gloves to touch the atlas (Clue 1) — white gloves leave no chalky smudges. The chalk on the cabinet handle (Clue 7) points somewhere else entirely.</li>
+      <li><strong>The chalk points to the Homework Club.</strong> Chalk dust appears on every morning the atlas had moved — Thu and Mon on the nook rug, Wed on the cabinet handle (Clue 7). The Homework Club meets at the Long Table by the chalkboard, its chalk box is signed out by "S." — and the club's leader is Sam (Clue 11). Mia never runs the club (Clue 11).</li>
+      <li><strong>Sam's round ends at the atlas.</strong> His trolley list runs: returns box, Reading Room, homework table — and the Children's Corner LAST, with "story circle shelf ready for 9:30" (Clue 10). Amara saw him push his trolley to the Children's Corner yesterday evening, just as always (Clue 12). His round starts at 17:30, when Homework Club ends (Clue 9) — right inside the window from step 1.</li>
+      <li><strong>The atlas was in the nook overnight.</strong> Fern's bookmark (inside the atlas, Clue 7) was under the nook cushion this morning, and the morning log shows the atlas on the nook shelf after each of Sam's rounds (Clues 7 + 9).</li>
+      <li><strong>Why Sam does it.</strong> The cabinet's shelf is high (Clue 3). On the low shelf the story-circle children turn the pages themselves (Clue 12). Sam asked Fern last month about the low shelf and was refused (Clue 10). So he does it quietly. And the "cabinet mornings" in the log? Those follow Mia's evenings — Mia never moves the atlas, and whenever Mrs. Fern finds it on the low shelf she carries it back to the cabinet herself during the day: she is the librarian, and hers is the only key (Clues 1 + 7 + 9). Sam never opens the cabinet in the morning at all.</li>
+      <li><strong>Why nobody saw it this morning.</strong> Yesterday at 16:45 the Toddler Club built a book fort in the nook: a big blanket hangs over the front of the low bookcase and hides the low shelf completely (Clue 8). The map shows the same thing (Clue 13). From the doorway this morning, all Mrs. Fern could see was the fort. But at 8:10 she knelt down beside the cushions and peeked at the fort from floor level — and there, under the blanket's bottom edge, she saw one golden corner of a very big book on the low shelf (Clue 7). The atlas had been there all night — hidden, not gone.</li>
+      <li><strong>Where — exactly.</strong> The atlas is on the low shelf of the reading nook's bookcase, behind the book-fort blanket that hangs over the front of the bookcase (Clues 8 + 13). Lift the blanket, detectives — the Festival is saved!</li>
+    </ol>
+    <h3>🔬 Detective+ answers</h3>
+    <ul>
+      <li><strong>Challenge 1:</strong> Between 17:50 and 18:00. Sam is the only person at the cabinet; Fern is at the returns desk (Clues 6 + 2 + 10).</li>
+      <li><strong>Challenge 2:</strong> A gloved hand leaves no chalk (Clue 1). The chalk comes from the Homework Club box signed out by "S." (Clue 11), and Sam's sleeves are always chalky (Clue 12).</li>
+      <li><strong>Challenge 3:</strong> Amara's sighting could be wrong without breaking the solution — Sam's presence still rests on the desk log (Clue 6) and his round order (Clue 10).</li>
+      <li><strong>Challenge 4:</strong> One corner fits any big book. The fort blanket hides the shelf (Clue 8) and the map callout says so (Clue 13) — corner (Clue 7) + fort (Clue 8) + map (Clue 13) place the atlas on that shelf.</li>
+    </ul>
+    <p><em>The biggest secret of detective work: the person who looks most suspicious is often just the person who was doing their job. Sam's secret was a kind one — but even kind secrets can cause a morning of panic. In Maplebrook, we always tell a friend! (And a good detectives' report might help Sam ask Mrs. Fern one more time — this time, with proof that the children love it.)</em></p>
+    <p><strong>🎉 The Festival is saved! Carry the atlas back to its cabinet together — it takes two detectives, it is THAT big — and let the stories begin!</strong></p>
+  </div>
+</div>
+
+</body>
+</html>
