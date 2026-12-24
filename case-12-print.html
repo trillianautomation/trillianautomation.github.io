@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Quest — Case #12: The Space Camp's Missing Moon Rock (Print &amp; Play)</title>
+<style>
+  @page { size: A4; margin: 7mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a; margin: 0; background: #fff; }
+  .page { page-break-after: always; page-break-inside: avoid; break-inside: avoid; padding: 1mm 2mm; max-width: 190mm; margin: 0 auto; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  .box, .clue, .note, .receipt, .slip, .photo, .verdict, .herrings { page-break-inside: avoid; break-inside: avoid; }
+  h1, h2, h3 { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  h1 { font-size: 28pt; margin: 3mm 0 2mm; line-height: 1.1; }
+  h2 { font-size: 15pt; margin: 0 0 2mm; }
+  h3 { font-size: 11.5pt; margin: 0 0 1.5mm; }
+  p, li { font-size: 9.9pt; line-height: 1.23; }
+  p { margin: 1mm 0; }
+  ul, ol { margin: 1.2mm 0; padding-left: 6mm; }
+  li { margin-bottom: 0.6mm; }
+  .center { text-align: center; }
+  .series { letter-spacing: 3px; text-transform: uppercase; font-size: 12pt; font-family: 'Trebuchet MS', sans-serif; }
+  .sub { font-style: italic; color: #444; }
+  .box { border: 2px solid #1a1a1a; border-radius: 6px; padding: 2mm 3.5mm; margin: 1.5mm 0; }
+  .promise { border-style: dashed; }
+  .clue { border: 2px solid #1a1a1a; border-radius: 6px; padding: 1.4mm 3.5mm; margin: 1mm 0 1.4mm 0; background: #fff; }
+  .clue .num { font-family: 'Trebuchet MS', sans-serif; font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; color: #666; }
+  table.chart { border-collapse: collapse; width: 100%; margin: 1.5mm 0; }
+  table.chart th, table.chart td { border: 1.5px solid #1a1a1a; padding: 0.55mm 2mm; text-align: center; font-size: 9.3pt; }
+  table.chart td.l, table.chart th.l { text-align: left; }
+  .note { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 9.9pt; line-height: 1.24; border: 1.5px solid #1a1a1a; padding: 2mm 3.5mm; }
+  .receipt, .slip { font-family: 'Courier New', monospace; border: 1.5px dashed #1a1a1a; padding: 2mm 3.5mm; font-size: 9.5pt; line-height: 1.22; margin: 1.5mm 0; }
+  .photo { background: #fff; color: #111; border: 3px solid #111; border-radius: 6px; padding: 2mm 3mm; }
+  .photo .cap { font-family: 'Trebuchet MS', sans-serif; font-size: 10.5pt; line-height: 1.3; }
+  .drawing { border: 1.5px solid #1a1a1a; border-radius: 6px; padding: 2mm 3mm; }
+  .write-line { border-bottom: 1.5px solid #999; height: 7mm; }
+  table.wl td { border-bottom: 1.5px solid #999; height: 7mm; }
+  .stars { font-size: 20pt; letter-spacing: 6px; }
+  .flip { transform: rotate(180deg); font-size: 9pt; line-height: 1.14; }
+  .flip h2 { font-size: 13pt; margin: 1.2mm 0 0.8mm 0; }
+  .flip h3 { font-size: 10.5pt; margin: 1.2mm 0 0.8mm 0; }
+  .flip p, .flip li { font-size: 9pt; line-height: 1.14; margin: 0.55mm 0; }
+  .verdict { font-family: 'Trebuchet MS', sans-serif; font-size: 11pt; text-align: center; border: 2px dashed #1a1a1a; border-radius: 6px; padding: 2mm; margin: 2mm 0; background: #fff; }
+  .herrings { border: 1.5px dashed #b3541e; border-radius: 6px; padding: 2mm 3mm; margin: 2mm 0; }
+  .mirror { display: inline-block; transform: scaleX(-1); font-family: 'Trebuchet MS', sans-serif; font-weight: bold; }
+  .cert { border: 3px double #1a1a1a; border-radius: 6px; padding: 2.5mm 3.5mm; margin: 2mm 0; text-align: center; }
+  .big-btn { font-family: 'Trebuchet MS', sans-serif; font-size: 11pt; }
+  @media print { body { margin: 0; background: #fff; } .page { max-width: none; } .noprint { display: none; } }
+</style>
+</head>
+<body>
+
+<p class="noprint center" style="color:#fff; padding:10px;">🖨️ <span class="big-btn">Print this file: 8 pages, A4, margins "None", scale 100%. Then cut nothing — just fold, read, and play!</span></p>
+
+<!-- ================= PAGE 1 — COVER ================= -->
+<div class="page center">
+  <div class="series" style="margin-top:22mm;">★ Family Quest ★</div>
+  <svg width="165" height="180" viewBox="0 0 120 132" aria-label="A grey moon rock with craters, standing under a glass display dome with stars around it">
+    <circle cx="18" cy="20" r="2.2" fill="#f2b705"/>
+    <circle cx="102" cy="14" r="2.6" fill="#f2b705"/>
+    <path d="M96 34 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8 Z" fill="#f2b705"/>
+    <path d="M22 44 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4 Z" fill="#f2b705"/>
+    <path d="M60 18 A44 44 0 0 1 104 106 L16 106 A44 44 0 0 1 60 18 Z" fill="#cfe6f5" fill-opacity="0.55" stroke="#1a1a1a" stroke-width="2.2"/>
+    <path d="M34 44 A40 40 0 0 1 52 26" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="60" cy="98" rx="17" ry="7" fill="#6d6d6d"/>
+    <path d="M42 96 q2 -14 18 -14 q16 0 18 14 q-18 6 -36 0 Z" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="52" cy="90" r="3.4" fill="#7a7a7a" stroke="#1a1a1a" stroke-width="1.2"/>
+    <circle cx="66" cy="93" r="2.6" fill="#7a7a7a" stroke="#1a1a1a" stroke-width="1.2"/>
+    <circle cx="61" cy="87" r="2" fill="#7a7a7a" stroke="#1a1a1a" stroke-width="1"/>
+    <rect x="12" y="106" width="96" height="8" rx="2" fill="#a9713a" stroke="#1a1a1a" stroke-width="1.8"/>
+    <rect x="24" y="118" width="72" height="5" fill="#e8cf8f" stroke="#1a1a1a" stroke-width="1.4"/>
+  </svg>
+  <h1>The Space Camp's<br>Missing Moon Rock</h1>
+  <p class="sub">Case #12 · A Maplebrook Mystery · ★★★ Hard · <strong>★ THE SERIES FINALE ★</strong></p>
+  <div class="box" style="max-width:130mm; margin:12mm auto 0; text-align:left;">
+    <p style="margin:4px 0;">🕵️ <strong>Detectives:</strong> 1–4 players</p>
+    <p style="margin:4px 0;">🎂 <strong>Ages:</strong> 8+ (with a Detective+ layer for older kids, 10+, and grown-ups)</p>
+    <p style="margin:4px 0;">⏱️ <strong>Time:</strong> 45–60 minutes</p>
+    <p style="margin:4px 0;">✏️ <strong>You need:</strong> this printout and a pencil</p>
+    <p style="margin:4px 0;">🔎 <strong>The case:</strong> Tomorrow is Mission Day at Space Camp — but tonight the camp's treasured Moon Rock has vanished from its sealed glass dome. Thirteen clues. Three people near the hall. One very quiet dome. The Club's hardest case yet — and its last!</p>
+  </div>
+  <p style="margin-top:14mm; font-size:13px; color:#555;">Family Quest · Case #12 of 12 · Print &amp; Play Edition</p>
+</div>
+
+<!-- ================= PAGE 2 — HOW TO PLAY + STORY + CLUES 1–2 ================= -->
+<div class="page">
+  <h2>📖 How to Play</h2>
+  <ol>
+    <li><strong>Read the story</strong> below together. A crime — well, a mystery — has happened in Maplebrook!</li>
+    <li><strong>Open the clues one at a time</strong>, in order (pages 2–6). Talk about each clue: <em>What does it tell us? What does it NOT tell us?</em></li>
+    <li><strong>Build your timeline</strong> on page 7 as you go. Real detectives write things down!</li>
+    <li><strong>Fill in the Detective Report</strong> (page 7): WHO moved the Moon Rock, WHERE it is, and WHY it was moved.</li>
+    <li><strong>Only then</strong> turn to page 8 — the solution is printed upside down, so nobody can peek by accident. Turn the page around and check your answers!</li>
+  </ol>
+  <div class="box promise">
+    <strong>⭐ Your Detective Promise:</strong> Everyone in this story tells the truth about what they did — but nobody tells you <em>everything</em>. The clues do.
+  </div>
+  <h2>🚀 The Story</h2>
+  <p>🚀 It is the last week of <strong>Space Camp</strong>, and tomorrow is <strong>Mission Day</strong> — the grand final! But tonight, the camp's treasured <strong>Moon Rock</strong>, the centrepiece of the whole day, has <strong>vanished from its glass display dome</strong>.</p>
+  <p>The dome was found <strong>empty and sealed</strong>. Nobody heard a sound. Three people were near the Mission Hall that evening: <strong>Commander Ada</strong>, the Camp Director, who has the dome's code; <strong>Engineer Yusuf</strong>, who was repairing the dome's lights late; and <strong>Cadet Captain Vera (age 13)</strong>, who wants her team's rocket to win Mission Day.</p>
+  <p>Find the Moon Rock before Mission Day, detectives — this is the Club's hardest case yet. The finale!</p>
+
+  <div class="clue">
+    <div class="num">Clue 1 of 13</div>
+    <h3>🚀 The Mission Day Poster + Camp Notice</h3>
+    <p><strong>The poster pinned at the camp gate — and tonight's notice underneath it:</strong></p>
+    <table class="chart">
+      <tr><td><strong>🚀</strong></td><td class="l"><strong>TOMORROW IS MISSION DAY!</strong> The grand final of Space Camp week!</td></tr>
+      <tr><td><strong>🌙</strong></td><td class="l">The camp's treasured <strong>Moon Rock</strong> (a real-size replica — about the size of a football — as grey and heavy as the real thing) is the centrepiece of Mission Day. It waits in its <strong>glass display dome</strong> in the Mission Hall.</td></tr>
+      <tr><td><strong>⭐</strong></td><td class="l"><strong>PLUS: a surprise final mission — details announced tomorrow morning!</strong></td></tr>
+      <tr><td><strong>🔐</strong></td><td class="l">Dome facts, detectives: the dome stands inside the Mission Hall, and it opens <strong>only with a personal code</strong> — and every opening is written in the dome access log.</td></tr>
+      <tr><td><strong>🕵️</strong></td><td class="l">The three people everyone is talking about: <strong>Commander Ada, Camp Director</strong> — she has the dome's code · <strong>Engineer Yusuf</strong> — he was repairing the dome's lights late · <strong>Cadet Captain Vera (age 13)</strong> — she wants her team's rocket to win Mission Day.</td></tr>
+    </table>
+    <p><strong>Detectives' note:</strong> the Moon Rock was last seen glowing in its dome at <strong>16:55</strong>. At <strong>19:45</strong> the duty cadet found the dome <strong>EMPTY</strong> — and the rock's <strong>padded carry case</strong> was gone from the dome cabinet too. (Morning inventory, 09:10: rock in dome, case in cabinet.) Nobody at camp knows anything about any surprise. The Club was called at 19:50.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 2 of 13</div>
+    <h3>🔐 The Dome Access Log</h3>
+    <p>The dome's own <strong>access log book</strong> — notice, detectives: it prints <strong>code numbers, not names</strong>:</p>
+    <div class="receipt">
+      09:05 — CODE 03 — opened for the daily clean — sealed again<br>
+      10:10 — CODE 01 — opened — sealed again<br>
+      18:20 — CODE 01 — OPENED<br>
+      18:34 — CODE 01 — SEALED<br>
+      — and no other openings all day. The door was found sealed at 19:45. —
+    </div>
+    <p>Whose code is whose, detectives? The <strong>Code Key</strong> hangs in the Commander's office. You will need it — and it is Clue 12.</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 3 — CLUES 3–5 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 3 of 13</div>
+    <h3>📸 The Morning Photo</h3>
+    <p><strong>A cadet's photo</strong>, timed <strong>10:15</strong> — this morning's practice beside the display dome:</p>
+    <div class="drawing">
+      <svg width="100%" height="204" viewBox="0 0 640 190" aria-label="A photograph of a space camp hall: cadets practising beside a glass display dome on a stand, with two adults watching">
+        <rect x="14" y="10" width="612" height="170" fill="#eef3fb" stroke="#1a1a1a" stroke-width="2.4"/>
+        <text x="30" y="36" font-size="16" font-family="Comic Sans MS, Segoe Print, cursive">CADET PHOTO — 10:15 — "practice by the dome!"</text>
+        <path d="M120 132 A52 52 0 0 1 224 132 Z" fill="#cfe6f5" fill-opacity="0.6" stroke="#1a1a1a" stroke-width="2.2"/>
+        <path d="M140 96 A44 44 0 0 1 158 66" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M146 124 q2 -12 26 -12 q24 0 26 12 q-26 6 -52 0 Z" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="162" cy="118" r="3" fill="#7a7a7a"/>
+        <circle cx="180" cy="121" r="2.4" fill="#7a7a7a"/>
+        <rect x="112" y="132" width="120" height="8" fill="#a9713a" stroke="#1a1a1a" stroke-width="1.8"/>
+        <line x1="132" y1="140" x2="132" y2="168" stroke="#1a1a1a" stroke-width="2.4"/>
+        <line x1="212" y1="140" x2="212" y2="168" stroke="#1a1a1a" stroke-width="2.4"/>
+        <text x="172" y="177" text-anchor="middle" font-size="12" font-family="Trebuchet MS">Dome</text>
+        <circle cx="300" cy="92" r="13" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M284 84 a16 10 0 0 1 32 0 Z" fill="#e03a2f" stroke="#1a1a1a" stroke-width="1.8"/>
+        <path d="M288 168 L292 106 L308 106 L312 168 Z" fill="#2f5aa8" stroke="#1a1a1a" stroke-width="2"/>
+        <line x1="294" y1="110" x2="282" y2="92" stroke="#1a1a1a" stroke-width="3"/>
+        <line x1="306" y1="110" x2="322" y2="94" stroke="#1a1a1a" stroke-width="3"/>
+        <text x="300" y="177" text-anchor="middle" font-size="12" font-family="Trebuchet MS">Vera</text>
+        <circle cx="380" cy="100" r="11" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="1.8"/>
+        <path d="M370 168 L373 112 L387 112 L390 168 Z" fill="#3aa655" stroke="#1a1a1a" stroke-width="1.8"/>
+        <circle cx="428" cy="100" r="11" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="1.8"/>
+        <path d="M418 168 L421 112 L435 112 L438 168 Z" fill="#f2b705" stroke="#1a1a1a" stroke-width="1.8"/>
+        <text x="409" y="177" text-anchor="middle" font-size="12" font-family="Trebuchet MS">Comet</text>
+        <circle cx="540" cy="88" r="14" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M522 168 L528 104 L552 104 L558 168 Z" fill="#5b4a8a" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="524" y="76" width="32" height="7" fill="#5b4a8a" stroke="#1a1a1a" stroke-width="1.6"/>
+        <text x="540" y="177" text-anchor="middle" font-size="12" font-family="Trebuchet MS">Ada</text>
+      </svg>
+    </div>
+    <p>Team Comet is practising their salute beside the dome, and inside the glass the <strong>Moon Rock sparkles on its stand</strong>. <strong>Commander Ada</strong> watches, smiling, and <strong>Cadet Captain Vera</strong> salutes smartly in her red Comet cap. Everything — and everyone — exactly where they should be.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 4 of 13</div>
+    <h3>🎖️ Cadet Captain Vera's Statement Card</h3>
+    <p>Cadet Captain Vera (age 13) wrote her statement standing very straight, like a captain:</p>
+    <div class="note">
+      "I am Captain of Team Comet, and yes — I want us to win Mission Day. I would do anything for my team — anything fair! We practised the OLD mission plan all week, every single evening: the dome talk, the rock ceremony, all of it. At 15:30 we were at the launch pad for the rocket weigh-in — the judge signed us in herself. From 18:30 to 19:00 all four captains were in the yard at flag rehearsal. Our Comet flag hangs in the cloakroom window to dry, by the way — little Pip keeps saluting it through the glass! Detectives: if the Moon Rock is gone, Mission Day is ruined — and nobody loses more than my team. We are ready for the mission we practised. A surprise would cost us the most of anyone."
+    </div>
+    <p>"Anything <em>fair</em>," detectives. And notice what else Vera has just told you — about who a surprise would hurt most…</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 5 of 13</div>
+    <h3>🔧 Engineer Yusuf's Statement Card</h3>
+    <p>Engineer Yusuf wrote his statement in neat engineer's capitals:</p>
+    <div class="note">
+      "The dome lights failed on Monday, so all this evening — 17:00 to 19:30 — I was up on the lighting gantry, repairing them. The gantry runs above the dome glass, outside it: I can fix every light without ever touching the dome itself. The dome camera shares the lights' circuit, so the camera was off too — I reported that in advance, in writing; the Commander signed my repair schedule herself. My code opens the workshop and the gantry gate — that is all it opens. At 18:20 I heard the dome door beep, down below me. I didn't look down — my hands were full of cable, and the lights were my job. At 19:30 I tested the lights at full brightness, and handed the repair over at 19:45."
+    </div>
+    <p>A beep at 18:20, detectives. Hold that thought until you see the log again…</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 4 — CLUES 6–8 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 6 of 13</div>
+    <h3>📝 The Duty Cadet's Door Note</h3>
+    <p>Cadet <strong>Noor (age 11)</strong> was on Mission Hall door duty from <strong>18:00 to 19:00</strong>, and wrote it all down, carefully:</p>
+    <div class="note">
+      "18:20 — Commander Ada went into the Mission Hall, carrying her commander backpack, the big grey one she always carries. 18:34 — the Commander came out again, backpack on her back. She waved at me and walked away down the hall. Nobody else went in or out during my whole watch. About 18:40 — Cadet Pip told me he saw 'Captain Vera' by the hall window. But that's just Team Comet's flag drying in the cloakroom window, I think — it has a captain-y shape."
+    </div>
+    <p>Noor reports exactly what she saw, detectives. But what was <em>in</em> the backpack? Noor doesn't know — and neither, yet, do you.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 7 of 13</div>
+    <h3>💡 The Light-Repair Schedule</h3>
+    <p>Yusuf's <strong>repair schedule</strong> — written <em>in advance</em>, and signed:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">The repair plan</th></tr>
+      <tr><td><strong>17:00</strong></td><td class="l">Dome lights OFF · dome camera OFF (they share one circuit)</td></tr>
+      <tr><td><strong>17:00–19:30</strong></td><td class="l">Work from the lighting gantry, above the glass</td></tr>
+      <tr><td><strong>19:30</strong></td><td class="l">Lights tested at full brightness</td></tr>
+      <tr><td><strong>19:45</strong></td><td class="l">Hand-over</td></tr>
+    </table>
+    <div class="receipt">
+      Signed: Yusuf, Engineer<br>
+      Approved: Commander A. — "Camera off approved — the repair cannot wait until after Mission Day. — A."
+    </div>
+    <p>So the camera gap was no secret and no trick, detectives — it was paperwork, signed <em>before</em> it happened.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 8 of 13</div>
+    <h3>📸 The Captains' Rehearsal Photo</h3>
+    <p><strong>A photo from the yard</strong>, timed <strong>18:45</strong> — the camp clock tower shows it too. Study it carefully:</p>
+    <div class="drawing">
+      <svg width="100%" height="215" viewBox="0 0 640 200" aria-label="A photograph of a camp yard in the evening: four cadets in a row holding flags, a clock tower, and a hall building behind them">
+        <rect x="14" y="10" width="612" height="180" fill="#fdeed3" stroke="#1a1a1a" stroke-width="2.4"/>
+        <text x="30" y="36" font-size="16" font-family="Comic Sans MS, Segoe Print, cursive">YARD PHOTO — 18:45 — "captains' rehearsal!"</text>
+        <rect x="52" y="52" width="34" height="96" fill="#a9713a" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="69" cy="72" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <line x1="69" y1="72" x2="69" y2="62" stroke="#1a1a1a" stroke-width="2.2"/>
+        <line x1="69" y1="72" x2="77" y2="76" stroke="#1a1a1a" stroke-width="2.2"/>
+        <path d="M46 52 L69 36 L92 52 Z" fill="#5b4a8a" stroke="#1a1a1a" stroke-width="1.8"/>
+        <text x="69" y="166" text-anchor="middle" font-size="13" font-family="Trebuchet MS">the clock: 18:45</text>
+        <rect x="470" y="66" width="140" height="82" fill="#fdf6d8" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M462 66 L540 44 L618 66 Z" fill="#5b4a8a" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="492" y="88" width="30" height="38" fill="#cfe6f5" stroke="#1a1a1a" stroke-width="1.8"/>
+        <path d="M498 94 q9 14 9 26 M516 94 q-9 14 -9 26" fill="none" stroke="#e03a2f" stroke-width="5"/>
+        <text x="540" y="166" text-anchor="middle" font-size="13" font-family="Trebuchet MS">the Mission Hall — and its window</text>
+        <g>
+          <circle cx="180" cy="96" r="11" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="1.8"/>
+          <path d="M170 160 L173 108 L187 108 L190 160 Z" fill="#3aa655" stroke="#1a1a1a" stroke-width="1.8"/>
+          <line x1="188" y1="112" x2="204" y2="78" stroke="#1a1a1a" stroke-width="2.4"/>
+          <path d="M204 78 l20 5 -20 6 Z" fill="#3aa655" stroke="#1a1a1a" stroke-width="1.6"/>
+        </g>
+        <g>
+          <circle cx="252" cy="92" r="12" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M236 84 a16 10 0 0 1 32 0 Z" fill="#e03a2f" stroke="#1a1a1a" stroke-width="1.8"/>
+          <path d="M240 160 L244 106 L260 106 L264 160 Z" fill="#2f5aa8" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="262" y1="110" x2="280" y2="70" stroke="#1a1a1a" stroke-width="2.6"/>
+          <path d="M280 70 l24 6 -24 7 Z" fill="#e03a2f" stroke="#1a1a1a" stroke-width="1.8"/>
+          <text x="252" y="182" text-anchor="middle" font-size="13" font-family="Trebuchet MS" font-weight="bold">Vera, front and centre</text>
+        </g>
+        <g>
+          <circle cx="330" cy="96" r="11" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="1.8"/>
+          <path d="M320 160 L323 108 L337 108 L340 160 Z" fill="#f2b705" stroke="#1a1a1a" stroke-width="1.8"/>
+          <line x1="338" y1="112" x2="354" y2="80" stroke="#1a1a1a" stroke-width="2.4"/>
+          <path d="M354 80 l20 5 -20 6 Z" fill="#f2b705" stroke="#1a1a1a" stroke-width="1.6"/>
+        </g>
+        <g>
+          <circle cx="398" cy="96" r="11" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="1.8"/>
+          <path d="M388 160 L391 108 L405 108 L408 160 Z" fill="#5b4a8a" stroke="#1a1a1a" stroke-width="1.8"/>
+          <line x1="406" y1="112" x2="422" y2="80" stroke="#1a1a1a" stroke-width="2.4"/>
+          <path d="M422 80 l20 5 -20 6 Z" fill="#5b4a8a" stroke="#1a1a1a" stroke-width="1.6"/>
+        </g>
+        <text x="300" y="48" text-anchor="middle" font-size="14" font-family="Trebuchet MS">all FOUR captains, in a row</text>
+      </svg>
+    </div>
+    <p>All <strong>four team captains</strong> are at flag rehearsal, in a row with their flags — and <strong>Vera is front and centre</strong>, holding Team Comet's red flag high. And look at the Mission Hall behind them, detectives: in the <strong>cloakroom window</strong> hangs a second red, captain-y shape — Team Comet's spare flag, drying.</p>
+    <p>So much for "Captain Vera by the window" at 18:40…</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 5 — CLUES 9–11 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 9 of 13 · ⭐ The Twist</div>
+    <h3>📄 The Mission Update Sheet</h3>
+    <p>A <strong>printed sheet</strong> the Club found in the camp office — in the pigeonhole labelled <strong>LOST PROPERTY</strong>. Read every word:</p>
+    <div class="receipt">
+      MISSION UPDATE — FINAL — FOR ALL CADETS<br><br>
+      Cadets! Tomorrow's final mission is a SURPRISE. The Moon Rock will NOT be in its dome. During the final mission, you will discover it hidden somewhere in camp — hidden by someone who knows this camp very well. Where exactly? That is tomorrow's mystery!<br>
+      Commanders and captains: say nothing! — Commander Ada<br><br>
+      (On the back, the office printer's own stamp: "Printed 14:00 today — Office Printer.")
+    </div>
+    <p>This sheet was <em>meant</em> for the pigeonhole labelled <strong>ALL CADETS</strong>. The office pigeonholes were re-labelled after painting on Monday — and somebody filed this sheet from memory, into the old slot. It has been sitting in LOST PROPERTY all evening.</p>
+    <p><em>That</em> is why nobody knew, detectives. Now — think about the Commander's 18:20 errand again…</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 10 of 13</div>
+    <h3>🗺️ The Camp Map</h3>
+    <p>The <strong>camp plan</strong>, pinned in the hall. Study where everything is:</p>
+    <div class="drawing">
+      <svg width="100%" height="237" viewBox="0 0 640 220" aria-label="A plan of the space camp: a hall with a round dome, a corridor leading to a rehearsal room with lockers, a yard, a launch pad, a workshop and an office">
+        <rect x="14" y="10" width="612" height="200" fill="#f4f6ee" stroke="#1a1a1a" stroke-width="2.4"/>
+        <rect x="30" y="30" width="180" height="110" fill="#fdf6d8" stroke="#1a1a1a" stroke-width="2.2"/>
+        <circle cx="120" cy="80" r="30" fill="#cfe6f5" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M104 92 q2 -9 16 -9 q14 0 16 9 q-16 4 -32 0 Z" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="1.6"/>
+        <text x="120" y="130" text-anchor="middle" font-size="14" font-family="Trebuchet MS" font-weight="bold">MISSION HALL</text>
+        <text x="120" y="158" text-anchor="middle" font-size="13" font-family="Trebuchet MS">the dome · the gantry runs above it</text>
+        <rect x="210" y="66" width="180" height="28" fill="#e8e2cc" stroke="#1a1a1a" stroke-width="1.8"/>
+        <text x="300" y="58" text-anchor="middle" font-size="13.5" font-family="Trebuchet MS" font-weight="bold">CADET CORRIDOR</text>
+        <rect x="390" y="30" width="220" height="110" fill="#e6f0e6" stroke="#1a1a1a" stroke-width="2.2"/>
+        <rect x="402" y="42" width="26" height="52" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <rect x="432" y="42" width="26" height="52" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <rect x="462" y="42" width="26" height="52" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <text x="445" y="114" text-anchor="middle" font-size="13" font-family="Trebuchet MS">the inner lockers</text>
+        <text x="549" y="57" text-anchor="middle" font-size="13.5" font-family="Trebuchet MS" font-weight="bold">AIRLOCK</text>
+        <text x="549" y="75" text-anchor="middle" font-size="13.5" font-family="Trebuchet MS" font-weight="bold">REHEARSAL</text>
+        <text x="549" y="93" text-anchor="middle" font-size="13.5" font-family="Trebuchet MS" font-weight="bold">ROOM</text>
+        <text x="500" y="130" text-anchor="middle" font-size="13" font-family="Trebuchet MS">at the corridor's far end</text>
+        <rect x="30" y="160" width="150" height="40" fill="#fdf6d8" stroke="#1a1a1a" stroke-width="1.8"/>
+        <text x="105" y="180" text-anchor="middle" font-size="13.5" font-family="Trebuchet MS" font-weight="bold">CAMP OFFICE</text>
+        <text x="105" y="195" text-anchor="middle" font-size="12.5" font-family="Trebuchet MS">pigeonholes inside</text>
+        <rect x="230" y="160" width="150" height="40" fill="#f3e2cf" stroke="#1a1a1a" stroke-width="1.8"/>
+        <text x="305" y="180" text-anchor="middle" font-size="13.5" font-family="Trebuchet MS" font-weight="bold">WORKSHOP</text>
+        <text x="305" y="195" text-anchor="middle" font-size="12.5" font-family="Trebuchet MS">Yusuf's tools live here</text>
+        <rect x="430" y="160" width="180" height="40" fill="#dcead2" stroke="#1a1a1a" stroke-width="1.8"/>
+        <path d="M560 196 L568 168 L576 196 Z" fill="#e03a2f" stroke="#1a1a1a" stroke-width="1.6"/>
+        <text x="490" y="180" text-anchor="middle" font-size="13.5" font-family="Trebuchet MS" font-weight="bold">THE YARD</text>
+        <text x="490" y="195" text-anchor="middle" font-size="12.5" font-family="Trebuchet MS">launch pad at the far side</text>
+      </svg>
+    </div>
+    <p>The <strong>Mission Hall</strong> with the glass dome at its centre · the <strong>Cadet Corridor</strong> running from the hall · at the corridor's far end, past the Mission Hall, the <strong>Airlock Rehearsal Room</strong>, with its bank of <strong>inner lockers</strong> along the wall · the <strong>launch pad</strong> and the <strong>yard</strong> outside · the <strong>workshop</strong> and the <strong>lighting gantry</strong> above the dome · the <strong>camp office</strong>, with its pigeonholes.</p>
+    <p>The map shows where everything <em>is</em>, detectives. Where the Moon Rock <em>travelled</em> is your job…</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 11 of 13</div>
+    <h3>📋 The Airlock Room Booking Sheet</h3>
+    <p>The rehearsal room's <strong>booking sheet</strong> for today:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Booked by</th><th class="l">For</th></tr>
+      <tr><td><strong>09:00</strong></td><td class="l">Team Meteor</td><td class="l">Rehearsal</td></tr>
+      <tr><td><strong>13:00</strong></td><td class="l">Team Comet</td><td class="l">Rehearsal</td></tr>
+      <tr><td><strong>18:00–19:00</strong></td><td class="l"><strong>Commander A.</strong></td><td class="l"><strong>FINAL MISSION PREP — do not enter</strong> (booked at 13:45, signed <em>A.</em>)</td></tr>
+    </table>
+    <p><strong>And one more line, detectives — the duty roster's evening notes, written on the back of the same sheet:</strong></p>
+    <div class="note">
+      "18:52 — Cadet Sam (age 12), kitchen duty, carrying the supper trays through the Cadet Corridor: 'Saw Commander Ada by the Airlock Room's inner lockers, heaving a heavy grey bag up onto the locker shelf. A brand-new tag hung on the locker beside her: MISSION SEALED. She smiled at me and put a finger to her lips.'"
+    </div>
+    <p>Somebody booked the Airlock Room for the exact hour of the Commander's errand — and a cadet saw the Commander there, inside that very hour, with a heavy bag and a brand-new tag. In plain sight, detectives, where nobody thought to look. (Sam saw a bag and a tag — not a rock. What was <em>in</em> the bag is your job to work out…)</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 6 — CLUES 12–13 + CRAFT ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 12 of 13</div>
+    <h3>🗝️ The Code Key Card</h3>
+    <p>At last — the <strong>Code Key card</strong> from the Commander's office wall, which says whose code is whose:</p>
+    <table class="chart">
+      <tr><th>Code</th><th class="l">Whose?</th><th class="l">Opens</th></tr>
+      <tr><td><strong>CODE 01</strong></td><td class="l"><strong>Commander Ada</strong></td><td class="l">Mission Hall + dome</td></tr>
+      <tr><td><strong>CODE 02</strong></td><td class="l"><strong>Engineer Yusuf</strong></td><td class="l">Workshop + gantry gate only — <em>not</em> the dome</td></tr>
+      <tr><td><strong>CODE 03</strong></td><td class="l"><strong>Beppe the Caretaker</strong></td><td class="l">Mission Hall + dome, mornings — the daily clean</td></tr>
+    </table>
+    <p>And the camp rule, printed at the bottom of the card: <strong>"Cadets never hold dome codes."</strong></p>
+    <p>Now go back and read Clue 2 again, detectives…</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 13 of 13 · ⭐ Detective+</div>
+    <h3>🎖️ Commander Ada's Statement Card</h3>
+    <p>Commander Ada wrote her statement last, in calm commander's handwriting:</p>
+    <div class="note">
+      "At 16:55 I checked the Moon Rock myself — safe in its dome, glowing under its lights. From 17:00 I was in my office with the Mission Day paperwork. At 18:20 I went into the Mission Hall on an errand I cannot describe. A commander keeps a surprise secret, detectives — even from detectives — until the clues themselves tell it. I carried my grey backpack, as always. I was out again by 18:34. At 19:45, when Noor raised the alarm, I said nothing — and perhaps I should have. But a surprise is a surprise. Ask me again when you have read everything."
+    </div>
+    <p>An errand she <em>cannot</em> describe, detectives. Perhaps another clue describes it for her…</p>
+    <p>⭐ <strong>Detective+ challenges</strong> (not needed for the main report): <strong>1.</strong> Prove from <em>two</em> documents that Engineer Yusuf never opened the dome that evening. <strong>2.</strong> Prove from <em>two</em> documents that the move was planned <em>before</em> 17:00 — hours before it happened. <strong>3.</strong> Prove that Vera's team gains <em>nothing</em> from the rock's disappearance — and name the <em>two</em> documents that prove it. Answers are at the end of the solution — no peeking!</p>
+  </div>
+  <div class="box">
+    <h3>⭐ Detective's Craft: The Moon Rock Mission Patch</h3>
+    <p><strong>✂️ Grown-up step (marked at the start, as always):</strong> cutting out the patch with scissors is a job for a grown-up, or for careful older detectives with a grown-up nearby.</p>
+    <p><strong>Normal version:</strong> draw a big circle on thick card, draw a grey moon rock with craters in the middle and stars around the edge, cut it out, and pin or tape it on like a real cadet. Write your detective team name under the rock. <strong>Easy hands version</strong> (ages 6–7): colour in the big ready-drawn mission patch below — thick lines, no drawing needed — and a grown-up cuts it out for you. Two steps, done!</p>
+    <svg width="55mm" height="55mm" viewBox="0 0 120 120" aria-label="A big round mission patch outline, about 55 millimetres across, with a moon rock and stars, ready to colour in" style="display:block; margin:1mm auto;">
+      <circle cx="60" cy="60" r="54" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#1a1a1a" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <path d="M38 78 q3 -16 22 -16 q19 0 22 16 q-22 7 -44 0 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.6"/>
+      <circle cx="52" cy="72" r="4" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+      <circle cx="68" cy="75" r="3" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+      <circle cx="61" cy="67" r="2.4" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+      <path d="M30 30 l1.6 3.8 3.8 1.6 -3.8 1.6 -1.6 3.8 -1.6 -3.8 -3.8 -1.6 3.8 -1.6 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+      <path d="M90 26 l1.6 3.8 3.8 1.6 -3.8 1.6 -1.6 3.8 -1.6 -3.8 -3.8 -1.6 3.8 -1.6 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+      <path d="M94 88 a10 10 0 1 1 -8 -16 a8 8 0 1 0 8 16 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+      <text x="60" y="94" text-anchor="middle" font-size="8" font-family="Trebuchet MS" font-weight="bold">YOUR NAME</text>
+    </svg>
+    <p><strong>🌙 The Commander's Backpack Game:</strong> a grown-up hides a soft "moon rock" (a scrunched paper ball wrapped in a scarf) somewhere in the room while detectives count to twenty with their eyes closed — then everyone hunts for it, using only "warmer… colder…" calls. Easy hands: three extra peeks. (Play it at home — no clue hides in the game!)</p>
+    <p>Psst — a <strong>hidden message</strong> hides on the back of the Moon Rock's stand. Hold it up to a <strong>mirror</strong> to read it: <span class="mirror" style="font-size:12pt;">READ THE SMALL PRINT!</span></p>
+  </div>
+</div>
+
+<!-- ================= PAGE 7 — TIMELINE + REPORT ================= -->
+<div class="page">
+  <h2>🕐 Detective's Timeline</h2>
+  <p>Real detectives build the day before they accuse anyone. These rows all come from <strong>Mission Eve</strong>. Fill in each row — <em>what happened, who was there, and which clue says so</em>. Stuck? Look for the clue you haven't used yet!</p>
+  <table class="chart wl">
+    <tr><th>Time</th><th class="l">What happened?</th><th class="l">Who was there?</th><th class="l">Clue №</th></tr>
+    <tr><td><strong>09:05</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>10:15</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>14:00</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>15:30</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>16:55</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>17:00</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:20</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:34</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:40</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:45</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>18:52</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>19:30</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>19:45</strong></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2 style="margin-top:8mm;">🕵️ Detective Report</h2>
+  <p>Detective team name:</p>
+  <div class="write-line"></div>
+  <p><strong>1) WHO moved the Moon Rock?</strong> (circle one)</p>
+  <p style="font-size:15px;">Cadet Captain Vera — who wants her team's rocket to win Mission Day · Engineer Yusuf — who was repairing the dome's lights late into the evening · Commander Ada — the Camp Director, who runs the whole Space Camp · Beppe the Caretaker — who opens the Mission Hall early for the daily clean · Cadet Noor — who was on door duty outside the Mission Hall that evening</p>
+  <p><strong>2) WHERE is the Moon Rock right now?</strong> (circle one)</p>
+  <p style="font-size:15px;">In the dome cabinet inside the Mission Hall, behind the spare light bulbs and the cleaning cloths, under the folded spare dome cover · In Engineer Yusuf's workshop, inside the big tool chest under the workbench by the window, beneath his spare cables and lamp parts · Under Team Comet's rocket on the launch pad, wrapped safely in the team's red flag, ready for the morning launch ceremony · Inside its padded carry case, in the inner locker of the Airlock Rehearsal Room, at the far end of the Cadet Corridor, under the 'MISSION SEALED' tag · In Commander Ada's office, on the top shelf behind the Mission Day trophy cups, next to the camp's spare keys and code book</p>
+  <p><strong>3) WHY was the Moon Rock moved?</strong> (circle one)</p>
+  <p style="font-size:15px;">So that Team Comet would find the Moon Rock first and win Mission Day before all the other teams · As a surprise final mission — the cadets were meant to discover the rock on Mission Day · Because the dome's lights were broken, and the Moon Rock had to be kept somewhere dark and safe · So that the caretaker could clean the empty dome and polish the glass before the big day</p>
+  <p><strong>How sure are you?</strong> Colour in the stars:</p>
+  <p class="stars">☆ ☆ ☆ ☆ ☆</p>
+  <div class="box center">
+    <strong>🛑 STOP!</strong> Do not turn the page until your Detective Report is finished.<br>
+    The solution on page 8 is printed upside down on purpose!
+  </div>
+</div>
+
+<!-- ================= PAGE 8 — SOLUTION (UPSIDE DOWN) + CERTIFICATE ================= -->
+<div class="page">
+  <div class="flip">
+    <h2>✅ The Solution — Case #12: The Space Camp's Missing Moon Rock</h2>
+    <p><strong>WHO:</strong> Commander Ada, the Camp Director, moved the Moon Rock herself — on a commander's secret errand.<br>
+    <strong>WHERE:</strong> The Moon Rock is <strong>inside its padded carry case, in the inner locker of the Airlock Rehearsal Room, at the far end of the Cadet Corridor, under the 'MISSION SEALED' tag</strong>.<br>
+    <strong>WHY:</strong> Nobody stole anything. The Commander moved the rock as a <strong>surprise final mission</strong> — and the printed update that should have told everyone went into the wrong pigeonhole, so the empty dome raised a real alarm!</p>
+    <div class="verdict">🏆 <strong>Score yourselves:</strong> all three right = CASE SOLVED! · Two right = so close! · One or none = a sneaky finale — read "How you could have known", and take your certificate anyway: you finished the series!</div>
+    <div class="herrings">
+      <h3 style="margin-top:0;">🚧 Three false trails — and the clues that cleared them</h3>
+      <ul>
+        <li><strong>"Vera took the rock so Team Comet would win Mission Day!"</strong> Vera is the most competitive person at camp — but cadets never hold dome codes (Clue 12), and the only evening code in the log is 01 (Clue 2). The 18:45 photo puts her in the yard at 18:45 (Clue 8) — that minute only; the code key settles the rest. The "captain" at the window matches her team's flag, drying (Clues 6 + 4).</li>
+        <li><strong>"Yusuf took it during the repair — and the camera was off because of him!"</strong> The camera gap is real — and approved in writing, in advance (Clue 7). His code never appears in the dome log (Clue 2) and cannot open the dome at all (Clue 12); he worked above and outside the glass and heard the 18:20 beep from the gantry (Clue 5).</li>
+        <li><strong>"The rock never left the Mission Hall — it's hidden in the dome cabinet!"</strong> Noor's watch is accurate: nothing big was carried (Clue 6). But the rock is football-sized, its carry case is gone from the cabinet (Clue 1), and the Airlock Room was booked for that very hour — FINAL MISSION PREP (Clue 11).</li>
+      </ul>
+    </div>
+    <h3>🔍 How you could have known</h3>
+    <ol>
+      <li><strong>In the dome at 16:55, gone by 19:45.</strong> Last seen glowing at 16:55 (Clue 1); Ada checked it herself at 16:55 (Clue 13); at 19:45 the dome was empty and sealed (Clue 1).</li>
+      <li><strong>Only a code-holder could open it.</strong> The dome opens only by personal code, and every opening is logged (Clue 1). One evening opening: CODE 01, 18:20–18:34 (Clue 2).</li>
+      <li><strong>Two records agree on 18:20.</strong> The log's opening (Clue 2) matches Noor's note minute for minute: Ada entered the hall at 18:20 with her big grey backpack and left at 18:34 (Clue 6).</li>
+      <li><strong>Yusuf never opened the dome.</strong> His code never appears in the log (Clue 2), and CODE 02 opens only the workshop and gantry gate — not the dome (Clue 12). He worked above and outside the glass (Clues 5 + 7).</li>
+      <li><strong>The camera gap was paperwork.</strong> The camera shares the lights' circuit; the schedule — written in advance, signed by the Commander — lists it off from 17:00 (Clue 7). Yusuf reported it before it happened (Clue 5).</li>
+      <li><strong>Vera could not have done it.</strong> Cadets never hold dome codes (Clue 12) — she could not open the dome at any minute; Noor's door log shows only Ada in or out, 18:00–19:00 (Clue 6). Pip's "captain" matches the flag in the cloakroom window (Clues 6 + 4), and the 18:45 photo shows that flag there — and Vera in the yard (Clue 8).</li>
+      <li><strong>Planned in daylight, hours ahead.</strong> The update was printed at 14:00 — the printer's stamp says so (Clue 9) — and the Airlock Room was booked at 13:45 for "FINAL MISSION PREP" (Clue 11).</li>
+      <li><strong>The surprise — and the trail to the place.</strong> The update announces the surprise: the rock will NOT be in its dome, and the cadets will discover it hidden somewhere in camp (Clue 9) — it never names the place. The Airlock Room was booked for the move's very hour (Clue 11) — and at 18:52 Sam saw Ada there, heaving a heavy bag onto the locker shelf, a MISSION SEALED tag on the locker beside her (Clue 11). The map shows the room and its lockers at the corridor's far end (Clue 10).</li>
+      <li><strong>It travelled in its case, on her back.</strong> The carry case is gone from the dome cabinet (Clue 1); Noor watched Ada carry the big grey "backpack" in at 18:20 and out at 18:34 (Clue 6).</li>
+      <li><strong>CODE 01 is Commander Ada.</strong> The Code Key names it (Clue 12); the only evening opening is hers (Clue 2); her statement admits the errand she "cannot describe" (Clue 13) — and Clue 9 describes it.</li>
+      <li><strong>Vera's team gains nothing.</strong> They practised the old mission all week (Clue 4); the surprise costs them most. The update went into the wrong pigeonhole (Clue 9) — hence the alarm (Clue 1). Tomorrow the cadets solve THIS case as their final mission! 🚀</li>
+    </ol>
+    <div class="herrings">
+      <h3 style="margin-top:0;">⭐ Detective+ answers</h3>
+      <ul>
+        <li><strong>Challenge 1 — Yusuf never opened the dome:</strong> code 02 never appears in the log (Clue 2), and the Code Key shows it opens only the workshop and gantry gate (Clue 12); he heard the 18:20 beep from the gantry (Clue 5).</li>
+        <li><strong>Challenge 2 — planned before 17:00:</strong> the update was printed at 14:00 (Clue 9) and the Airlock Room booked at 13:45 (Clue 11) — hours before the repair began.</li>
+        <li><strong>Challenge 3 — Vera's team gains nothing:</strong> they practised the OLD mission all week (Clue 4), and the surprise (Clue 9) changes the mission completely — Team Comet loses the most time of anyone.</li>
+      </ul>
+    </div>
+    <p><em>The Moon Rock was never stolen — it was hidden by the one person allowed to hide it, for the best reason at camp: a surprise. In Maplebrook, we read the small print — the logs, the keys and the stamps — before we suspect a person!</em></p>
+    <p><strong>🎉 The Moon Rock is found! Tomorrow, the cadets of Space Camp will solve this very case as their final mission — and the Maplebrook Family Detective Club closes its twelfth case. Mission Day is saved!</strong></p>
+    <div class="cert">
+      <p style="font-size:15pt; margin:0;">🏆 <strong>Maplebrook Master Detective Certificate</strong></p>
+      <p>This certifies that the detective team named in the Report on page 7 has finished <strong>Case #12 — the series finale</strong> — and with it, completed the whole <strong>Maplebrook series</strong>! You checked every alibi twice and never suspected a person before the paperwork. <strong>The Club salutes you, Master Detectives!</strong> 🌙🚀</p>
+      <p>Detective team name: ______________________________ &nbsp; Date: ______________</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
