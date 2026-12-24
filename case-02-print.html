@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Family Quest — Case #2: The Night Train's Missing Conductor Hat (Print &amp; Play)</title>
+<style>
+  @page { size: A4; margin: 7mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #111; margin: 0; background: #fff; }
+  .page { page-break-after: always; page-break-inside: avoid; break-inside: avoid; padding: 1mm 2mm; max-width: 190mm; margin: 0 auto; }
+  .page:last-child { page-break-after: auto; }
+  .doc, .note, .receipt, .slip, .tuner, .kid, .poster, .stop, .flipped, .answerbox, .menu, .plusbox { page-break-inside: avoid; break-inside: avoid; }
+  .plusbox { border: 2px solid #111; padding: 1.5mm 3.5mm; margin: 2mm 0; background: #fff; font-size: 9.5pt; line-height: 1.18; }
+  .plusbox h3 { margin: 1mm 0; }
+  .plusbox ol { margin: 1mm 0; padding-left: 6mm; }
+  .plusbox p { margin: 1.2mm 0; }
+  h1, h2, h3 { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  .pagenum { text-align: right; font-size: 9pt; color: #111; border-top: 1px solid #999; padding-top: 0.5mm; margin-top: 0; font-family: 'Trebuchet MS', sans-serif; }
+  .clue-tag { display: inline-block; border: 2px solid #111; border-radius: 10px; padding: 0.6mm 3.5mm; font-family: 'Trebuchet MS', sans-serif; font-weight: bold; font-size: 9.5pt; letter-spacing: 1px; }
+  .doc { border: 2px solid #111; padding: 2mm 3.5mm; margin: 1.5mm 0 2.5mm 0; background: #fff; font-size: 9.8pt; line-height: 1.24; }
+  .doc h3 { margin-top: 1mm; margin-bottom: 2mm; }
+  .doc p, .photo p, .note p, .kid p { margin: 1.2mm 0; }
+  .small { font-family: 'Trebuchet MS', sans-serif; font-size: 10pt; }
+  /* Cover */
+  .cover { text-align: center; padding-top: 5mm; }
+  .cover .series { font-family: 'Trebuchet MS', sans-serif; letter-spacing: 4px; font-size: 13pt; text-transform: uppercase; }
+  .cover h1 { font-size: 30pt; margin: 4mm 0 2mm 0; line-height: 1.1; }
+  .cover .case { font-size: 15pt; font-style: italic; }
+  .intro-box { text-align: left; border: 3px double #111; padding: 5mm 6mm; margin: 5mm auto 0 auto; max-width: 165mm; font-size: 11.5pt; line-height: 1.42; }
+  .promise { border: 2px dashed #111; padding: 4mm 6mm; margin-top: 4mm; font-size: 11.5pt; }
+  .need { margin-top: 4mm; font-size: 11pt; font-family: 'Trebuchet MS', sans-serif; }
+  /* Checklist */
+  .clipboard { border: 2px solid #111; border-top: 8px solid #111; }
+  .clipboard ul { list-style: none; padding-left: 2mm; font-size: 12pt; line-height: 1.8; font-family: 'Comic Sans MS', 'Segoe Print', cursive; margin: 2mm 0; }
+  .tick { font-weight: bold; }
+  /* Photo cards — light cards: all text and labels stay dark even when printed WITHOUT "Background graphics" */
+  .photo { background: #fff; color: #111; border: 3px solid #111; padding: 2.5mm 3.5mm; margin: 1.5mm 0 2.5mm 0; }
+  .photo h3 { color: #111; margin-top: 1mm; }
+  .photo .cap { font-family: 'Trebuchet MS', sans-serif; font-size: 9.5pt; }
+  /* Handwritten note */
+  .note { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 10.5pt; line-height: 1.33; border: 2px solid #111; background: repeating-linear-gradient(#fff, #fff 8mm, #ddd 8mm, #ddd 8.3mm); padding: 2.5mm 4.5mm; margin: 1.5mm 0 2.5mm 0; }
+  .receipt { font-family: 'Courier New', monospace; border: 1.5px dashed #111; padding: 2mm 3.5mm; font-size: 10.5pt; width: 84mm; max-width: 84mm; margin-top: 2.5mm; margin-right: 3mm; background: #fff; display: inline-block; vertical-align: top; }
+  .menu { border: 1.5px solid #111; padding: 2.5mm 4mm; margin-top: 2.5mm; font-size: 10.5pt; background: #fff; }
+  .slip, .tuner { border: 1.5px solid #111; padding: 2mm 3.5mm; font-family: 'Courier New', monospace; font-size: 9.5pt; line-height: 1.22; margin-top: 2.5mm; background: #fff; }
+  /* Kid / sketch note */
+  .kid { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 11pt; border: 2px solid #111; padding: 2mm 4.5mm; line-height: 1.35; margin: 1.5mm 0 2.5mm 0; }
+  /* Tables */
+  table.chart { border-collapse: collapse; width: 100%; margin-top: 2mm; }
+  table.chart th, table.chart td { border: 1.5px solid #111; padding: 0.7mm 2mm; text-align: center; font-size: 9.5pt; }
+  table.chart th { font-family: 'Trebuchet MS', sans-serif; }
+  table.chart td.l, table.chart th.l { text-align: left; }
+  /* Timeline worksheet */
+  table.tl { border-collapse: collapse; width: 100%; }
+  table.tl th, table.tl td { border: 1.2px solid #111; padding: 0.3mm 2mm; font-size: 10pt; }
+  table.tl th { font-family: 'Trebuchet MS', sans-serif; }
+  table.tl td.t { font-weight: bold; font-family: 'Trebuchet MS', sans-serif; white-space: nowrap; }
+  /* Report */
+  .answerbox { border: 2px solid #111; min-height: 9mm; padding: 1.8mm 5mm; margin: 1.2mm 0 1.5mm 0; }
+  .answerbox .q { font-family: 'Trebuchet MS', sans-serif; font-weight: bold; font-size: 12.5pt; }
+  .stars { font-size: 15pt; letter-spacing: 6px; margin: 0.5mm 0; }
+  .line { border-bottom: 1.5px dotted #666; height: 7mm; }
+  /* Solution */
+  .stop { border: 4px solid #111; text-align: center; padding: 1.2mm 5mm; font-family: 'Trebuchet MS', sans-serif; }
+  .stop .big { font-size: 15pt; font-weight: bold; letter-spacing: 3px; }
+  .stop p { margin: 0.8mm 0; }
+  /* Round 4 (Jess re-QA wording fixes lengthened the solution): print-only tightening so the
+     STOP box + flipped solution share the sealed page again — content unchanged. */
+  .flipped { transform: rotate(180deg); margin-top: 1.5mm; border: 2px solid #111; padding: 1.8mm 3.2mm; font-size: 7.2pt; line-height: 1.07; }
+  .flipped h3 { margin: 1mm 0 0.5mm 0; }
+  .flipped h3:first-child { margin-top: 0; }
+  .flipped p { margin: 0.7mm 0; }
+  .flipped ol, .flipped ul { padding-left: 6mm; margin: 0.7mm 0; }
+  .flipped li { margin-bottom: 0.2mm; }
+  .flipped .plus-answers li { margin-bottom: 1.3mm; line-height: 1.12; }
+  .print-note { border: 2px solid #111; background: #f4f4f4; padding: 3mm 5mm; margin-bottom: 6mm; font-family: 'Trebuchet MS', sans-serif; font-size: 10.5pt; text-align: left; }
+  @media print { body { margin: 0; } .page { max-width: none; } .print-note { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : COVER ============ -->
+<div class="page cover">
+  <div class="print-note">🖨️ <strong>Printing?</strong> Print this file from the browser: Paper A4, Margins: None, Scale: 100%, Background graphics: On. You should get exactly 8 pages.</div>
+  <div class="series">★ Family Quest ★</div>
+  <svg width="170" height="118" viewBox="0 0 160 110" aria-label="Red conductor's cap with brass badge number 17">
+    <path d="M30 62 C30 34 52 20 80 20 C108 20 130 34 130 62 L130 68 L30 68 Z" fill="none" stroke="#111" stroke-width="3"/>
+    <rect x="30" y="56" width="100" height="10" fill="#111"/>
+    <path d="M18 68 L142 68 C142 80 128 88 80 88 C32 88 18 80 18 68 Z" fill="#111"/>
+    <circle cx="80" cy="40" r="11" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="80" y="45" text-anchor="middle" font-size="11" font-family="Trebuchet MS" font-weight="bold" fill="#111">17</text>
+  </svg>
+  <h1>The Night Train's Missing<br>Conductor Hat</h1>
+  <div class="case">Case #2 · A Night Train Mystery · For 1–4 detectives, ages 8+ (with a Detective+ layer for older kids, 10+, and grown-ups) · 45–60 minutes</div>
+
+  <div class="intro-box">
+    <h3 style="margin-top:0;">All aboard — we have a mystery!</h3>
+    <p>Last night, the night train rolled from Maplebrook through Millfield and Pinewood to Seabrook. Somewhere along the way, Conductor <strong>Ellen's</strong> famous red cap — the one with the shiny <strong>brass badge № 17</strong> — vanished from the luggage van. This morning at Seabrook, the stationmaster found it again… hidden in a place where it had no business being.</p>
+    <p>Ellen has her cap back. But the Railway Manager is <strong>not</strong> happy. "Nobody leaves this platform," he says, "until we know <strong>WHO</strong> took the cap, <strong>WHERE</strong> exactly it was hidden, and <strong>WHY</strong>."</p>
+    <p>Three passengers were near the luggage van that night: <strong>Oscar the Magician</strong>, <strong>Iris the retired teacher</strong>, and <strong>Thomas</strong>, who is fifteen. Two more people will help you: <strong>Walter</strong> from the train crew, and <strong>Ruth</strong>, the dining-car waitress.</p>
+    <p>One whisper is already going around the platform: <em>Walter has a key of his own — and he wrote the luggage van log himself, didn't he?</em> Detectives don't trust whispers. Detectives check <strong>clues</strong> — all fourteen of them. Build your timeline (page 7), cross out what can't be true, and solve the case before the train leaves!</p>
+    <div class="promise"><strong>⭐ Your Detective Promise:</strong> Everyone in this story tells the truth about what they did — but nobody tells you <em>everything</em>. The clues do.</div>
+    <p class="need"><strong>You need:</strong> these printed pages, a pencil, and sharp eyes. No cutting needed. Print in colour if you like — black &amp; white works just as well.</p>
+  </div>
+  <div class="pagenum">Family Quest · Case #2 · Page 1 of 8</div>
+</div>
+
+<!-- ============ PAGE 2 : CLUES 1 + 2 + 3 ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 1</span>
+  <div class="note">
+    "I punched a ticket in carriage 4 at <strong>23:10</strong>.<br>
+    At <strong>23:13</strong> I carried two bags for Seabrook into the luggage van, and I put my cap on the shelf there, by the door, to keep it safe while I worked.<br>
+    From <strong>23:20</strong> I was counting tickets in carriage 4, and I stayed there until after Millfield.<br>
+    At the <strong>Millfield</strong> stop I looked out along the platform and saw the retired teacher step down with her book under her arm.<br>
+    And just before the doors closed, I saw her still out on the platform, sketching away — she stepped back aboard at the very last moment, as the whistle blew.<br>
+    I never went back to the van."<br>
+    — Ellen King, Conductor 🚂
+  </div>
+  <p class="small">Ellen's own words, written down by the stationmaster. Keep her times safe, detectives — you will need them.</p>
+
+  <span class="clue-tag">CLUE 2</span>
+  <div class="doc">
+    <h3>🗝️ The Crew Key Card</h3>
+    <p class="small">Official card from the crew noticeboard — who holds the luggage van keys:</p>
+    <table class="chart">
+      <tr><th>Key</th><th class="l">Who has it</th></tr>
+      <tr><td><strong>K1</strong></td><td class="l">Ellen — the conductor</td></tr>
+      <tr><td><strong>K2</strong></td><td class="l">Walter — train crew</td></tr>
+      <tr><td><strong>K3</strong></td><td class="l">SPARE — kept in the key box by the luggage van door</td></tr>
+    </table>
+    <p class="small">Only <strong>K1, K2 or K3</strong> can open the luggage van. Nobody else on the train has a key.<br>
+    🚉 <strong>Tonight's stops:</strong> the train stops only once between Maplebrook and Seabrook — at <strong>Millfield, 23:52–23:55</strong>.</p>
+  </div>
+
+  <span class="clue-tag">CLUE 3</span>
+  <div class="doc">
+    <h3>🧳 The Luggage Van Log</h3>
+    <p class="small">The log book hangs by the luggage van door, and Walter writes down everything that goes in or out. Here is last night's page, in his handwriting:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">What happened</th></tr>
+      <tr><td><strong>22:58</strong></td><td class="l">Big trunk loaded: <strong>"O. Vaughn — FRAGILE"</strong> (for Seabrook)</td></tr>
+      <tr><td><strong>23:13</strong></td><td class="l">E. King: 2 bags loaded</td></tr>
+      <tr><td><strong>23:40</strong></td><td class="l">Van door <strong>OPEN</strong></td></tr>
+      <tr><td><strong>23:55</strong></td><td class="l">Van door <strong>CLOSED</strong></td></tr>
+    </table>
+    <p class="small">Four little lines. One of them is the door standing open in the middle of the night…</p>
+  </div>
+  <div class="pagenum">Family Quest · Case #2 · Page 2 of 8</div>
+</div>
+
+<!-- ============ PAGE 3 : CLUES 4 + 5 + 6 ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 4</span>
+  <div class="note">
+    "Table 6 in the dining car — that's my table. I sat there with my cocoa and practised my card tricks. Everyone in the dining car saw me."<br>
+    — Oscar, magician 🎩
+  </div>
+  <div class="photo">
+    <h3>🎩 Show Flyer — THE AMAZING OSCAR</h3>
+    <p class="cap">Live at Seabrook Station, <strong>Sunday 07:00</strong> — featuring… <strong>THE VANISHING CAP!</strong> The photograph shows Oscar wearing his red stage cap. Look very closely at its badge:</p>
+    <svg width="100%" height="90" viewBox="0 0 640 300" aria-label="Show flyer photograph: Oscar wearing a red cap with a silver badge">
+      <path d="M0 0 L90 0 L60 300 L0 300 Z" fill="none" stroke="#111" stroke-width="2"/>
+      <path d="M640 0 L550 0 L580 300 L640 300 Z" fill="none" stroke="#111" stroke-width="2"/>
+      <circle cx="320" cy="86" r="26" fill="none" stroke="#111" stroke-width="2.5"/>
+      <path d="M320 112 L320 196 M320 140 L272 168 M320 140 L368 168 M320 196 L292 262 M320 196 L348 262" stroke="#111" stroke-width="3" fill="none"/>
+      <path d="M252 52 C252 30 282 18 320 18 C358 18 388 30 388 52 L388 58 L252 58 Z" fill="none" stroke="#111" stroke-width="2.5"/>
+      <rect x="252" y="47" width="136" height="9" fill="#111"/>
+      <path d="M238 58 L402 58 C402 68 384 74 320 74 C256 74 238 68 238 58 Z" fill="#111"/>
+      <circle cx="320" cy="34" r="10" fill="#bbb" stroke="#111" stroke-width="1.6"/>
+      <polygon points="320,28 321.8,32.4 326.6,32.5 322.8,35.4 324.1,40.1 320,37.3 315.9,40.1 317.2,35.4 313.4,32.5 318.2,32.4" fill="#111"/>
+    </svg>
+    <p class="cap" style="font-size:11.5pt; font-weight:bold; text-align:center; margin:1mm 0;">Oscar and his stage cap — the badge is SILVER</p>
+    <p class="cap">What colour is the badge on Oscar's own cap — and what is it made of?</p>
+  </div>
+
+  <span class="clue-tag">CLUE 5</span>
+  <div class="doc">
+    <h3>🧾 Dining Car Receipts: Table 6</h3>
+    <p class="small">Ruth keeps every receipt from the dining car. Here are the two from <strong>table 6</strong> — Oscar's table:</p>
+    <div class="receipt">
+      DINING CAR — NIGHT TRAIN<br>
+      --------------------------<br>
+      BILL 0417 · TABLE 6<br>
+      Opened: <strong>23:28</strong> · Closed: <strong>23:36</strong><br>
+      Cocoa ....... €1.80<br>
+      Cake ........ €2.20<br>
+      Paid by card •••• 4417
+    </div>
+    <div class="receipt">
+      DINING CAR — NIGHT TRAIN<br>
+      --------------------------<br>
+      BILL 0418 · TABLE 6<br>
+      Opened: <strong>23:58</strong><br>
+      Cocoa ....... €1.80<br>
+      Paid by card •••• 4417 — <strong>the same card as bill 0417</strong>
+    </div>
+    <p class="small">Two bills, one table, one card. But look at the times: between the bills, table 6 had <strong>no open bill at all</strong>. Where was its customer then?</p>
+  </div>
+
+  <span class="clue-tag">CLUE 6</span>
+  <div class="note">
+    "Seat 14B in carriage 3 — that's my seat, and I sat there with my book. I never set foot in the luggage van — I wouldn't even know how to open it!"<br>
+    — Iris, retired teacher 📚
+  </div>
+  <div class="note">
+    <strong>23:45</strong> — My glasses have slipped down behind the bench again! Went to look for them, carriage by carriage.<br>
+    <strong>23:47</strong> — Past the dining car on my way: the magician's table stood quite empty — chair pushed in, no cocoa, no cards. Odd, I thought.<br>
+    <strong>23:52</strong> — Found them! On the bench in <strong>carriage 6</strong>, where I sat after supper. My own silly fault.
+  </div>
+  <p class="small">The first note is Iris's interview. The second is a page from Iris's own notebook. She told the stationmaster about her seat and her book… but she didn't mention this little trip, did she? And notice what her notebook saw on the way — keep it in mind when you study the dining car receipts.</p>
+  <div class="pagenum">Family Quest · Case #2 · Page 3 of 8</div>
+</div>
+
+<!-- ============ PAGE 4 : CLUES 7 + 8 + 9 ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 7</span>
+  <div class="doc">
+    <h3>🔑 The Key Sign-Out Book</h3>
+    <p class="small">Wait — there is a <strong>second</strong> book by the luggage van door: the sign-out book for the spare key. Look at last night's entries:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Entry</th></tr>
+      <tr><td><strong>23:37</strong></td><td class="l">Key <strong>K3</strong> handed over at the key box. Given out by: <strong>Walter</strong>. Received by: <strong>"O.V."</strong> (signed) — <em>"for my trunk"</em></td></tr>
+      <tr><td><strong>23:57</strong></td><td class="l">Key <strong>K3</strong> returned by <strong>"O.V."</strong> and signed back in by Walter</td></tr>
+    </table>
+    <p class="small">Now go back, detectives. Look at Clue 2 again — and then at Clue 5. Something you read earlier means something <em>different</em> now…</p>
+  </div>
+
+  <span class="clue-tag">CLUE 8</span>
+  <div class="doc">
+    <h3>🕰️ The Crew Break Log</h3>
+    <p class="small">Train crew clock in and out on a time clock in <strong>carriage 1</strong>. The clock stamps the card itself — nobody can change the times afterwards. Here is Walter's card for last night:</p>
+    <div class="slip">
+      CREW TIME CLOCK — CARRIAGE 1<br>
+      ------------------------------<br>
+      Name: WALTER (train crew)<br>
+      Break in the carriage 1 vestibule,<br>
+      right beside the luggage van.<br>
+      Clocked OUT: <strong>23:36</strong><br>
+      Clocked IN: &nbsp;<strong>23:50</strong>
+    </div>
+    <p class="small">So during his break, Walter was in the carriage 1 vestibule — next door to the luggage van.</p>
+  </div>
+
+  <span class="clue-tag">CLUE 9</span>
+  <div class="note">
+    "I was in carriage 2 all night, playing games on my phone. I never went near the luggage van — it smells of dust and old suitcases."<br>
+    — Thomas, 15 📱
+  </div>
+  <div class="photo">
+    <h3>📸 Thomas's Phone Photo (23:44)</h3>
+    <p class="cap">Thomas's phone saved this photo at <strong>23:44</strong> — he took a picture of the night rushing past his window:</p>
+    <svg width="100%" height="58" viewBox="0 0 640 300" aria-label="Phone photo at 23:44: carriage 2 window at night, VAGONS 2 sign in the reflection">
+      <rect x="70" y="30" width="500" height="220" fill="none" stroke="#111" stroke-width="3"/>
+      <line x1="320" y1="30" x2="320" y2="250" stroke="#111" stroke-width="2"/>
+      <g stroke="#999" stroke-width="2"><path d="M96 210 L250 210"/><path d="M120 180 L270 180"/><path d="M390 196 L540 196"/><path d="M410 168 L520 168"/></g>
+      <circle cx="520" cy="66" r="16" fill="none" stroke="#111" stroke-width="2"/>
+      <rect x="120" y="52" width="180" height="52" fill="none" stroke="#111" stroke-width="2.5"/>
+      <text x="210" y="86" text-anchor="middle" fill="#111" font-size="24" font-family="Trebuchet MS" font-weight="bold">VAGONS 2</text>
+      <rect x="392" y="150" width="86" height="56" rx="8" fill="none" stroke="#111" stroke-width="1.6"/>
+      <polygon points="420,164 420,192 448,178" fill="#111"/>
+      <text x="96" y="282" fill="#111" font-size="13" font-family="Trebuchet MS" font-weight="bold">23:44 · the sign in the window reflection reads VAGONS 2 — carriage 2</text>
+    </svg>
+    <p class="cap">Phones remember where they were — and when. This one says <strong>carriage 2, 23:44</strong>.</p>
+    <p class="cap">One photograph proves one moment. So the stationmaster asked for one more thing from Thomas's phone — his game record:</p>
+    <div class="slip">
+      THOMAS'S GAME — MATCH RECORD<br>
+      ------------------------------<br>
+      Online match: <strong>23:31 – 23:52</strong><br>
+      Played on the train Wi-Fi, carriage 2 — no pauses.<br>
+      Team chat, <strong>23:49</strong> — Thomas: "nearly there — Millfield soon!"
+    </div>
+    <p class="cap">A match that runs from 23:31 to 23:52, with Thomas playing in carriage 2 the whole time… that covers rather a lot of moments.</p>
+  </div>
+  <div class="pagenum">Family Quest · Case #2 · Page 4 of 8</div>
+</div>
+
+<!-- ============ PAGE 5 : CLUES 10 + 11 + 12 ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 10</span>
+  <div class="doc">
+    <h3>🎩 Oscar's Props List</h3>
+    <p class="small">A laminated card from inside Oscar's bag — his own list of everything he needs for the show:</p>
+    <div class="tuner">
+      THE AMAZING OSCAR — SHOW PROPS<br>
+      ------------------------------<br>
+      Act 1: cards, coins, silk scarves<br>
+      Act 2: the Linking Rings<br>
+      Act 3: THE VANISHING CAP —<br>
+      red conductor cap, <strong>brass badge</strong> —<br>
+      <strong>BORROWED for the show.<br>
+      Give it back to the conductor<br>
+      straight after the show!!</strong>
+    </div>
+    <p class="small">Read those last lines again, detectives. Slowly.</p>
+  </div>
+
+  <span class="clue-tag">CLUE 11</span>
+  <div class="note">
+    "I saw a red cap near the luggage van that night — about <strong>23:40</strong> it was. Red cap, plain as anything — and the badge caught the lamplight, pale and silvery-white, now I think of it. At the time I just thought: Ellen's cap, of course — whose else would it be? I was just starting my break, and I thought no more of it."<br>
+    — Walter, train crew 🔦
+  </div>
+  <p class="small">A red cap by the van at 23:40! That sounds like the thief, caught in the act… doesn't it? Careful, detectives. Walter says that badge looked <em>silvery-white</em>. Check <em>which</em> red cap has a badge like that.</p>
+
+  <span class="clue-tag">CLUE 12</span>
+  <div class="doc">
+    <h3>📋 The Stationmaster's Memo (Seabrook)</h3>
+    <div class="slip">
+      MEMO — SEABROOK STATION, THIS MORNING<br>
+      Re: conductor's cap, badge № 17<br>
+      ------------------------------<br>
+      Badge № 17 is <strong>BRASS</strong>, and it belongs to<br>
+      E. King only. No other cap on this<br>
+      train has a brass badge.<br><br>
+      This morning we opened the big trunk<br>
+      marked <strong>"O. Vaughn — FRAGILE"</strong>, which<br>
+      stood on <strong>shelf 2</strong> of the luggage van.<br>
+      The trunk's velvet base lifts up — and<br>
+      underneath it is a secret space.<br>
+      Inside that space we found a <strong>red felt<br>
+      cap — badge № 17</strong>.
+    </div>
+    <p class="small">So that's where the cap was found! But a found cap is not a finished case, detectives — <em>who</em> put it there, and <em>why</em>? Keep investigating.</p>
+  </div>
+  <div class="pagenum">Family Quest · Case #2 · Page 5 of 8</div>
+</div>
+
+<!-- ============ PAGE 6 : CLUES 13 + 14 ============ -->
+<div class="page">
+  <span class="clue-tag">CLUE 13</span>
+  <div class="note">
+    "Oscar? Oh, he was at table 6 all evening. I took his order at <strong>23:28</strong>, I saw him at <strong>23:36</strong> when he paid his bill, and I saw him again at <strong>23:58</strong> when he ordered another cocoa. Every time I looked over, there he was — cocoa, cards, doing his little tricks. In between I was in the kitchen and serving the other tables — I can't watch one table all night! And once, at about <strong>23:40</strong>, I carried a tray of cocoa through to the crew corner in carriage 1 — Walter was sitting right there in the vestibule, on his break, clock card in his hand, and he waved me through. Whatever Walter was doing at 23:40, he was doing it sitting in plain sight — not inside that van."<br>
+    — Ruth, dining-car waitress ☕
+  </div>
+  <p class="small">Ruth sounds quite sure. But notice: she has told you <em>exactly</em> when she looked — 23:28, 23:36 and 23:58. Detectives check what the <strong>receipts</strong> say about the long stretch when she <em>didn't</em> look…</p>
+
+  <span class="clue-tag">CLUE 14</span>
+  <div class="doc">
+    <h3>🎨 Iris's Notebook: The Sketch Page</h3>
+    <p class="small">There is a <strong>second page</strong> in Iris's notebook — a pencil sketch. She draws everything she sees, just like a detective:</p>
+    <svg width="100%" height="215" viewBox="0 0 640 340" aria-label="Iris's sketch: the open luggage van at Millfield, the big trunk with its velvet base lifted, red felt and a gold glint inside">
+      <rect x="30" y="30" width="580" height="270" fill="none" stroke="#111" stroke-width="3"/>
+      <line x1="30" y1="262" x2="610" y2="262" stroke="#111" stroke-width="2"/>
+      <rect x="70" y="70" width="240" height="192" fill="none" stroke="#111" stroke-width="2.5"/>
+      <line x1="190" y1="70" x2="190" y2="262" stroke="#111" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="86" y="56" font-size="13" font-family="Comic Sans MS, cursive">the luggage van, door open</text>
+      <rect x="356" y="150" width="220" height="112" fill="none" stroke="#111" stroke-width="2.5"/>
+      <line x1="356" y1="178" x2="576" y2="178" stroke="#111" stroke-width="2"/>
+      <text x="392" y="170" font-size="14" font-family="Comic Sans MS, cursive">O. VAUGHN — FRAGILE</text>
+      <path d="M372 262 L392 214 L540 214 L560 262 Z" fill="none" stroke="#111" stroke-width="2.5"/>
+      <path d="M420 240 C420 226 438 220 452 226 C466 220 484 226 484 240 C484 250 470 254 452 254 C434 254 420 250 420 240 Z" fill="none" stroke="#111" stroke-width="2"/>
+      <polygon points="512,224 514.2,230.4 521,230.6 515.6,234.6 517.5,241.2 512,237.4 506.5,241.2 508.4,234.6 503,230.6 509.8,230.4" fill="#b8860b" stroke="#111" stroke-width="1.2"/>
+      <text x="356" y="290" font-size="13" font-family="Comic Sans MS, cursive">the trunk — its bottom lifted up like a secret drawer!</text>
+      <path d="M330 120 C 356 130, 372 148, 386 176" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <polygon points="386,176 376,172 380,184" fill="#111"/>
+      <text x="330" y="106" font-size="14" font-family="Comic Sans MS, cursive">red felt inside — and something small and gold!</text>
+      <text x="452" y="326" font-size="14" font-family="Comic Sans MS, cursive">Millfield platform, 23:53</text>
+    </svg>
+    <div class="kid">
+      "Millfield, <strong>23:53</strong> — I stepped onto the platform for some air while the train stopped, and I stayed out on the platform the whole time — I never set foot inside the van; teachers don't go poking about in other people's luggage. The luggage van door stood open, and inside I saw the big FRAGILE trunk with its bottom lifted up like a secret drawer! Red felt inside — and something small and gold, shining. A magician's trick, I thought. I drew it so I wouldn't forget."
+    </div>
+    <p class="small">Iris saw the hiding place with her own eyes — before anyone knew the cap was missing. She just didn't know what she was looking at.</p>
+  </div>
+  <div class="pagenum">Family Quest · Case #2 · Page 6 of 8</div>
+</div>
+
+<!-- ============ PAGE 7 : TIMELINE + DETECTIVE REPORT ============ -->
+<div class="page">
+  <h2 style="text-align:center; margin-top:0; margin-bottom:1mm;">🕐 DETECTIVE'S TIMELINE 🕐</h2>
+  <p class="small" style="text-align:center; margin-top:0;">Real detectives build the night before they accuse anyone. Fill in each row: <strong>what happened · who was there · which clue says so</strong>. Stuck? Look for the clue you haven't used yet!<br>One question to keep in your pocket the whole way: <strong>who was in the van at 23:40?</strong></p>
+  <table class="tl">
+    <tr><th>Time</th><th>What happened?</th><th>Who was there?</th><th>Clue №</th></tr>
+    <tr><td class="t">22:58</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:10</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:13</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:28</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:36</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:37</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:40</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:44</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:45</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:47</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:50</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:52</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:53</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:55</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:57</td><td></td><td></td><td></td></tr>
+    <tr><td class="t">23:58</td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="plusbox">
+    <h3>🔬 Detective+ Challenge <span style="font-size:9.5pt;">(older kids, 10+, and grown-ups — optional!)</span></h3>
+    <ol>
+      <li>Table 6's gap runs from <strong>23:36 to 23:58</strong> (Clue 5) — and the spare key K3 was out from <strong>23:37 to 23:57</strong> (Clue 7). Line the two gaps up. What do they prove <em>together</em> that neither one proves alone?</li>
+      <li>One person's story about that evening has a hole in the middle. <strong>Whose</strong> story is it — and which <strong>two clues</strong> together prove the hole is there?</li>
+      <li>Thomas's photograph is timestamped <strong>23:44</strong> in carriage 2 (Clue 9). Explain why that photograph, <em>by itself</em>, proves nothing about the rest of the night — and name the second document that does the real work.</li>
+      <li>Keep the pocket question from the timeline: <strong>who was in the van at 23:40?</strong> Now turn it around. Prove where <strong>Walter</strong> was at 23:40 — using somebody <em>else's</em> eyes, not his own clock card (Clue 8) and not his own statement (Clue 11).</li>
+    </ol>
+    <p>The Detective+ answers are at the end of the solution, on page 8. No peeking!</p>
+  </div>
+
+  <h2 style="text-align:center; margin-bottom:1mm; margin-top:2mm;">🕵️ DETECTIVE REPORT 🕵️</h2>
+  <p class="small" style="text-align:center; margin-top:0;">Family Detective Club — Case #2: The Night Train's Missing Conductor Hat<br>Fill in ALL three boxes <strong>before</strong> you open the Sealed Solution Page!</p>
+
+  <p style="font-family:'Trebuchet MS',sans-serif; font-size:11pt;">Detective team name: ________________________________________</p>
+
+  <div class="answerbox">
+    <span class="q">1) WHO took Ellen's cap?</span>
+    <div class="line"></div>
+  </div>
+  <div class="answerbox">
+    <span class="q">2) WHERE was the cap hidden?</span>
+    <div class="line"></div>
+  </div>
+  <div class="answerbox">
+    <span class="q">3) WHY did they take it?</span>
+    <div class="line"></div>
+  </div>
+
+  <p style="font-family:'Trebuchet MS',sans-serif; font-size:11.5pt;">How sure are you? Colour in the stars:</p>
+  <p class="stars">☆ ☆ ☆ ☆ ☆</p>
+
+  <div class="promise" style="border:2px dashed #111; padding:2mm 5mm; font-size:11pt; margin-top:2mm;">
+    <strong>Detective's honour:</strong> We solved this by ourselves, without peeking at the solution. ☐ Yes, that's true!
+  </div>
+  <div class="pagenum">Family Quest · Case #2 · Page 7 of 8</div>
+</div>
+
+<!-- ============ PAGE 8 : SEALED SOLUTION ============ -->
+<div class="page">
+  <div class="stop">
+    <div class="big">🛑 STOP! 🛑</div>
+    <p style="font-size:11.5pt;">This is the <strong>SEALED SOLUTION PAGE</strong>.</p>
+    <p style="font-size:10.5pt;">Open it <strong>only</strong> after your Detective Report (page 7) is completely filled in.<br>
+    To read the solution, turn this page <strong>upside down</strong>. No peeking, detectives!</p>
+    <p style="font-size:15pt;">🔒</p>
+  </div>
+
+  <div class="flipped">
+    <h3>✅ THE SOLUTION</h3>
+    <p><strong>WHO:</strong> Oscar Vaughn, the magician, took Ellen's cap.<br>
+    <strong>WHERE:</strong> Inside the false base of his own big trunk — the trunk marked "O. Vaughn — FRAGILE", standing on <strong>shelf 2 in the luggage van</strong>. The trunk's velvet base lifts up, and the cap lay in the secret space underneath it.<br>
+    <strong>WHY:</strong> Oscar's show at Seabrook station — "The Vanishing Cap" — needed a <em>real</em> conductor's cap with a <em>brass</em> badge. His own stage cap only has a silver badge. So he borrowed Ellen's cap without asking, hid it in his trunk's secret base, and planned to put it back after the show. Borrowing without asking is still taking, Oscar!</p>
+
+    <h3>🚧 Three false trails — and the clues that cleared them</h3>
+    <ul>
+      <li><strong>"Walter took it — or he's covering up!"</strong> He holds key K2 himself (Clue 2), he signed the spare key out (Clue 7), he wrote the van log (Clue 3) — and he saw a red cap by the van at 23:40 (Clue 11)! But look at that cap again: Walter himself says its badge looked <strong>silvery-white</strong> (Clue 11) — and the cap in Oscar's flyer photograph has a <strong>silver</strong> badge (Clue 4), while Ellen's badge № 17 is <strong>brass</strong>, and hers only (Clue 12). The cap Walter saw was Oscar's own stage cap. The time clock stamps his card at 23:36 and 23:50 (Clue 8) — stamps alone can't prove where he was every minute in between, and honest detectives notice that. His own book can't clear him by itself — he held key K2 in his own pocket all night (Clue 2), and a man writes his own log. But look at what the book shows: he handed the spare key to "O.V." at the key box and wrote it openly in the sign-out book, with the requester's own initials (Clue 7) — and the key came back at 23:57. Trail after trail points at Oscar; none points at Walter. And at 23:40 itself, Ruth saw him sitting in the carriage 1 vestibule on his break (Clue 13).</li>
+      <li><strong>"Oscar can't have done it — Ruth saw him at table 6 all evening!"</strong> Ruth told the truth — every time she <em>looked</em> (Clue 13). And she told us exactly when she looked: 23:28, 23:36 and 23:58. Between those looks, the receipts show table 6 had no open bill at all — bill 0417 closed at 23:36, and bill 0418 only opened at 23:58, on the same card (Clue 5). And Iris's notebook catches the table standing empty in the middle of that gap: at 23:47 she passed the dining car and saw the magician's table deserted, chair pushed in (Clue 6). That empty gap is exactly when the van door stood open (Clue 3) and the spare key was out (Clue 7).</li>
+      <li><strong>"Iris took it — she said she never left her seat, but she was wandering the train!"</strong> Iris didn't tell the <em>whole</em> story — she left out her glasses hunt. But her own notebook tells it honestly (Clue 6), she never had a key (Clue 2) — and at 23:53, at Millfield, she saw the cap <em>already</em> hidden inside the trunk (Clue 14). Yes, the van door stood open at Millfield — but Iris never went in: she stayed out on the platform the whole time and only watched (Clue 14). She arrived after it was hidden — and she only looked.</li>
+    </ul>
+
+    <h3>🔍 How you could have known</h3>
+    <ol>
+      <li><strong>The cap was in the van at 23:13.</strong> Ellen put it on the shelf herself while loading two bags (Clue 1) — and the van log records those same bags going in at 23:13 (Clue 3).</li>
+      <li><strong>The van was opened with a key between 23:40 and 23:55.</strong> The log shows the door open at 23:40 and closed at 23:55 (Clue 3), and the sign-out book shows spare key K3 out from 23:37 to 23:57 (Clue 7). Only crew keys can open the van at all (Clue 2).</li>
+      <li><strong>Table 6 stood empty at 23:47 — the one moment a witness actually saw it empty.</strong> Bill 0417 closed at 23:36 and bill 0418 opened at 23:58 — the same card, the same table, and no open bill in between (Clue 5). A closed bill alone wouldn't prove the table was empty — but Iris's notebook does: passing the dining car at 23:47, she saw the magician's table deserted, chair pushed in, no cocoa, no cards (Clue 6). So Oscar's dining-car story has a 22-minute hole in it (Clues 4 + 5 + 6) — the very hole Ruth never saw, because her own statement says she only looked at 23:28, 23:36 and 23:58 (Clue 13).</li>
+      <li><strong>"O.V." is Oscar Vaughn.</strong> The key was handed to <em>"O.V."</em> at the key box — <em>"for my trunk"</em> (Clue 7) — and the only trunk in the van belonged to O. Vaughn (Clue 3). The flyer gives the magician's first name: Oscar (Clue 4).</li>
+      <li><strong>Thomas is ruled out.</strong> One photo would only prove one moment — but his phone photo puts him in carriage 2 at 23:44, right in the middle of the van window, and his online match ran without a pause from 23:31 to 23:52, played in carriage 2 (Clue 9). He was gaming in carriage 2 across most of the window — and he never had a key (Clue 2).</li>
+      <li><strong>Iris is ruled out.</strong> Her notebook honestly records her glasses hunt to carriage 6 (Clue 6); she had no key (Clue 2); and at 23:53 she saw the cap already hidden in the trunk — watching from the platform (Clue 14). And her being on that platform does not rest on her own notebook alone: Ellen saw her step down onto the platform at Millfield with her book — and saw her still out there, sketching, just before the doors closed (Clue 1). Two sightings by a second, independent witness: one at the start of the stop, one at its end.</li>
+      <li><strong>Walter is ruled out.</strong> Honest detectives admit the time clock alone is not a perfect alibi: its stamps prove Walter was at the carriage 1 clock at 23:36 and at 23:50, not where he was every minute between (Clue 8). But at about 23:40 — the minute the log first shows the van door open — Ruth carried cocoa through to the crew corner in carriage 1 and saw him sitting in the vestibule on his break (Clue 13): an independent pair of eyes, not his own records. One sighting proves one moment, not the whole window — nobody watched Walter for every minute from 23:40 to 23:53, and honest detectives say so. The rest of the window is covered by other evidence, not by watching him: the key was with "O.V." (Clue 7), and Iris's notebook shows table 6 standing empty at 23:47 (Clue 6). One honest caution: Walter held his own key K2 all night (Clue 2), and the van log and the sign-out book are in his own hand — so his own records can never be an absolute alibi for Walter himself. What they do is point, trail after trail, at Oscar Vaughn: he handed key K3 to "O.V." at the key box and recorded it openly in the sign-out book (Clue 7), and the red cap he saw at 23:40 had a silvery-white badge (Clue 11) — Oscar's stage cap (Clue 4), not Ellen's brass № 17 (Clue 12). That is a strong indication, and honest detectives call it exactly that — not proof that Walter could not have acted.</li>
+      <li><strong>Where — exactly.</strong> The stationmaster found the red felt cap in the false base of the "O. Vaughn" trunk on shelf 2 (Clue 12) — and Iris's sketch shows the very same trunk with its base lifted and red felt inside, seen at 23:53 while the train stood at Millfield (Clue 14). Two different people, two different documents — the same hiding place.</li>
+      <li><strong>Why.</strong> The flyer advertises "The Vanishing Cap" at Seabrook station on Sunday at 07:00 (Clue 4) — but the flyer photograph shows Oscar's own cap has a <em>silver</em> badge. His props list says Act 3 needs a red conductor cap with a <em>brass</em> badge — "BORROWED for the show. Give it back to the conductor straight after the show!!" (Clue 10). He needed the real one — and his own list proves he always meant to give it back.</li>
+    </ol>
+
+    <h3>🔬 Detective+ answers</h3>
+    <ul class="plus-answers">
+      <li><strong>Challenge 1:</strong> The two gaps are the same gap. The receipts prove table 6 had no open bill from 23:36 to 23:58 (Clue 5). Careful, though: a missing bill is an indicator, not proof — a man can sit at a table without an open bill. What turns the indicator into proof is a pair of eyes: Iris's notebook catches that table standing empty at 23:47, in the middle of the gap (Clue 6). And the sign-out book, a completely separate document kept by a different person, shows spare key K3 out from 23:37 to 23:57 (Clue 7): the middle twenty minutes of the table's twenty-two-minute gap. Alone, each gap only says somebody was <em>somewhere else</em>. Together they point the same way — the minutes when table 6 stood empty are the very minutes the key was out — but two gaps side by side are still only a pointer, not a name. The name comes from the book: it names the key-holder "O.V.", who took the key <em>"for my trunk"</em> (Clue 7) — the trunk that stood in the van (Clue 3).</li>
+      <li><strong>Challenge 2:</strong> Oscar's story: "Table 6 — that's my table. I sat there with my cocoa and practised my card tricks. Everyone in the dining car saw me" (Clue 4). Two clues together show his story does not cover the whole window: the receipts show no open bill at table 6 between 23:36 and 23:58 (Clue 5), and Iris's notebook catches the table standing empty in the middle of that gap, at 23:47 — chair pushed in, no cocoa, no cards (Clue 6). That is not the same as proving every word he said was a lie: his alibi holds at the moments people actually looked. It simply leaves the middle of the evening uncovered — and the middle is exactly where the van window sits. Ruth never spotted it because she only looked at 23:28, 23:36 and 23:58 (Clue 13) — the three moments when he <em>was</em> there.</li>
+      <li><strong>Challenge 3:</strong> A photograph proves one moment in one place. Thomas's photo says where he was at 23:44 — it says nothing about 23:40 or 23:50. The document that does the real work is his <strong>match record</strong> (also Clue 9): an online match running 23:31–23:52 with no pauses, played on the train Wi-Fi in carriage 2, with his team-chat message at 23:49. Be precise, though: the record stops at 23:52, and the van door stood open until 23:55 (Clue 3) — so the record does <em>not</em> cover those last three minutes. Be precise about the key, though: Thomas never held one, and only crew keys open the van (Clue 2) — that rules out Thomas <em>opening</em> the van door himself, and nothing more. A door already standing open needs no key at all. What really closes those last three minutes is the hiding itself: by 23:53 the cap was already hidden in the trunk — Iris's sketch proves that (Clue 14) — so nobody hid it after the record stops.</li>
+      <li><strong>Challenge 4:</strong> Ruth's eyes. At about 23:40 she carried a tray of cocoa through to the crew corner in carriage 1 — and Walter was sitting right there in the vestibule, on his break, clock card in his hand; he waved her through (Clue 13). That is an independent witness placing him outside the van at about 23:40 — the minute the log first shows the van door open (Clue 3). Be precise about what it proves: it is one sighting at one minute, not a watch kept over the whole 23:40–23:53 window — no clue watches Walter for all of it. What covers the rest is different evidence: Iris's notebook proves table 6 stood empty at 23:47 (Clue 6), in the middle of the window, and the sign-out book names who held the key for those minutes — "O.V.", with K3 out from 23:37 to 23:57 (Clue 7). His clock stamps agree — out at 23:36, back in at 23:50 (Clue 8) — but stamps are his own record. Ruth's sighting is somebody else's.</li>
+    </ul>
+
+    <p><em>The biggest secret of detective work: a person can tell the truth and still leave a hole in the story. Oscar's hole was exactly twenty-two minutes wide — and a whole luggage van fitted through it. His mistake wasn't the trick. It was not asking Ellen first!</em></p>
+    <p><strong>🎉 Case closed! Ellen has her cap, the Amazing Oscar has some explaining to do — and the night train rolls on. All aboard for Case #3!</strong></p>
+  </div>
+  <div class="pagenum">Family Quest · Case #2 · Page 8 of 8</div>
+</div>
+
+</body>
+</html>
