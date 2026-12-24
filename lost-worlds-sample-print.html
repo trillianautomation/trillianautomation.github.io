@@ -46,6 +46,21 @@
   ul.compact li { margin-bottom: 1.2mm; font-size: 10.5pt; }
   .p5 p, .p5 li { font-size: 10.3pt; line-height: 1.34; }
   .p5 .mapgrid div { height: 8mm; }
+  /* Day 2 page: content reached the frame's bottom border (Question to carry struck through) —
+     rebalance spacing only; handwriting line height (.wl) is NOT reduced. */
+  .p-day2 .dayband { margin-bottom: 2mm; }
+  .p-day2 .scene { margin-bottom: 2mm; }
+  .p-day2 .beginnote { margin-bottom: 2mm; }
+  .p-day2 table.prompts td { padding: 1mm 2.5mm; }
+  .p-day2 .label { margin: 3mm 0 1.2mm; }
+  .p-day2 .sidebox { margin-top: 3mm; padding: 1.5mm 3mm 2mm; }
+  .p-day2 .tracker { margin-top: 3mm; }
+  .p-day2 .carry { margin-top: 3mm; padding-top: 2mm; }
+  /* Page 5: AI note sat on the frame border and the footer crowded the page edge —
+     shorter map rows and tighter block spacing give the closing block real clearance. */
+  .p5 .mapgrid div { height: 6.6mm; }
+  .p5 h2 { margin: 3mm 0 1.5mm; }
+  .p5 .footer { margin-top: 3mm; }
 </style>
 </head>
 <body>
@@ -120,7 +135,7 @@
 </div></div>
 
 <!-- PAGE 3 — DAY 2 -->
-<div class="page"><div class="frame">
+<div class="page p-day2"><div class="frame">
   <div class="dayband">DAY 2 · THE FIRST RUIN</div>
   <p class="scene">At dawn the mist lifts on walls that should not still be standing.</p>
   <p class="beginnote">Begin today's entry by answering yesterday's Question to carry in one sentence.</p>
