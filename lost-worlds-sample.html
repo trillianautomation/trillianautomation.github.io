@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost Worlds Journal — Free 3-Day Sample | A Solo Journaling Expedition</title>
+<meta name="description" content="Lost Worlds Journal: a printable solo journaling game. You are the last cartographer of the Meridian Archive, documenting the lost Vael civilisation. Play the free 3-day sample — the full expedition is 14 days.">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a; margin: 0; background: #f4ecd8; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 16px 14px 48px; }
+  h1, h2, h3, .btn, .dayband, .rollresult { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  header { text-align: center; padding: 22px 0 4px; }
+  .series { letter-spacing: 3px; text-transform: uppercase; font-size: 13px; font-family: 'Trebuchet MS', sans-serif; }
+  h1 { font-size: 36px; margin: 6px 0 4px; line-height: 1.15; }
+  .sub { font-style: italic; color: #444; max-width: 640px; margin: 8px auto 0; line-height: 1.5; }
+  .card { background: #fffdf5; border: 2px solid #1a1a1a; border-radius: 10px; padding: 16px 18px; margin: 14px 0; box-shadow: 3px 3px 0 rgba(0,0,0,.18); }
+  .promise { border-style: dashed; text-align: center; line-height: 1.6; }
+  .promise strong { font-family: 'Trebuchet MS', sans-serif; }
+  h2 { font-size: 24px; margin: 26px 0 4px; text-align: center; }
+  .btn { display: inline-block; text-decoration: none; color: #1a1a1a; border: 2px solid #1a1a1a; border-radius: 20px; padding: 6px 14px; font-size: 14px; background: #fff; cursor: pointer; }
+  .btn.play { background: #ffe9a8; font-weight: bold; }
+  .note { font-size: 13.5px; color: #555; font-style: italic; }
+  footer { text-align: center; color: #555; font-size: 13.5px; margin-top: 30px; line-height: 1.6; }
+  ol.howto { line-height: 1.65; margin: 8px 0 4px; padding-left: 22px; }
+  ol.howto li { margin-bottom: 6px; }
+  /* Day sections */
+  .dayband { background: #1a1a1a; color: #ffe9a8; border-radius: 6px; padding: 9px 14px; font-size: 19px; letter-spacing: 1px; margin: -4px 0 10px; }
+  .dayband .dayno { color: #fff; }
+  .scene { font-style: italic; color: #444; text-align: center; margin: 4px 0 14px; line-height: 1.5; }
+  table.prompts { width: 100%; border-collapse: collapse; margin: 6px 0 12px; }
+  table.prompts td { border: 1.5px solid #1a1a1a; padding: 9px 11px; vertical-align: top; line-height: 1.5; font-size: 15px; background: #fff; }
+  table.prompts td.die { width: 44px; text-align: center; font-family: 'Trebuchet MS', sans-serif; font-weight: bold; font-size: 18px; background: #f4ecd8; }
+  table.prompts tr.rolled td { background: #ffe9a8; }
+  table.prompts tr.rolled td.die { background: #ffd75e; }
+  .rollrow { text-align: center; margin: 4px 0 14px; }
+  .rollresult { display: inline-block; margin-left: 10px; font-size: 15px; }
+  /* Journal example box */
+  .journal { background: #f8efce; border: 2px dashed #8a6d2f; border-radius: 8px; padding: 14px 16px; margin: 12px 0; line-height: 1.65; }
+  .journal .jlabel { font-family: 'Trebuchet MS', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8a6d2f; margin-bottom: 6px; }
+  .journal p { margin: 0; font-style: italic; }
+  /* Writing area + side boxes */
+  .writearea { border: 1.5px solid #1a1a1a; border-radius: 6px; padding: 10px 12px 4px; margin: 12px 0; background:
+    repeating-linear-gradient(#fffdf5, #fffdf5 27px, #d8cba6 27px, #d8cba6 28px); min-height: 168px; }
+  .writearea .wlabel { font-family: 'Trebuchet MS', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #666; background: #fffdf5; display: inline-block; padding: 0 4px; }
+  .sidebox { border: 1.5px dashed #1a1a1a; border-radius: 6px; padding: 10px 12px; margin: 12px 0; min-height: 110px; background: #fff; }
+  .sidebox .wlabel { font-family: 'Trebuchet MS', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #666; }
+  .sidebox .lines { border-bottom: 1.5px dotted #999; height: 26px; }
+  .tracker { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin: 12px 0 4px; font-family: 'Trebuchet MS', sans-serif; font-size: 14px; }
+  .ticks { display: inline-flex; gap: 4px; vertical-align: middle; margin-left: 6px; }
+  .tick { width: 18px; height: 18px; border: 2px solid #1a1a1a; border-radius: 3px; background: #fff; cursor: pointer; display: inline-block; }
+  .tick.on { background: #1a1a1a; }
+  .carry { border-top: 2px dotted #8a6d2f; margin-top: 14px; padding-top: 10px; line-height: 1.55; }
+  .carry .clabel { font-family: 'Trebuchet MS', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8a6d2f; }
+  .carry p { margin: 3px 0 0; font-style: italic; }
+  /* Map */
+  .mapframe { border: 2px solid #1a1a1a; border-radius: 8px; background: #fffdf5; padding: 12px; }
+  .mapgrid { display: grid; grid-template-columns: repeat(10, 1fr); border: 1.5px solid #b8a678; }
+  .mapgrid div { aspect-ratio: 1.25; border: 0.5px solid #d8cba6; position: relative; }
+  .mapgrid .start::after { content: "✕ start"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Trebuchet MS', sans-serif; font-size: 11px; color: #8a6d2f; }
+  .compass { text-align: right; font-family: 'Trebuchet MS', sans-serif; font-size: 14px; margin-bottom: 6px; }
+  /* Report */
+  .report { background: #fff3c9; border-width: 3px; }
+  .report ul { line-height: 1.6; }
+  .price { font-family: 'Trebuchet MS', sans-serif; font-weight: bold; font-size: 19px; }
+  .feedback li { margin-bottom: 6px; line-height: 1.55; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="series">Family Quest Studio presents</div>
+  <h1>Lost Worlds Journal</h1>
+  <p class="sub">A solo journaling expedition. You are the last cartographer of the Meridian Archive,
+  documenting a civilisation that vanished in a single night. All you need is a pen and one six-sided die.</p>
+  <p class="sub"><strong>3 days free.</strong> The full expedition is 14 days.</p>
+</header>
+
+<div class="card promise">
+  <strong>Print &amp; play — or play right here.</strong> Print the sample (3 day-pages + 1 map page) or copy the
+  layout into any notebook. Each day takes <strong>10–20 minutes</strong>: roll the die, find your prompt,
+  write what you find. No two journals are ever alike — the story is the one you write.
+</div>
+
+<h2>How to Play</h2>
+
+<div class="card">
+  <ol class="howto">
+    <li>Print the sample (3 day-pages + 1 map page) or copy the layout into any notebook.</li>
+    <li>Each day: roll 1d6, find your prompt, write the entry in the space given (10–20 minutes), draw today's location on the map.</li>
+    <li>Track Supplies (start 6) and Wonder (start 0) in the boxes. When a prompt says −1 Supply or +1 Wonder, mark it.</li>
+    <li>End each entry with the <em>Question to carry</em> — and begin the next day's entry by answering it in one sentence.</li>
+    <li>After Day 3, read the "Expedition Report" page — it shows how the full 14-day expedition ends.</li>
+  </ol>
+  <p class="note">Playing on screen? Use the 🎲 Roll the die button on each day — it picks and highlights your prompt.
+  Click the tracker squares to mark Supplies and Wonder as you go.</p>
+</div>
+
+<h2>Day 1 — The Edge of the Map</h2>
+
+<div class="card">
+  <div class="dayband"><span class="dayno">DAY 1</span> · THE EDGE OF THE MAP</div>
+  <p class="scene">The road ends at a broken milestone. Beyond it, the land is unwritten.</p>
+
+  <table class="prompts" id="prompts-day1">
+    <tr><td class="die">1</td><td>The milestone is carved with a word in a language you almost know. Copy the shape of the letters into your journal. What do you decide the word means — and why does that meaning unsettle you? (−0 Supplies)</td></tr>
+    <tr><td class="die">2</td><td>A road of white stone runs straight as a ruled line toward the hills, though no map admits it exists. You follow it for an hour. What is growing between the stones? (+1 Wonder)</td></tr>
+    <tr><td class="die">3</td><td>You find a campsite, cold but recent — a circle of stones, a cup left behind. Someone else is looking for the Vael. What do you take, and what do you leave in exchange?</td></tr>
+    <tr><td class="die">4</td><td>The river on your map is not here. In its place: a dry bed of cracked clay and a bridge to nowhere. Cross the bed and draw the bridge on your map. (−1 Supply)</td></tr>
+    <tr><td class="die">5</td><td>A standing stone, taller than a house, humming very slightly when the wind crosses it. Press your palm to it and write what you feel. (+1 Wonder)</td></tr>
+    <tr><td class="die">6</td><td>Night comes early in the hollow. You make camp and inventory your pack by lantern light. List three things you brought that you already regret — and one you would never leave behind.</td></tr>
+  </table>
+
+  <div class="rollrow">
+    <button class="btn play" onclick="rollDie(1)">🎲 Roll the die</button>
+    <span class="rollresult" id="roll-day1">Roll to find today's prompt.</span>
+  </div>
+
+  <div class="journal">
+    <div class="jlabel">From an expedition journal — example entry (rolled 5)</div>
+    <p>"The stone hums. Not a sound, exactly — a feeling in the teeth, like the moment before thunder. I pressed my palm flat and the humming climbed my arm and for one breath I heard — I will write it plainly — a choir, very far away, holding one note. Then the wind dropped and it was only stone. The Vael built things that outlasted their silence. Wonder: 1. Supplies: 6. Question I carry: the last expedition heard this too. What did they do next?"</p>
+  </div>
+
+  <div class="writearea"><span class="wlabel">Your entry — Day 1</span></div>
+
+  <div class="sidebox"><span class="wlabel">Sketch — draw today's landmark</span></div>
+
+  <div class="tracker">
+    <span>Supplies (start 6): <span class="ticks" data-track>
+      <span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span>
+    </span></span>
+    <span>Wonder (start 0): <span class="ticks" data-track>
+      <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+    </span></span>
+  </div>
+
+  <div class="carry">
+    <span class="clabel">Question to carry</span>
+    <p>What did the last expedition — the one that never came back — get wrong?</p>
+  </div>
+</div>
+
+<h2>Day 2 — The First Ruin</h2>
+
+<div class="card">
+  <div class="dayband"><span class="dayno">DAY 2</span> · THE FIRST RUIN</div>
+  <p class="scene">At dawn the mist lifts on walls that should not still be standing.</p>
+  <p class="note" style="text-align:center;">Begin today's entry by answering yesterday's Question to carry in one sentence.</p>
+
+  <table class="prompts" id="prompts-day2">
+    <tr><td class="die">1</td><td>A doorway, perfectly kept, in a wall that has fallen on both sides. Someone sweeps the step. Write about who you imagine does it — and whether you knock.</td></tr>
+    <tr><td class="die">2</td><td>The ruin is a granary. The grain inside turned to black glass centuries ago, but the measures are carved on the door: fair, exact, merciful. What do the measures tell you about how the Vael treated strangers? (+1 Wonder)</td></tr>
+    <tr><td class="die">3</td><td>You descend into a cistern. On the wall, at the waterline that no longer exists, a child's handprint in white clay. (−1 Supply, +1 Wonder)</td></tr>
+    <tr><td class="die">4</td><td>A market square, stalls long gone, but the stones are worn where feet stood in lines. You find a RELIC: a bronze token stamped with an open hand. Add it to your Relic List. What was it for?</td></tr>
+    <tr><td class="die">5</td><td>Something has nested in the watchtower — you hear it move above you as you climb. You do not meet it. What evidence of its habits do you find on the steps? (−1 Supply)</td></tr>
+    <tr><td class="die">6</td><td>Rain. You shelter in a roofless hall and copy an inscription by lantern light: it is a list of names, each followed by the same symbol. Copy three names into your journal. You will meet them again.</td></tr>
+  </table>
+
+  <div class="rollrow">
+    <button class="btn play" onclick="rollDie(2)">🎲 Roll the die</button>
+    <span class="rollresult" id="roll-day2">Roll to find today's prompt.</span>
+  </div>
+
+  <div class="journal">
+    <div class="jlabel">From an expedition journal — example entry (rolled 4)</div>
+    <p>"The token is heavy for its size, bronze, an open hand with the fingers slightly cupped — not begging, offering. Every stall in the square has a slot in its counter the token's exact width. I think the Vael did not use money here. I think you paid by being known. Supplies: 6. Wonder: 1. Relic: the Open Hand token. And the question I carried from the milestone answers itself badly: the last expedition got nothing wrong. They simply never came back. There is a difference, and it frightens me more."</p>
+  </div>
+
+  <div class="writearea"><span class="wlabel">Your entry — Day 2</span></div>
+
+  <div class="sidebox">
+    <span class="wlabel">Relic card</span>
+    <div class="lines" style="margin-top:8px;"></div>
+    <p style="margin:8px 0 2px; font-size:14px;">Name: ______________________ &nbsp;·&nbsp; Sketch it in the box below — and write your theory: what was it for?</p>
+    <div class="lines"></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="tracker">
+    <span>Supplies: <span class="ticks" data-track>
+      <span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span>
+    </span></span>
+    <span>Wonder: <span class="ticks" data-track>
+      <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+    </span></span>
+    <span>Relics found: ______</span>
+  </div>
+  <p class="note">Draw today's ruin on the map.</p>
+
+  <div class="carry">
+    <span class="clabel">Question to carry</span>
+    <p>The Vael kept this place with love. So why is it empty?</p>
+  </div>
+</div>
+
+<h2>Day 3 — The Listening Dark</h2>
+
+<div class="card">
+  <div class="dayband"><span class="dayno">DAY 3</span> · THE LISTENING DARK</div>
+  <p class="scene">The expedition's third night. The ruins have stopped feeling empty.</p>
+  <p class="note" style="text-align:center;">Begin today's entry by answering yesterday's Question to carry in one sentence.</p>
+
+  <table class="prompts" id="prompts-day3">
+    <tr><td class="die">1</td><td>You wake to find your journal open to yesterday's page, though you closed it. Nothing is changed — except one word, in your own hand, that you do not remember writing. What is the word? (+1 Wonder)</td></tr>
+    <tr><td class="die">2</td><td>A well in the second square. The rope is new. The bucket comes up full of clear water and one white feather. Do you drink? Write your decision and its price either way. (−1 Supply if you do not drink — you ration your own water instead)</td></tr>
+    <tr><td class="die">3</td><td>You find the expedition that never came back: a camp, three tents, everything orderly, everything left mid-gesture. A RELIC lies on the map table: their cartographer's brass compass, still warm from the sun. Take it or leave it — and write why.</td></tr>
+    <tr><td class="die">4</td><td>All day the ruins are silent in a new way — the held-breath way. You work quickly and speak to no one, though you are alone. What do you finish before dusk, and what do you leave undone? (−1 Supply)</td></tr>
+    <tr><td class="die">5</td><td>At dusk, every doorway in the ruin is lit for the length of one breath — then dark. You count the doors on your map. The number is wrong. (+1 Wonder)</td></tr>
+    <tr><td class="die">6</td><td>You write a letter home you will never send, and bury it under a stone at the ruin's edge. What does it say that your journal does not?</td></tr>
+  </table>
+
+  <div class="rollrow">
+    <button class="btn play" onclick="rollDie(3)">🎲 Roll the die</button>
+    <span class="rollresult" id="roll-day3">Roll to find today's prompt.</span>
+  </div>
+
+  <div class="journal">
+    <div class="jlabel">From an expedition journal — example entry (rolled 1)</div>
+    <p>"The word is 'enough'. My hand, my ink, my slant — I checked it against a dozen pages. 'Enough', written small in the margin beside the granary measures. I have decided to believe I wrote it in my sleep, because the alternative is that the ruin is reading me as fast as I read it. Wonder: 2. Supplies: 6. Relics: the Open Hand token. Tomorrow I go deeper. That is not courage. It is arithmetic: I have come too far to learn nothing."</p>
+  </div>
+
+  <div class="writearea"><span class="wlabel">Your entry — Day 3</span></div>
+
+  <div class="writearea" style="min-height:96px;"><span class="wlabel">Night entry — by lantern light, before sleep</span></div>
+
+  <div class="tracker">
+    <span>Supplies: <span class="ticks" data-track>
+      <span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span>
+    </span></span>
+    <span>Wonder: <span class="ticks" data-track>
+      <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+    </span></span>
+    <span>Relics found: ______</span>
+  </div>
+  <p class="note">Draw today's reach on the map.</p>
+
+  <div class="carry">
+    <span class="clabel">Question to carry</span>
+    <p>If the Vael are not gone — only waiting — what are they waiting for?</p>
+  </div>
+</div>
+
+<h2>The Expedition Map</h2>
+
+<div class="card">
+  <p style="line-height:1.6; margin-top:2px;">One map, drawn by your own hand. Each day, draw the new location you reached and one landmark you found.
+  By Day 3 your map should already disagree with every map in the Archive. Good. That is how you know it is yours.</p>
+  <div class="mapframe">
+    <div class="compass">N ↑</div>
+    <div class="mapgrid" id="mapgrid"></div>
+    <p class="note" style="margin:8px 0 0;">You start at the broken milestone (✕, bottom-left). The white road runs north. Everything else is unwritten — until you write it.</p>
+  </div>
+</div>
+
+<h2>Expedition Report</h2>
+
+<div class="card report">
+  <p style="line-height:1.65; margin-top:2px;">Three days in, your journal already holds things no Archive map admits:
+  the milestone word only you can read, a token paid for by being known, a word in your own hand that you do not remember writing.</p>
+  <p style="line-height:1.65;"><strong>Your totals after Day 3:</strong> Supplies ______ · Wonder ______ · Relics ______</p>
+  <p style="line-height:1.65; font-style:italic;">"On Day 14 you will stand in the Vael's last room. What you wrote on Days 1–13 decides what you find there —
+  and what you choose: the Archive, the Seal, or the Return."</p>
+  <p style="line-height:1.65;">The sample opened three doors it did not close. The names you copied on Day 2 return on Days 9–11.
+  The cartographer's compass has a pair — and finding it changes the ending. And the question under everything —
+  <em>what ended the Vael?</em> — can only be answered across all 14 days.</p>
+  <p><span class="price">The full expedition — €12–15</span></p>
+  <ul>
+    <li><strong>14 days</strong>, each a full journal page with its own prompt table — plus a night entry every night from Day 4.</li>
+    <li><strong>Two maps:</strong> the Surface Ruins (Days 1–7) and the Undercity (Days 8–14), with the Day 7 descent as the turning point.</li>
+    <li><strong>12 Relics</strong> to find. Any three unlock the ending table; two hidden endings wait for specific pairs.</li>
+    <li><strong>The Last Room (Day 14):</strong> six outcomes keyed to your Relics and Wonder, and three ending frames — the Archive, the Seal, the Return — each with a full writing page.</li>
+    <li>Print pack in A4 and US Letter, colour and ink-saver black &amp; white (~34 pages). A finished journal is a keepsake story you wrote yourself.</li>
+  </ul>
+</div>
+
+<h2>Help Us Test the Expedition</h2>
+
+<div class="card">
+  <p style="line-height:1.6; margin-top:2px;">This free sample is a playtest. If you played the three days, three answers help us more than anything:</p>
+  <ol class="feedback">
+    <li>Which prompt stayed with you?</li>
+    <li>Where did you get stuck?</li>
+    <li>Would you pay €12–15 for the full 14 days?</li>
+  </ol>
+  <p class="note">Every answer shapes the full expedition before it launches.</p>
+</div>
+
+<div class="card promise">
+  <strong>An honest note on how this was made:</strong> AI tools help us draft stories, prompts and art —
+  every page is human-checked for logic, fairness and sense before it reaches you.
+</div>
+
+<footer>
+  Family Quest Studio · Solo journaling expeditions &amp; print-and-play family mysteries · Made for kitchen-table explorers everywhere.
+</footer>
+
+</div>
+<script>
+  function rollDie(day) {
+    var table = document.getElementById('prompts-day' + day);
+    var rows = table.getElementsByTagName('tr');
+    for (var i = 0; i < rows.length; i++) rows[i].classList.remove('rolled');
+    var n = Math.floor(Math.random() * 6);
+    rows[n].classList.add('rolled');
+    rows[n].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    document.getElementById('roll-day' + day).textContent = 'You rolled a ' + (n + 1) + ' — your prompt is highlighted above.';
+  }
+  document.querySelectorAll('[data-track] .tick').forEach(function (t) {
+    t.addEventListener('click', function () { t.classList.toggle('on'); });
+  });
+  (function buildMap() {
+    var grid = document.getElementById('mapgrid');
+    for (var i = 0; i < 80; i++) {
+      var cell = document.createElement('div');
+      if (i === 70) cell.className = 'start';
+      grid.appendChild(cell);
+    }
+  })();
+</script>
+</body>
+</html>
