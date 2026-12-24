@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Quest — Case #6: The Circus Ringmaster's Lost Whistle (Print &amp; Play)</title>
+<style>
+  @page { size: A4; margin: 7mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a; margin: 0; background: #fff; }
+  .page { page-break-after: always; page-break-inside: avoid; break-inside: avoid; padding: 1mm 2mm; max-width: 190mm; margin: 0 auto; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  .box, .clue, .note, .receipt, .slip, .photo, .verdict, .herrings { page-break-inside: avoid; break-inside: avoid; }
+  h1, h2, h3 { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  h1 { font-size: 28pt; margin: 3mm 0 2mm; line-height: 1.1; }
+  h2 { font-size: 15pt; margin: 0 0 2mm; }
+  h3 { font-size: 11.5pt; margin: 0 0 1.5mm; }
+  p, li { font-size: 10.3pt; line-height: 1.27; }
+  p { margin: 1mm 0; }
+  ul, ol { margin: 1.2mm 0; padding-left: 6mm; }
+  li { margin-bottom: 0.6mm; }
+  .center { text-align: center; }
+  .series { letter-spacing: 3px; text-transform: uppercase; font-size: 12pt; font-family: 'Trebuchet MS', sans-serif; }
+  .sub { font-style: italic; color: #444; }
+  .box { border: 2px solid #1a1a1a; border-radius: 6px; padding: 2mm 3.5mm; margin: 1.5mm 0; }
+  .promise { border-style: dashed; }
+  .clue { border: 2px solid #1a1a1a; border-radius: 6px; padding: 1.8mm 3.5mm; margin: 1.2mm 0 2mm 0; background: #fff; }
+  .clue .num { font-family: 'Trebuchet MS', sans-serif; font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; color: #666; }
+  table.chart { border-collapse: collapse; width: 100%; margin: 1.5mm 0; }
+  table.chart th, table.chart td { border: 1.5px solid #1a1a1a; padding: 0.7mm 2mm; text-align: center; font-size: 9.5pt; }
+  table.chart td.l, table.chart th.l { text-align: left; }
+  .note { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 10.3pt; line-height: 1.28; border: 1.5px solid #1a1a1a; padding: 2mm 3.5mm; }
+  .receipt, .slip { font-family: 'Courier New', monospace; border: 1.5px dashed #1a1a1a; padding: 2mm 3.5mm; font-size: 9.5pt; line-height: 1.22; margin: 1.5mm 0; }
+  .photo { background: #fff; color: #111; border: 3px solid #111; border-radius: 6px; padding: 2mm 3mm; }
+  .photo .cap { font-family: 'Trebuchet MS', sans-serif; font-size: 9.5pt; line-height: 1.3; }
+  .write-line { border-bottom: 1.5px solid #999; height: 7mm; }
+  table.wl td { border-bottom: 1.5px solid #999; height: 8mm; }
+  table.wl7 td { height: 6mm; }
+  .stars { font-size: 20pt; letter-spacing: 6px; }
+  .flip { transform: rotate(180deg); font-size: 8.3pt; line-height: 1.18; }
+  .flip h2 { font-size: 13pt; margin: 1.8mm 0 1mm 0; }
+  .flip h3 { font-size: 10pt; margin: 1.8mm 0 1mm 0; }
+  .flip p, .flip li { font-size: 8.3pt; line-height: 1.18; margin: 1.2mm 0; }
+  .verdict { font-family: 'Trebuchet MS', sans-serif; font-size: 11pt; text-align: center; border: 2px dashed #1a1a1a; border-radius: 6px; padding: 2mm; margin: 2mm 0; background: #fff; }
+  .herrings { border: 1.5px dashed #b3541e; border-radius: 6px; padding: 2mm 3mm; margin: 2mm 0; }
+  .big-btn { font-family: 'Trebuchet MS', sans-serif; font-size: 11pt; }
+  @media print { body { margin: 0; background: #fff; } .page { max-width: none; } .noprint { display: none; } }
+</style>
+</head>
+<body>
+
+<p class="noprint center" style="color:#fff; padding:10px;">🖨️ <span class="big-btn">Print this file: 8 pages, A4, margins "None", scale 100%. Then cut nothing — just fold, read, and play!</span></p>
+
+<!-- ================= PAGE 1 — COVER ================= -->
+<div class="page center">
+  <div class="series" style="margin-top:8mm;">★ Family Quest ★</div>
+  <svg width="150" height="120" viewBox="0 0 120 96" aria-label="The ringmaster's silver cue whistle with two finger holes and a gold star">
+    <path d="M14 58 L70 58 L70 44 L96 44 C 104 44, 108 50, 108 58 C 108 70, 98 76, 84 76 L30 76 C 20 76, 14 68, 14 58 Z" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+    <circle cx="46" cy="59" r="5" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+    <circle cx="64" cy="59" r="5" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+    <rect x="86" y="62" width="10" height="7" fill="#b8860b" stroke="#1a1a1a" stroke-width="1.5"/>
+    <polygon points="60,8 63.5,17.5 73.5,17.8 65.5,24 68.3,33.7 60,28.2 51.7,33.7 54.5,24 46.5,17.8 56.5,17.5" fill="#b8860b" stroke="#1a1a1a" stroke-width="1.5"/>
+  </svg>
+  <h1>The Circus Ringmaster's<br>Lost Whistle</h1>
+  <p class="sub">Case #6 · A Maplebrook Mystery</p>
+  <div class="box" style="max-width:130mm; margin:6mm auto 0; text-align:left;">
+    <p style="margin:4px 0;">🕵️ <strong>Detectives:</strong> 1–4 players</p>
+    <p style="margin:4px 0;">🎂 <strong>Ages:</strong> 8+ — with a Detective+ layer for older kids (10+) and grown-ups</p>
+    <p style="margin:4px 0;">⏱️ <strong>Time:</strong> 45–60 minutes</p>
+    <p style="margin:4px 0;">✏️ <strong>You need:</strong> this printout, a pencil — and scissors for the badge below</p>
+    <p style="margin:4px 0;">🔎 <strong>The case:</strong> The Maplebrook Circus show starts at 11:00 — and Ringmaster Anton's silver cue whistle has vanished from his torn waistcoat pocket. Thirteen clues. Three suspects, two loose animals. One truth.</p>
+    <p style="margin:4px 0;">🧰 <strong>Grown-up step, before you start:</strong> if your search leads to the prop trunk, a grown-up opens it — big trunks have heavy lids. Detectives point; grown-ups lift.</p>
+  </div>
+  <div class="box promise" style="max-width:130mm; margin:4mm auto 0; text-align:left;">
+    <strong>⭐ Your Detective Promise:</strong> Everyone in this story tells the truth about what they did — but nobody tells you <em>everything</em>. The clues do.
+  </div>
+  <div class="box" style="max-width:130mm; margin:4mm auto 0; text-align:left;">
+    <h3 style="margin-top:0; text-align:center;">✂️ Print &amp; Cut: The Star Detective Badge</h3>
+    <p style="text-align:center; margin:1mm 0;">
+      <svg width="200" height="200" viewBox="0 0 100 100" aria-label="The Star Detective badge: a round badge with a gold star, tiny hidden-message letters around its edge">
+        <defs><path id="badgering" d="M50 6 A 44 44 0 1 1 49.9 6"/></defs>
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="50" cy="50" r="37" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <text font-size="5.2" letter-spacing="1.6" font-family="Trebuchet MS" fill="#1a1a1a"><textPath href="#badgering">EVERY CLUE COUNTS · EVERY CLUE COUNTS ·</textPath></text>
+        <polygon points="50,26 55.2,40.6 70.6,41 58.4,50.4 62.7,65.3 50,57 37.3,65.3 41.6,50.4 29.4,41 44.8,40.6" fill="#b8860b" stroke="#1a1a1a" stroke-width="1.4"/>
+        <text x="50" y="84" text-anchor="middle" font-size="8" font-family="Trebuchet MS" font-weight="bold">STAR DETECTIVE</text>
+      </svg>
+    </p>
+    <p>Cut out the badge — tonight's chief detective wears it! <strong>Easy hands (ages 6–7):</strong> cut only the big badge, along the thick dashed line, and tape it on — no hole needed. <strong>Grown-up step:</strong> a grown-up pokes the small star hole for the string — or skip it and use tape. The badge is a prop, never a clue. ⭐ Sharp eyes: tiny letters run around the badge's edge — a <strong>hidden message</strong>, just for you.</p>
+  </div>
+  <p style="margin-top:8mm; font-size:13px; color:#555;">Family Quest · Case #6 of 12 · Print &amp; Play Edition</p>
+</div>
+
+<!-- ================= PAGE 2 — HOW TO PLAY + STORY + CLUES 1–2 ================= -->
+<div class="page">
+  <h2>📖 How to Play</h2>
+  <ol>
+    <li><strong>Read the story</strong> below together. A mystery has happened at the Maplebrook Circus!</li>
+    <li><strong>Open the clues one at a time</strong>, in order (pages 2–6). Talk about each clue: <em>What does it tell us? What does it NOT tell us?</em></li>
+    <li><strong>Build your timeline</strong> on page 7 as you go. Real detectives write things down!</li>
+    <li><strong>Fill in the Detective Report</strong> (page 7): WHO did it, WHERE the whistle is, and WHY.</li>
+    <li><strong>Only then</strong> turn to page 8 — the solution is printed upside down, so nobody can peek by accident. Turn the page around and check your answers!</li>
+  </ol>
+  <h2>🎪 The Story</h2>
+  <p>The <strong>Maplebrook Circus</strong> opens its gates at 08:30, and the big show starts at <strong>11:00</strong>! Every act knows its entrance by one sound: the two short blasts of Ringmaster Anton's <strong>silver cue whistle</strong>, which he keeps in his waistcoat pocket — the same pocket where he carries dog treats for Biscuit.</p>
+  <p>At <strong>09:10</strong> Anton blew the whistle for the dog act, clear and loud. But at <strong>10:15</strong>, when he reached for it to call the full-cast finale rehearsal… the pocket was <strong>EMPTY</strong>, and its seam was torn. The whistle was gone!</p>
+  <p>After the whistle was last heard, the people near the ring were <strong>Lulu the Clown</strong>, <strong>Peter the Juggler</strong> and <strong>Mimi the Dog Trainer</strong> — and <strong>two circus animals were loose</strong> that morning. Detectives don't guess — they check <strong>clues</strong>, all thirteen of them. Find the whistle before the show!</p>
+
+  <div class="clue">
+    <div class="num">Clue 1 of 13</div>
+    <h3>🎪 Show Morning Poster</h3>
+    <p><strong>The poster on the circus gate — show morning:</strong></p>
+    <table class="chart">
+      <tr><td><strong>08:30</strong></td><td class="l">Circus gates open — morning rehearsal begins in the ring</td></tr>
+      <tr><td><strong>09:00</strong></td><td class="l">Morning rehearsal in the ring</td></tr>
+      <tr><td><strong>10:45</strong></td><td class="l">Doors for the show</td></tr>
+      <tr><td><strong>11:00</strong></td><td class="l">THE SHOW</td></tr>
+    </table>
+    <p>⭐ <strong>Our treasure:</strong> Ringmaster Anton's <strong>silver cue whistle</strong> — every act knows its entrance by its two short blasts. He keeps it in his <strong>waistcoat pocket</strong>, the same pocket where he carries <strong>dog treats for Biscuit</strong>.</p>
+    <p><strong>Detectives' note:</strong> after the whistle was last heard at 09:10, the people near the ring were Lulu the Clown, Peter the Juggler and Mimi the Dog Trainer — and two circus animals were loose that morning.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 2 of 13</div>
+    <h3>📋 Rehearsal Running Order</h3>
+    <p><strong>The official running order, kept by the stage manager — every act, every cue:</strong></p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">In the ring</th></tr>
+      <tr><td>09:00</td><td class="l">Tumblers</td></tr>
+      <tr><td>09:05</td><td class="l">Lulu's clown act (in the ring)</td></tr>
+      <tr><td><strong>09:10</strong></td><td class="l"><strong>Whistle cue — the dog act</strong></td></tr>
+      <tr><td>09:15</td><td class="l">Mimi's dog act</td></tr>
+      <tr><td>09:25</td><td class="l">Peter's juggling act (in the ring)</td></tr>
+      <tr><td>09:35</td><td class="l">Full-cast parade practice</td></tr>
+      <tr><td>10:15</td><td class="l">Finale rehearsal — <strong>whistle cue</strong></td></tr>
+    </table>
+    <p>Signed by the stage manager. Nobody left the ring area between 09:00 and 09:40 except the dog act, whose stage is the whole ring. After 09:40 the full cast stayed for the costume check — the sign-out sheet pinned under this order is blank until the 10:15 finale call.</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 3 — CLUES 3–5 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 3 of 13</div>
+    <h3>📸 Photo 1: Rehearsal, 09:20</h3>
+    <div class="photo">
+      <p class="cap">📸 A rehearsal photo, timestamped <strong>09:20</strong>. Look at everyone in it — and look very carefully at the edge of the frame.</p>
+      <svg width="100%" height="100" viewBox="0 0 640 218" aria-label="Rehearsal photo: Lulu mid-somersault in the ring, Peter juggling at the centre, Gus at the strongman platform with a small silver object at his mouth">
+        <line x1="0" y1="168" x2="640" y2="168" stroke="#111" stroke-width="2"/>
+        <ellipse cx="290" cy="156" rx="230" ry="16" fill="none" stroke="#111" stroke-width="2"/>
+        <path d="M110 138 A 36 36 0 0 1 182 138" fill="none" stroke="#111" stroke-width="2.5"/>
+        <circle cx="146" cy="92" r="9" fill="#111"/>
+        <path d="M146 101 L134 122 M146 101 L160 118 M134 122 L118 132 M160 118 L176 128" stroke="#111" stroke-width="2.5" fill="none"/>
+        <text x="60" y="192" font-size="12" font-family="Trebuchet MS">LULU — MID-SOMERSAULT</text>
+        <circle cx="330" cy="96" r="9" fill="#111"/>
+        <path d="M330 105 L330 146 M330 116 L310 130 M330 116 L350 130 M330 146 L320 166 M330 146 L340 166" stroke="#111" stroke-width="2.5" fill="none"/>
+        <circle cx="306" cy="70" r="6" fill="none" stroke="#111" stroke-width="2"/><circle cx="330" cy="56" r="6" fill="none" stroke="#111" stroke-width="2"/><circle cx="354" cy="70" r="6" fill="none" stroke="#111" stroke-width="2"/>
+        <text x="262" y="192" font-size="12" font-family="Trebuchet MS">PETER — JUGGLING AT THE CENTRE</text>
+        <rect x="492" y="146" width="110" height="10" fill="#111"/>
+        <circle cx="548" cy="72" r="10" fill="#111"/>
+        <path d="M548 82 L548 128 M548 92 L526 106 M548 92 L566 84 M548 128 L538 146 M548 128 L558 146" stroke="#111" stroke-width="3" fill="none"/>
+        <path d="M566 84 q12 -7 16 2" stroke="#888" stroke-width="3.5" fill="none"/>
+        <text x="490" y="210" text-anchor="middle" font-size="12" font-family="Trebuchet MS">GUS — SILVER OBJECT AT HIS MOUTH</text>
+        <text x="404" y="34" font-size="12" font-family="Trebuchet MS" font-weight="bold">ITS TIP LOOKS BENT?</text>
+      </svg>
+      <p class="cap">Lulu is <strong>mid-somersault in the ring</strong>; Peter is <strong>juggling at the ring's centre</strong>; and at the edge of the frame, by the strongman platform, <strong>Gus holds a small silver object to his mouth</strong>. Its tip looks bent — but the photo is small and far away.</p>
+    </div>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 4 of 13</div>
+    <h3>📸 Photo 2: Last Sunday's Nap</h3>
+    <div class="photo">
+      <p class="cap">📸 From the circus album — a photo from <strong>last Sunday</strong>. Read the caption twice, detectives.</p>
+      <svg width="100%" height="92" viewBox="0 0 640 190" aria-label="Photo: Biscuit asleep inside the open prop trunk, on the folded star-spangled curtain">
+        <line x1="0" y1="158" x2="640" y2="158" stroke="#111" stroke-width="2"/>
+        <path d="M180 84 L180 38 A 140 38 0 0 1 460 38 L460 84" fill="none" stroke="#111" stroke-width="2.5"/>
+        <rect x="180" y="84" width="280" height="66" fill="none" stroke="#111" stroke-width="3"/>
+        <rect x="194" y="112" width="252" height="28" fill="none" stroke="#b8860b" stroke-width="2.2"/>
+        <polygon points="230,118 232,123 237.2,123.2 233,126.4 234.4,131.4 230,128.6 225.6,131.4 227,126.4 222.8,123.2 228,123" fill="#b8860b"/>
+        <polygon points="320,118 322,123 327.2,123.2 323,126.4 324.4,131.4 320,128.6 315.6,131.4 317,126.4 312.8,123.2 318,123" fill="#b8860b"/>
+        <polygon points="410,118 412,123 417.2,123.2 413,126.4 414.4,131.4 410,128.6 405.6,131.4 407,126.4 402.8,123.2 408,123" fill="#b8860b"/>
+        <ellipse cx="320" cy="106" rx="54" ry="16" fill="#111"/>
+        <circle cx="376" cy="100" r="14" fill="#111"/>
+        <path d="M383 90 q12 2 10 13 q-8 -2 -10 -13" fill="#8a6d3b"/>
+        <text x="404" y="76" font-size="14" font-family="Comic Sans MS, Segoe Print, cursive">Z z z</text>
+        <text x="176" y="182" font-size="12" font-family="Trebuchet MS">BISCUIT — ASLEEP IN THE PROP TRUNK, ON THE FOLDED CURTAIN</text>
+      </svg>
+      <p class="cap">Biscuit is asleep <strong>inside the open prop trunk</strong>, on top of the <strong>folded star-spangled curtain</strong>. The album caption says: <em>"Biscuit's favourite place in the whole circus. If something is missing, look where Biscuit naps!"</em></p>
+      <p class="cap">📸 <strong>One more photo in this clue — this morning, 10:05.</strong> The stage manager photographed Biscuit napping in the trunk again, in exactly the same place. But look at the zoomed detail from that photo, below: under the curtain's <strong>front fold</strong>, a <strong>flat silver corner with a round pea window</strong> peeks out. Nobody noticed at the time — everyone was looking at the dog.</p>
+      <svg width="100%" height="46" viewBox="0 0 640 100" aria-label="Zoom detail from the 10:05 photo: a flat silver corner with a round pea window peeking out from under the curtain's front fold">
+        <rect x="30" y="18" width="580" height="34" fill="none" stroke="#b8860b" stroke-width="2.2"/>
+        <polygon points="110,26 112,31 117.2,31.2 113,34.4 114.4,39.4 110,36.6 105.6,39.4 107,34.4 102.8,31.2 108,31" fill="#b8860b"/>
+        <polygon points="280,26 282,31 287.2,31.2 283,34.4 284.4,39.4 280,36.6 275.6,39.4 277,34.4 272.8,31.2 278,31" fill="#b8860b"/>
+        <path d="M30 52 L610 52" stroke="#b8860b" stroke-width="2.6"/>
+        <path d="M430 52 L498 52 L491 74 L437 74 Z" fill="#c0c0c0" stroke="#111" stroke-width="1.8"/>
+        <circle cx="464" cy="63" r="5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+        <text x="30" y="94" font-size="12" font-family="Trebuchet MS">ZOOM — THIS MORNING, 10:05: A FLAT SILVER CORNER WITH A ROUND PEA WINDOW, UNDER THE FRONT FOLD</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 5 of 13</div>
+    <h3>🗣️ Ringmaster Anton's Statement Card</h3>
+    <p><strong>Ringmaster Anton, asked about his whistle:</strong></p>
+    <div class="note">
+      <p style="margin:0;">"I blew the whistle at <strong>09:10</strong> for Mimi's dogs, two blasts, same as always. Mimi's own whistle cracked yesterday — I saw it myself at breakfast, lying in her mending tin, so I told her I would blow today's cues myself. I keep it in my waistcoat pocket with Biscuit's treats — he follows me like a shadow when I have them. At <strong>10:15</strong> the pocket was empty and the seam was torn — look, here, at the bottom corner. I never went near the prop tent this morning."</p>
+    </div>
+    <p>Every word of that is true. But read it the detective way: what did he <em>not</em> say? (For one thing — did he ever say he checked the pocket in between?)</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 4 — CLUES 6–8 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 6 of 13</div>
+    <h3>📸 The Waistcoat, Photographed</h3>
+    <div class="photo">
+      <p class="cap">📸 Anton's waistcoat, photographed on its hook — with a detective's chart of the pocket. Study the seam.</p>
+      <svg width="100%" height="110" viewBox="0 0 640 190" aria-label="The waistcoat on its hook: the pocket's bottom seam split open, three treat crumbs caught in the tear">
+        <line x1="320" y1="8" x2="320" y2="26" stroke="#111" stroke-width="2.5"/>
+        <path d="M256 38 L294 24 L320 48 L346 24 L384 38 L374 168 L266 168 Z" fill="none" stroke="#111" stroke-width="2.5"/>
+        <line x1="320" y1="48" x2="320" y2="168" stroke="#111" stroke-width="1.8"/>
+        <circle cx="309" cy="76" r="3.5" fill="#111"/><circle cx="309" cy="106" r="3.5" fill="#111"/><circle cx="309" cy="136" r="3.5" fill="#111"/>
+        <rect x="330" y="98" width="58" height="44" fill="none" stroke="#b8860b" stroke-width="2.5"/>
+        <path d="M330 142 l9 -5 l9 6 l9 -5 l9 6 l9 -5 l9 5 l4 -1" stroke="#b3001b" stroke-width="2.5" fill="none"/>
+        <circle cx="342" cy="139" r="3" fill="#b8860b"/><circle cx="358" cy="141" r="3" fill="#b8860b"/><circle cx="374" cy="139" r="3" fill="#b8860b"/>
+        <text x="402" y="96" font-size="12" font-family="Trebuchet MS" font-weight="bold">THE POCKET — SEAM SPLIT OPEN</text>
+        <text x="402" y="114" font-size="12" font-family="Trebuchet MS">THREE TREAT CRUMBS IN THE TEAR</text>
+        <text x="120" y="186" font-size="12" font-family="Trebuchet MS">THE WAISTCOAT ON ITS HOOK</text>
+      </svg>
+      <p class="cap">The pocket's <strong>bottom seam is split open</strong>, and <strong>three treat crumbs are caught in the tear</strong>. A whistle <em>on its cord</em> is far too big to slip through the tear — but a whistle <em>without</em> its cord could slide out when he bent down.</p>
+    </div>
+    <div class="slip">
+      <strong>Note under the photo:</strong> "The whistle's cord broke last week. Anton has been carrying it loose ever since."
+    </div>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 7 of 13</div>
+    <h3>🍪 The Crumb Trail (Nell's Report)</h3>
+    <p><strong>Nell, age 8, the popcorn seller's daughter, reported what she saw:</strong></p>
+    <div class="note">
+      <p style="margin:0;">"At biscuit-o'clock [<strong>09:35</strong>] I saw crumbs on the ground in a line, from the ring's edge to the prop tent door. Little ones, like the ringmaster's dog biscuits. Nobody swept them. I counted <strong>14</strong>."</p>
+    </div>
+    <p>Her sketch shows the trail <strong>passing the prop table</strong> and <strong>ending at the prop tent door</strong>: ring's edge → a dotted line of little crumbs → past the prop table → the prop tent door.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 8 of 13</div>
+    <h3>📸 Photo 3: The Strongman Platform, 09:22</h3>
+    <div class="photo">
+      <p class="cap">📸 The <strong>paired photo</strong> to Clue 3 — taken two minutes later, at <strong>09:22</strong>, from the other side. Lay it beside Photo 1 in your mind, detectives.</p>
+      <svg width="100%" height="110" viewBox="0 0 640 190" aria-label="Photo: Gus bending a silver spoon for two laughing children; the chalked prop list on the board behind him">
+        <line x1="0" y1="160" x2="640" y2="160" stroke="#111" stroke-width="2"/>
+        <rect x="52" y="26" width="200" height="104" fill="none" stroke="#111" stroke-width="2.5"/>
+        <text x="66" y="50" font-size="12" font-family="Courier New" font-weight="bold">STRONGMAN PROPS:</text>
+        <text x="66" y="72" font-size="12" font-family="Courier New">SPOONS FOR BENDING — 6</text>
+        <text x="66" y="94" font-size="12" font-family="Courier New">KETTLEBELL</text>
+        <text x="66" y="116" font-size="12" font-family="Courier New">CHAIN</text>
+        <circle cx="420" cy="48" r="11" fill="#111"/>
+        <path d="M420 59 L420 118 M420 70 L392 88 M420 70 L452 88 M420 118 L406 156 M420 118 L434 156" stroke="#111" stroke-width="3" fill="none"/>
+        <path d="M392 88 q28 17 60 0" stroke="#888" stroke-width="4" fill="none"/>
+        <path d="M420 99 q4 9 -3 14" stroke="#888" stroke-width="3.5" fill="none"/>
+        <circle cx="522" cy="100" r="8" fill="#111"/>
+        <path d="M522 108 L522 138 M522 138 L514 158 M522 138 L530 158" stroke="#111" stroke-width="2.5" fill="none"/>
+        <circle cx="560" cy="106" r="8" fill="#111"/>
+        <path d="M560 114 L560 140 M560 140 L552 158 M560 140 L568 158" stroke="#111" stroke-width="2.5" fill="none"/>
+        <text x="330" y="184" font-size="12" font-family="Trebuchet MS" font-weight="bold">GUS BENDS A SPOON — ITS BENT TIP IS PLAIN</text>
+      </svg>
+      <p class="cap">This is the <strong>very same silver object</strong> you saw at his mouth in Clue 3 — two minutes later, from the other side, you can see all of it: Gus is <strong>bending a silver spoon with his hands</strong> for two laughing children — the spoon's <strong>bent tip is plain</strong>. On the platform board behind him, the strongman prop list is chalked: <em>"Spoons for bending — 6. Kettlebell. Chain."</em> <strong>Now re-read Clue 3:</strong> what <em>exactly</em> was at Gus's mouth at 09:20?</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 5 — CLUES 9–11 ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 9 of 13</div>
+    <h3>🐾 Paw Prints in the Sawdust</h3>
+    <div class="photo">
+      <p class="cap">📸 A photograph of the sawdust, with a ruler laid beside the prints so detectives can measure them.</p>
+      <svg width="100%" height="104" viewBox="0 0 640 180" aria-label="Paw prints in the sawdust: round prints with four toe pads and claw marks, each 6 cm across">
+        <g fill="#111">
+          <g transform="translate(90,58) scale(0.85)"><ellipse cx="0" cy="10" rx="17" ry="13"/><ellipse cx="-19" cy="-8" rx="6" ry="9"/><ellipse cx="-7" cy="-14" rx="6" ry="9"/><ellipse cx="7" cy="-14" rx="6" ry="9"/><ellipse cx="19" cy="-8" rx="6" ry="9"/><path d="M-19 -19 l-2 -6 M-7 -25 l0 -7 M7 -25 l2 -6 M19 -19 l4 -5" stroke="#111" stroke-width="2.5" fill="none"/></g>
+          <g transform="translate(205,100) scale(0.85)"><ellipse cx="0" cy="10" rx="17" ry="13"/><ellipse cx="-19" cy="-8" rx="6" ry="9"/><ellipse cx="-7" cy="-14" rx="6" ry="9"/><ellipse cx="7" cy="-14" rx="6" ry="9"/><ellipse cx="19" cy="-8" rx="6" ry="9"/><path d="M-19 -19 l-2 -6 M-7 -25 l0 -7 M7 -25 l2 -6 M19 -19 l4 -5" stroke="#111" stroke-width="2.5" fill="none"/></g>
+          <g transform="translate(320,58) scale(0.85)"><ellipse cx="0" cy="10" rx="17" ry="13"/><ellipse cx="-19" cy="-8" rx="6" ry="9"/><ellipse cx="-7" cy="-14" rx="6" ry="9"/><ellipse cx="7" cy="-14" rx="6" ry="9"/><ellipse cx="19" cy="-8" rx="6" ry="9"/><path d="M-19 -19 l-2 -6 M-7 -25 l0 -7 M7 -25 l2 -6 M19 -19 l4 -5" stroke="#111" stroke-width="2.5" fill="none"/></g>
+          <g transform="translate(435,100) scale(0.85)"><ellipse cx="0" cy="10" rx="17" ry="13"/><ellipse cx="-19" cy="-8" rx="6" ry="9"/><ellipse cx="-7" cy="-14" rx="6" ry="9"/><ellipse cx="7" cy="-14" rx="6" ry="9"/><ellipse cx="19" cy="-8" rx="6" ry="9"/><path d="M-19 -19 l-2 -6 M-7 -25 l0 -7 M7 -25 l2 -6 M19 -19 l4 -5" stroke="#111" stroke-width="2.5" fill="none"/></g>
+          <g transform="translate(550,58) scale(0.85)"><ellipse cx="0" cy="10" rx="17" ry="13"/><ellipse cx="-19" cy="-8" rx="6" ry="9"/><ellipse cx="-7" cy="-14" rx="6" ry="9"/><ellipse cx="7" cy="-14" rx="6" ry="9"/><ellipse cx="19" cy="-8" rx="6" ry="9"/><path d="M-19 -19 l-2 -6 M-7 -25 l0 -7 M7 -25 l2 -6 M19 -19 l4 -5" stroke="#111" stroke-width="2.5" fill="none"/></g>
+        </g>
+        <rect x="60" y="140" width="280" height="16" fill="none" stroke="#111" stroke-width="2"/>
+        <g stroke="#111" stroke-width="2"><line x1="60" y1="140" x2="60" y2="149"/><line x1="107" y1="140" x2="107" y2="149"/><line x1="154" y1="140" x2="154" y2="149"/><line x1="201" y1="140" x2="201" y2="149"/><line x1="248" y1="140" x2="248" y2="149"/><line x1="295" y1="140" x2="295" y2="149"/><line x1="340" y1="140" x2="340" y2="149"/></g>
+        <text x="60" y="174" font-size="12" font-family="Trebuchet MS">THE RULER: EACH PRINT IS 6 CM ACROSS</text>
+        <text x="380" y="174" font-size="12" font-family="Trebuchet MS">RING'S EDGE → PROP TENT</text>
+      </svg>
+      <p class="cap">A line of <strong>muddy paw prints</strong> crosses the sawdust from the ring's edge to the prop tent, <strong>beside the crumb trail</strong>. The prints are <strong>round, with four toe pads and claw marks</strong> — a medium dog's. A ruler in the photo shows each print is <strong>6 cm across</strong>.</p>
+    </div>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 10 of 13</div>
+    <h3>🗣️ Mimi's Statement Card &amp; the Dog Act Card</h3>
+    <p><strong>Mimi the Dog Trainer, asked about her morning:</strong></p>
+    <div class="note">
+      <p style="margin:0;">"My whistle cracked yesterday — it is in the <strong>mending tin</strong>, the ringmaster saw it there himself at breakfast. For today's rehearsal Anton blew his own whistle for us. Biscuit does his 'find the glove' trick <strong>off the lead, all around the prop table</strong> — that is the trick. He was back on the lead at 09:35 when I called him… no — wait. He came back at <strong>09:40</strong>, and his mouth was dusty, like sawdust. I thought he had been rolling."</p>
+    </div>
+    <p>Mimi corrects herself in the open — detectives can trust a witness who fixes her own mistake out loud. Her statement is true throughout.</p>
+    <div class="slip">
+      <strong>THE DOG ACT CARD</strong> (the act's own running card):<br>
+      Trick order: hoop jump · glove search · basket carry · bow.<br>
+      <strong>Lead OFF 09:15 — lead ON 09:40 (late!)</strong><br>
+      <em>And remember, from Clue 6: the whistle's cord broke last week — Anton has been carrying the whistle loose ever since.</em>
+    </div>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 11 of 13</div>
+    <h3>📏 Paw &amp; Shape Chart (Detective+)</h3>
+    <p><strong>A detective's chart — paw prints and silhouettes at real size. This is the Detective+ layer: the main case can be solved without it, but with it, both animal trails can be <em>proven</em>, not just guessed.</strong></p>
+    <table class="chart">
+      <tr><th class="l">Print</th><th>Width</th><th class="l">Shape</th><th>Claw marks?</th></tr>
+      <tr><td class="l"><strong>Biscuit</strong></td><td>6 cm</td><td class="l">Round</td><td>Yes — claw marks</td></tr>
+      <tr><td class="l"><strong>Pickles</strong></td><td>3 cm</td><td class="l">Narrow</td><td>No — his claws are clipped for the stage</td></tr>
+    </table>
+    <table class="chart">
+      <tr><th class="l">Silhouette</th><th class="l">What you see</th></tr>
+      <tr><td class="l"><strong>The silver cue whistle</strong></td><td class="l">Flat, with two round finger holes and a pea window</td></tr>
+      <tr><td class="l"><strong>A circus feeding spoon</strong></td><td class="l">A long handle and an oval bowl — no holes, no window</td></tr>
+    </table>
+    <p><strong>🔬 Detective+ instruction:</strong> hold the Clue 9 photo print and the Clue 12 drawing shape beside this chart and compare — or use the Spotter Cards on page 6 and compare side by side.</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 6 — CLUES 12–13 + SPOTTER CARDS ================= -->
+<div class="page">
+  <div class="clue">
+    <div class="num">Clue 12 of 13</div>
+    <h3>🖍️ Pippa's Drawing, 09:50</h3>
+    <p><strong>Pippa, age 7, drew the caravan yard this morning:</strong></p>
+    <div class="photo" style="border-width:2px;">
+      <svg width="100%" height="96" viewBox="0 0 600 150" aria-label="Pippa's drawing: Gus's caravan, and little Pickles trotting with a long silver thing in his mouth, heading for his basket">
+        <rect x="52" y="34" width="150" height="72" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+        <path d="M44 34 A 80 30 0 0 1 210 34" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+        <rect x="106" y="62" width="36" height="44" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+        <circle cx="84" cy="116" r="11" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+        <circle cx="172" cy="116" r="11" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+        <text x="58" y="142" font-size="11" font-family="Comic Sans MS, Segoe Print, cursive">Gus caravan</text>
+        <ellipse cx="336" cy="92" rx="30" ry="14" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+        <circle cx="370" cy="82" r="10" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+        <path d="M338 104 L332 122 M358 104 L362 122" stroke="#1a1a1a" stroke-width="2.2"/>
+        <line x1="378" y1="86" x2="416" y2="80" stroke="#888" stroke-width="3.5"/>
+        <ellipse cx="426" cy="79" rx="10" ry="6" fill="none" stroke="#888" stroke-width="2.5"/>
+        <text x="292" y="142" font-size="11" font-family="Comic Sans MS, Segoe Print, cursive">Pickles with the long silver thing</text>
+        <path d="M486 88 L536 88 L528 120 L494 120 Z" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+        <text x="482" y="142" font-size="11" font-family="Comic Sans MS, Segoe Print, cursive">his basket</text>
+      </svg>
+      <p class="note" style="margin:1mm 0;">"Pickles carrys his spoon to his basket like always."</p>
+    </div>
+    <p>Pippa drew the caravan yard: Gus's caravan, and in front of it little <strong>Pickles trotting with a long silver thing in his mouth</strong>, heading for <strong>his basket</strong>. The drawing is timestamped <strong>09:50</strong>. Pippa draws what she sees — but <em>what exactly</em> is Pickles carrying? Clue 11's chart knows.</p>
+  </div>
+
+  <div class="clue">
+    <div class="num">Clue 13 of 13</div>
+    <h3>🗺️ The Prop Trunk Inventory &amp; Circus Map</h3>
+    <div class="receipt">
+      PROP TRUNK — INVENTORY (counted Monday)<br>
+      --------------------------------<br>
+      · Juggling clubs · Ribbon sticks<br>
+      · The folded star-spangled curtain (bottom of the trunk)<br>
+      · A spare hoop<br>
+      --------------------------------<br>
+      <em>Nothing silver is stored in this trunk.</em>
+    </div>
+    <svg width="100%" height="140" viewBox="0 0 640 210" aria-label="Circus map: the ring, the prop table at the ring's edge, the prop tent with the trunk against its back wall, the strongman platform and the caravans">
+      <rect x="6" y="6" width="628" height="198" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+      <circle cx="150" cy="66" r="38" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+      <text x="122" y="62" font-size="11" font-family="Trebuchet MS" font-weight="bold">THE RING</text>
+      <text x="116" y="78" font-size="9" font-family="Trebuchet MS">(sawdust floor)</text>
+      <rect x="212" y="52" width="56" height="20" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="196" y="88" font-size="10" font-family="Trebuchet MS">PROP TABLE — RING'S EDGE</text>
+      <path d="M420 96 L496 22 L572 96 Z" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+      <text x="460" y="112" font-size="10" font-family="Trebuchet MS">PROP TENT</text>
+      <rect x="440" y="66" width="112" height="20" fill="none" stroke="#b3001b" stroke-width="2.2"/>
+      <text x="404" y="58" font-size="10" font-family="Trebuchet MS" font-weight="bold" fill="#b3001b">PROP TRUNK — AGAINST THE BACK WALL</text>
+      <rect x="36" y="140" width="130" height="16" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="30" y="172" font-size="10" font-family="Trebuchet MS">STRONGMAN PLATFORM</text>
+      <rect x="300" y="140" width="84" height="36" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M296 140 A 46 18 0 0 1 388 140" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <circle cx="318" cy="182" r="7" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+      <circle cx="366" cy="182" r="7" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+      <rect x="452" y="140" width="84" height="36" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M448 140 A 46 18 0 0 1 540 140" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <circle cx="470" cy="182" r="7" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+      <circle cx="518" cy="182" r="7" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+      <text x="368" y="200" font-size="10" font-family="Trebuchet MS">THE CARAVANS</text>
+      <path d="M196 84 C 280 110, 350 104, 430 88" fill="none" stroke="#8a6508" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <text x="252" y="126" font-size="10" font-family="Trebuchet MS" fill="#8a6508">· · · crumb &amp; paw trail · · ·</text>
+    </svg>
+    <p>Read the map like a detective: <strong>the prop trunk stands against the back wall of the prop tent. The folded star-spangled curtain lies flat at the bottom of the trunk, and the narrow space under the curtain's front fold is where Biscuit hides his treasures.</strong></p>
+  </div>
+
+  <div class="box">
+    <h3 style="margin-top:0;">✂️ The Paw &amp; Shape Spotter Cards (Detective+ activity)</h3>
+    <p>Cut out the two big cards along the thick dashed lines and hold them beside Clue 11's chart and the Clue 9 photo — compare the sizes, shapes and claw marks with your eyes. The cards are picture cards for comparing side by side, not templates to lay on top. <strong>Easy hands (ages 6–7):</strong> the cards are oversized and pre-cut along the dashed lines — comparing is all you do; a grown-up handles the scissors if you use them (<strong>Grown-up step</strong>, marked here at the start). No clue depends on this activity — the paper trail alone solves the case.</p>
+    <svg width="100%" height="86" viewBox="0 0 600 110" aria-label="Two oversized spotter cards for side-by-side comparison: a big round paw print with claw marks, and a small narrow paw print without claw marks">
+      <rect x="30" y="8" width="250" height="94" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="7 5"/>
+      <g transform="translate(110,52) scale(1.15)" fill="#1a1a1a"><ellipse cx="0" cy="10" rx="17" ry="13"/><ellipse cx="-19" cy="-8" rx="6" ry="9"/><ellipse cx="-7" cy="-14" rx="6" ry="9"/><ellipse cx="7" cy="-14" rx="6" ry="9"/><ellipse cx="19" cy="-8" rx="6" ry="9"/><path d="M-19 -19 l-2 -6 M-7 -25 l0 -7 M7 -25 l2 -6 M19 -19 l4 -5" stroke="#1a1a1a" stroke-width="2.5" fill="none"/></g>
+      <text x="180" y="42" font-size="12" font-family="Trebuchet MS" font-weight="bold">BIG PRINT CARD</text>
+      <text x="180" y="60" font-size="11" font-family="Trebuchet MS">6 cm · round · claw marks</text>
+      <text x="180" y="76" font-size="11" font-family="Trebuchet MS">Whose print is it?</text>
+      <rect x="320" y="8" width="250" height="94" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="7 5"/>
+      <g transform="translate(392,56) scale(0.6)" fill="#1a1a1a"><ellipse cx="0" cy="10" rx="17" ry="13"/><ellipse cx="-19" cy="-8" rx="6" ry="9"/><ellipse cx="-7" cy="-14" rx="6" ry="9"/><ellipse cx="7" cy="-14" rx="6" ry="9"/><ellipse cx="19" cy="-8" rx="6" ry="9"/></g>
+      <text x="452" y="42" font-size="12" font-family="Trebuchet MS" font-weight="bold">SMALL PRINT CARD</text>
+      <text x="452" y="60" font-size="11" font-family="Trebuchet MS">3 cm · narrow · no claws</text>
+      <text x="452" y="76" font-size="11" font-family="Trebuchet MS">Whose print is it?</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ================= PAGE 7 — TIMELINE + DETECTIVE+ + REPORT ================= -->
+<div class="page">
+  <h2>🕐 Detective's Timeline</h2>
+  <p>Fill in each row — <em>what happened, who was there, and which clue says so</em>. Stuck? Look for the clue you haven't used yet!</p>
+  <table class="chart wl wl7">
+    <tr><th>Time</th><th class="l">What happened?</th><th class="l">Who was there?</th><th class="l">Clue №</th></tr>
+    <tr><td><strong>08:30</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>09:00</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>09:10</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>09:15</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>09:20</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>09:35</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>09:40</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>09:50</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>10:05</strong></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>10:15</strong></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="box" style="padding:1.5mm 3mm;">
+    <h3 style="margin:0 0 1mm;">🔬 Detective+ Challenge <span style="font-size:9.5pt;">(older kids, 10+, and grown-ups — optional!)</span></h3>
+    <ol style="margin:0;">
+      <li>Using the Paw &amp; Shape Chart (Clue 11), prove the trail prints in Clue 9 are <strong>not</strong> Pickles's — with <strong>two</strong> separate facts from the chart.</li>
+      <li>Lay Clue 3 beside Clue 8 and prove what Gus really held at 09:20. Then find the <strong>seed</strong> that was already visible in Clue 3 — the detail that makes the twist fair.</li>
+      <li>Prove Mimi did not need a whistle, using two documents that are <strong>not</strong> her own statement card.</li>
+    </ol>
+    <p style="margin:0;">The Detective+ answers are at the end of the solution, on page 8. No peeking!</p>
+  </div>
+
+  <h2 style="margin-top:4mm;">🕵️ Detective Report</h2>
+  <p>Detective team name:</p>
+  <div class="write-line"></div>
+  <p><strong>1) WHO took the silver cue whistle from the ring?</strong> (circle one)</p>
+  <p style="font-size:15px; line-height:1.3;">Lulu, the clown who somersaulted in the ring · Biscuit, the dog who follows the ringmaster · Mimi, the dog trainer who leads the dog act · Peter, the juggler who performed at the centre · Gus, the strongman who bends silver spoons · Pickles, the small dog from the caravan yard</p>
+  <p><strong>2) WHERE is the silver cue whistle right now?</strong> (circle one)</p>
+  <p style="font-size:15px; line-height:1.3;">Inside Mimi's mending tin on the dog-act table, under the folded cloth at the bottom of the tin · Inside Pickles's basket by the caravans, under the folded blanket at the bottom of the basket · Inside the strongman's prop box on the platform, under the folded chain cover at the bottom of the box · In the prop trunk that stands against the back wall of the prop tent, in the narrow space under the front fold of the folded star-spangled curtain at the bottom of the trunk · Inside Anton's other waistcoat pocket on its hook, under the folded handkerchief at the bottom of the pocket</p>
+  <p><strong>3) WHY did they take it?</strong> (circle one)</p>
+  <p style="font-size:15px; line-height:1.3;">He was hiding it to stop the show starting on time · He was carrying it back to the ringmaster's caravan · It smelled of the treats from the ringmaster's pocket · He was trading it for a bone from the strongman's tent</p>
+  <p><strong>How sure are you?</strong> Colour in the stars:</p>
+  <p class="stars">☆ ☆ ☆ ☆ ☆</p>
+  <div class="box center">
+    <strong>🛑 STOP!</strong> Do not turn the page until your Detective Report is finished.<br>
+    The solution on page 8 is printed upside down on purpose!
+  </div>
+</div>
+
+<!-- ================= PAGE 8 — SOLUTION (UPSIDE DOWN) ================= -->
+<div class="page">
+  <div class="flip">
+    <h2>✅ The Solution — Case #6: The Circus Ringmaster's Lost Whistle</h2>
+    <p><strong>WHO:</strong> Biscuit the dog picked up the fallen whistle.<br>
+    <strong>WHERE:</strong> It is <strong>in the prop trunk that stands against the back wall of the prop tent, in the narrow space under the front fold of the folded star-spangled curtain at the bottom of the trunk</strong>.<br>
+    <strong>WHY:</strong> The whistle lived in the pocket with his treats — to Biscuit, it smelled of treats. Nobody stole anything: the whistle fell, and a collector collected it.</p>
+    <div class="verdict">🏆 <strong>Score yourselves:</strong> all three answers right = CASE SOLVED, Maplebrook salutes you! · Two right = so close, detectives! · One or none = a tricky case — read "How you could have known" and try Case #7 when it arrives!</div>
+    <div class="herrings">
+      <h3 style="margin-top:0;">🚧 Three false trails — and the clues that cleared them</h3>
+      <ul>
+        <li><strong>"Gus took the whistle to practise his act!"</strong> You may have thought so from Clue 3 — a small silver object at Gus's mouth at 09:20, inside the window. But the photo is true; only the reading of it is wrong. The paired photo two minutes later shows the same object whole — Gus bending a silver <em>spoon</em>, its bent tip plain, with the chalked prop list — "Spoons for bending — 6" — behind him (Clue 8). And the shape chart separates the two silhouettes: the spoon has no finger holes and no pea window; the whistle has both (Clue 11). The bent tip was visible in Clue 3 all along.</li>
+        <li><strong>"Pickles carried the whistle away!"</strong> Pippa's drawing is truthful — Pickles really was carrying a long silver object at 09:50 (Clue 12). But his own caption says what it was: his spoon, which he carries to his basket like always. The chart agrees twice over: the drawing's shape matches the feeding-spoon silhouette, not the whistle (Clue 11), and Pickles's paw prints are 3 cm and clawless, while the trail prints are 6 cm with claw marks (Clues 9 + 11). And the trail leads to the prop tent — the opposite direction from the caravan yard (Clue 13).</li>
+        <li><strong>"Mimi took it because her own whistle cracked!"</strong> Her whistle really did crack yesterday. But it sits in the mending tin, where Anton saw it himself at breakfast (Clues 10 + 5) — and she never needed a whistle at all: Anton blew his own whistle for her act at 09:10, exactly as the running order says (Clues 2 + 5).</li>
+      </ul>
+    </div>
+    <h3>🔍 How you could have known</h3>
+    <ol>
+      <li><strong>The window is 09:10–10:15.</strong> The whistle was blown at 09:10 (Clues 2 + 5) and the pocket was empty at 10:15 (Clue 5 + the story). It vanished in between.</li>
+      <li><strong>It fell — it was not taken from the caravan or the hook.</strong> The waistcoat pocket's seam is split and crumbs are caught in the tear (Clue 6); Anton carried the whistle loose because its cord broke last week (Clues 6 + 10). Bending down at the ring's edge, he could lose it without noticing — and he never went near the prop tent (Clues 5 + 13).</li>
+      <li><strong>Lulu is ruled out.</strong> Her clown act was in the ring at 09:05 per the running order (Clue 2), and she is photographed mid-somersault in the ring at 09:20 (Clue 3) — and the sign-out sheet pinned under the running order stays blank until the 10:15 finale call (Clue 2), so she never left the ring area in the window.</li>
+      <li><strong>Peter is ruled out.</strong> His juggling act was in the ring at 09:25 (Clue 2), and he is photographed at the ring's centre at 09:20 (Clue 3); the same blank sign-out sheet covers him until 10:15 (Clue 2).</li>
+      <li><strong>Gus is ruled out.</strong> The silver object at his mouth in Clue 3 is his bending spoon: the paired photo two minutes later shows that same object whole — the bent spoon, with the chalked prop list behind him (Clue 8) — and the shape chart separates spoon from whistle (Clue 11).</li>
+      <li><strong>Pickles is ruled out.</strong> Pippa's drawing is truthful — he was carrying his own feeding spoon to his basket (Clues 12 + 11). His paws are 3 cm and clawless (Clue 11); the trail prints are 6 cm with claws (Clues 9 + 11).</li>
+      <li><strong>Mimi needed no whistle.</strong> Hers is cracked but sits in the mending tin where Anton saw it (Clues 10 + 5), and Anton blew the 09:10 cue for her act himself (Clues 2 + 5).</li>
+      <li><strong>A dog crossed from the ring's edge to the prop tent at about 09:35.</strong> Treat crumbs lie in a line along exactly that route (Clue 7), and muddy paw prints run beside them (Clue 9). Two trails, one journey.</li>
+      <li><strong>The dog was Biscuit.</strong> The prints are 6 cm, round and clawed — Biscuit's row on the chart (Clues 9 + 11). Biscuit was off the lead around the prop table from 09:15 to 09:40 for his trick, and came back late with a dusty mouth (Clue 10).</li>
+      <li><strong>Why Biscuit took it.</strong> The whistle lived in the pocket with his treats (Clues 1 + 5) — to Biscuit it smells of treats. And he carries treasures to his favourite hiding place: the prop trunk, where he naps on the star-spangled curtain (Clues 4 + 13).</li>
+      <li><strong>Where — exactly.</strong> The whistle is in the prop trunk that stands against the back wall of the prop tent, in the narrow space under the front fold of the folded star-spangled curtain at the bottom of the trunk (Clues 13 + 4). And it is there today, not just usually: this morning's 10:05 snapshot shows a flat silver corner with a pea window tucked under that same front fold (Clue 4). A grown-up opens the trunk — two short blasts, and the show starts on time!</li>
+    </ol>
+    <div class="herrings">
+      <h3 style="margin-top:0;">🔬 Detective+ answers</h3>
+      <ul>
+        <li><strong>Challenge 1:</strong> The chart gives two separate facts: Pickles's prints are 3 cm wide, the trail prints are 6 cm (Clues 11 + 9) — and Pickles's claws are clipped, so his prints show no claw marks, while every trail print has them (Clues 11 + 9). Either fact alone clears him; together they prove it.</li>
+        <li><strong>Challenge 2:</strong> Clue 8, taken at 09:22 from the other side, shows the object in Gus's hands is a bending spoon, bent tip plain, with "Spoons for bending — 6" chalked behind him. The fair seed in Clue 3: the object's tip already looked bent at 09:20 — a whistle's tip is never bent; a bending spoon's always is.</li>
+        <li><strong>Challenge 3:</strong> Anton's own statement confirms Mimi's cracked whistle sits in the mending tin, where he saw it at breakfast (Clue 5), and the running order shows the 09:10 dog-act cue was blown by Anton himself (Clue 2). Two documents, neither of them Mimi's.</li>
+      </ul>
+    </div>
+    <p><em>Biscuit was not a thief — he was a collector. The whistle fell out of a torn pocket, smelling of treats, right where a champion treasure-hider does his trick. In Maplebrook, we always check the dog's favourite hiding place before we suspect a friend!</em></p>
+    <p><strong>🎉 The show is saved! A grown-up lifts the trunk lid, the whistle comes out from under the curtain's front fold — two short blasts, and every act knows its entrance. The Maplebrook Circus begins on time!</strong></p>
+  </div>
+</div>
+
+</body>
+</html>
