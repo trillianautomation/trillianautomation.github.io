@@ -64,6 +64,13 @@
   .report ul { line-height: 1.6; }
   .price { font-family: 'Trebuchet MS', sans-serif; font-weight: bold; font-size: 19px; }
   .feedback li { margin-bottom: 6px; line-height: 1.55; }
+  /* Shared expedition tracker */
+  .daystatus { text-align: center; margin: 12px 0 2px; }
+  .tval { color: #555; font-size: 13px; }
+  .reliclist { margin-top: 12px; font-family: 'Trebuchet MS', sans-serif; font-size: 14px; }
+  .reliclist .wlabel2 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #666; }
+  .reliclist ul { margin: 6px 0 2px; padding-left: 20px; font-family: Georgia, serif; font-size: 15px; line-height: 1.55; }
+  .compasschoice { border: 2px solid #8a6d2f; background: #fff3c9; border-radius: 8px; padding: 12px 14px; margin: 12px 0; line-height: 1.55; }
 </style>
 </head>
 <body>
@@ -81,6 +88,7 @@
   <strong>Print &amp; play — or play right here.</strong> Print the sample (3 day-pages + 1 map page) or copy the
   layout into any notebook. Each day takes <strong>10–20 minutes</strong>: roll the die, find your prompt,
   write what you find. No two journals are ever alike — the story is the one you write.
+  <p style="margin:10px 0 2px;"><a class="btn play" href="lost-worlds-sample-print.pdf" download>⬇ Download the printable PDF (5 pages, A4)</a></p>
 </div>
 
 <h2>How to Play</h2>
@@ -93,8 +101,27 @@
     <li>End each entry with the <em>Question to carry</em> — and begin the next day's entry by answering it in one sentence.</li>
     <li>After Day 3, read the "Expedition Report" page — it shows how the full 14-day expedition ends.</li>
   </ol>
-  <p class="note">Playing on screen? Use the 🎲 Roll the die button on each day — it picks and highlights your prompt.
-  Click the tracker squares to mark Supplies and Wonder as you go.</p>
+  <p class="note">Playing on screen? Use the 🎲 Roll the die button on each day — it picks and highlights your prompt,
+  and marks Supplies, Wonder and Relics in your Expedition Tracker below. One tracker serves all three days, and your
+  progress is saved in this browser — close the page and come back, and everything will still be here.</p>
+</div>
+
+<h2>Your Expedition Tracker</h2>
+
+<div class="card" id="tracker-card">
+  <p style="line-height:1.6; margin-top:2px;">One pack, one journal, one Relic List — for the whole expedition. Supplies, Wonder and
+  Relics <strong>carry over from day to day</strong>: what Day 1 costs you, Day 3 feels. The die rolls mark the tracker for you;
+  you can also click the squares yourself whenever a prompt tells you to.</p>
+  <div class="tracker">
+    <span>Supplies: <span class="ticks" id="ticks-supplies"></span> <span class="tval" id="val-supplies"></span></span>
+    <span>Wonder: <span class="ticks" id="ticks-wonder"></span> <span class="tval" id="val-wonder"></span></span>
+  </div>
+  <div class="reliclist">
+    <span class="wlabel2">Relic List</span>
+    <ul id="relic-list"></ul>
+    <p class="note" id="relic-empty" style="margin:4px 0 0;">No Relics yet — some prompts award them. In the full expedition, three Relics unlock the ending.</p>
+  </div>
+  <p style="margin:12px 0 0;"><button class="btn" id="reset-btn" type="button">↺ Start the expedition over</button></p>
 </div>
 
 <h2>Day 1 — The Edge of the Map</h2>
@@ -126,14 +153,7 @@
 
   <div class="sidebox"><span class="wlabel">Sketch — draw today's landmark</span></div>
 
-  <div class="tracker">
-    <span>Supplies (start 6): <span class="ticks" data-track>
-      <span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span>
-    </span></span>
-    <span>Wonder (start 0): <span class="ticks" data-track>
-      <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
-    </span></span>
-  </div>
+  <p class="note daystatus" id="status-day1"></p>
 
   <div class="carry">
     <span class="clabel">Question to carry</span>
@@ -177,15 +197,7 @@
     <div class="lines"></div>
   </div>
 
-  <div class="tracker">
-    <span>Supplies: <span class="ticks" data-track>
-      <span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span>
-    </span></span>
-    <span>Wonder: <span class="ticks" data-track>
-      <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
-    </span></span>
-    <span>Relics found: ______</span>
-  </div>
+  <p class="note daystatus" id="status-day2"></p>
   <p class="note">Draw today's ruin on the map.</p>
 
   <div class="carry">
@@ -215,6 +227,14 @@
     <span class="rollresult" id="roll-day3">Roll to find today's prompt.</span>
   </div>
 
+  <div class="compasschoice" id="compass-choice" hidden>
+    <p style="margin:0 0 8px;"><strong>The brass compass.</strong> The prompt leaves the choice to you — and the choice is real.
+    Take it, and it joins your Relic List. Leave it, and the camp keeps its secret.</p>
+    <button class="btn play" type="button" id="compass-take">Take the compass</button>
+    <button class="btn" type="button" id="compass-leave">Leave it on the map table</button>
+    <p class="note" id="compass-note" style="margin:8px 0 0;"></p>
+  </div>
+
   <div class="journal">
     <div class="jlabel">From an expedition journal — example entry (rolled 1)</div>
     <p>"The word is 'enough'. My hand, my ink, my slant — I checked it against a dozen pages. 'Enough', written small in the margin beside the granary measures. I have decided to believe I wrote it in my sleep, because the alternative is that the ruin is reading me as fast as I read it. Wonder: 2. Supplies: 6. Relics: the Open Hand token. Tomorrow I go deeper. That is not courage. It is arithmetic: I have come too far to learn nothing."</p>
@@ -224,15 +244,7 @@
 
   <div class="writearea" style="min-height:96px;"><span class="wlabel">Night entry — by lantern light, before sleep</span></div>
 
-  <div class="tracker">
-    <span>Supplies: <span class="ticks" data-track>
-      <span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span>
-    </span></span>
-    <span>Wonder: <span class="ticks" data-track>
-      <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
-    </span></span>
-    <span>Relics found: ______</span>
-  </div>
+  <p class="note daystatus" id="status-day3"></p>
   <p class="note">Draw today's reach on the map.</p>
 
   <div class="carry">
@@ -256,13 +268,11 @@
 <h2>Expedition Report</h2>
 
 <div class="card report">
-  <p style="line-height:1.65; margin-top:2px;">Three days in, your journal already holds things no Archive map admits:
-  the milestone word only you can read, a token paid for by being known, a word in your own hand that you do not remember writing.</p>
-  <p style="line-height:1.65;"><strong>Your totals after Day 3:</strong> Supplies ______ · Wonder ______ · Relics ______</p>
+  <p style="line-height:1.65; margin-top:2px;" id="report-finds"></p>
+  <p style="line-height:1.65;"><strong>Your totals after Day 3:</strong> <span id="report-totals"></span></p>
   <p style="line-height:1.65; font-style:italic;">"On Day 14 you will stand in the Vael's last room. What you wrote on Days 1–13 decides what you find there —
   and what you choose: the Archive, the Seal, or the Return."</p>
-  <p style="line-height:1.65;">The sample opened three doors it did not close. The names you copied on Day 2 return on Days 9–11.
-  The cartographer's compass has a pair — and finding it changes the ending. And the question under everything —
+  <p style="line-height:1.65;"><span id="report-doors"></span> And the question under everything —
   <em>what ended the Vael?</em> — can only be answered across all 14 days.</p>
   <p><span class="price">The full expedition — €12–15</span></p>
   <ul>
@@ -283,7 +293,8 @@
     <li>Where did you get stuck?</li>
     <li>Would you pay €12–15 for the full 14 days?</li>
   </ol>
-  <p class="note">Every answer shapes the full expedition before it launches.</p>
+  <p style="margin:12px 0 4px;"><a class="btn play" href="https://itch.io/t/7906574/family-quest-12-free-printable-family-mystery-cases-looking-for-playtest-families" target="_blank" rel="noopener">✉ Send feedback — our playtest topic on itch.io</a></p>
+  <p class="note">Post your three answers in our playtest topic — every answer shapes the full expedition before it launches.</p>
 </div>
 
 <div class="card promise">
@@ -297,18 +308,166 @@
 
 </div>
 <script>
-  function rollDie(day) {
-    var table = document.getElementById('prompts-day' + day);
-    var rows = table.getElementsByTagName('tr');
-    for (var i = 0; i < rows.length; i++) rows[i].classList.remove('rolled');
-    var n = Math.floor(Math.random() * 6);
-    rows[n].classList.add('rolled');
-    rows[n].scrollIntoView({ block: 'center', behavior: 'smooth' });
-    document.getElementById('roll-day' + day).textContent = 'You rolled a ' + (n + 1) + ' — your prompt is highlighted above.';
+  /* One shared expedition state for all three days, persisted in localStorage. */
+  var LS_KEY = 'lostWorldsJournalSample.v1';
+  var TOKEN = 'The Open Hand token';
+  var COMPASS = "The cartographer's brass compass";
+  /* Effects each prompt applies to the shared tracker when rolled. */
+  var EFFECTS = {
+    1: { 2: { wonder: 1 }, 4: { supplies: -1 }, 5: { wonder: 1 } },
+    2: { 2: { wonder: 1 }, 3: { supplies: -1, wonder: 1 }, 4: { relic: TOKEN }, 5: { supplies: -1 } },
+    3: { 1: { wonder: 1 }, 3: { compass: true }, 4: { supplies: -1 }, 5: { wonder: 1 } }
+  };
+  var EFFECT_NOTES = {
+    1: { 2: '+1 Wonder — marked in your tracker.', 4: '-1 Supply — marked in your tracker.', 5: '+1 Wonder — marked in your tracker.' },
+    2: { 2: '+1 Wonder — marked in your tracker.', 3: '-1 Supply, +1 Wonder — marked in your tracker.', 4: 'The Open Hand token is in your Relic List.', 5: '-1 Supply — marked in your tracker.' },
+    3: { 1: '+1 Wonder — marked in your tracker.', 2: 'If you chose not to drink, click a Supplies square in your tracker to mark -1 Supply.', 3: 'The choice is yours — take the compass or leave it, just below.', 4: '-1 Supply — marked in your tracker.', 5: '+1 Wonder — marked in your tracker.' }
+  };
+
+  function defaultState() {
+    return { rolls: { 1: null, 2: null, 3: null }, applied: { 1: null, 2: null, 3: null },
+             supplies: 6, wonder: 0, relics: [], compass: null };
   }
-  document.querySelectorAll('[data-track] .tick').forEach(function (t) {
-    t.addEventListener('click', function () { t.classList.toggle('on'); });
+  var state = defaultState();
+
+  function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s && typeof s.supplies === 'number' && typeof s.wonder === 'number' &&
+          Array.isArray(s.relics) && s.rolls && s.applied) state = s;
+    } catch (e) {}
+  }
+  function clamp() {
+    state.supplies = Math.max(0, Math.min(6, state.supplies));
+    state.wonder = Math.max(0, Math.min(10, state.wonder));
+  }
+  function hasRelic(name) { return state.relics.indexOf(name) !== -1; }
+  function addRelic(name) { if (!hasRelic(name)) state.relics.push(name); }
+  function removeRelic(name) { state.relics = state.relics.filter(function (r) { return r !== name; }); }
+
+  /* Apply (dir=+1) or reverse (dir=-1) the tracker effect of one day's roll. */
+  function applyEffect(day, roll, dir) {
+    var eff = (EFFECTS[day] || {})[roll];
+    if (!eff) return;
+    if (eff.supplies) state.supplies += dir * eff.supplies;
+    if (eff.wonder) state.wonder += dir * eff.wonder;
+    if (eff.relic) { if (dir > 0) addRelic(eff.relic); else removeRelic(eff.relic); }
+    if (eff.compass && dir < 0) { removeRelic(COMPASS); state.compass = null; }
+    clamp();
+  }
+
+  function rollDie(day) {
+    if (state.applied[day]) applyEffect(day, state.applied[day], -1);
+    var n = Math.floor(Math.random() * 6) + 1;
+    state.rolls[day] = n;
+    state.applied[day] = n;
+    applyEffect(day, n, +1);
+    save();
+    render();
+    var rows = document.getElementById('prompts-day' + day).getElementsByTagName('tr');
+    if (rows[n - 1]) rows[n - 1].scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  function renderTicks(id, value, max, key) {
+    var box = document.getElementById(id);
+    box.innerHTML = '';
+    for (var i = 0; i < max; i++) {
+      (function (idx) {
+        var t = document.createElement('span');
+        t.className = 'tick' + (idx < value ? ' on' : '');
+        t.title = 'Click to set ' + key + ' to ' + (idx + 1);
+        t.addEventListener('click', function () {
+          state[key] = (state[key] === idx + 1) ? idx : idx + 1;
+          clamp(); save(); render();
+        });
+        box.appendChild(t);
+      })(i);
+    }
+  }
+
+  function joinList(items) {
+    if (items.length === 1) return items[0];
+    if (items.length === 2) return items[0] + ' and ' + items[1];
+    return items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
+  }
+
+  /* W2: the Report is built from the player's actual rolls and Relic List. */
+  function renderReport() {
+    var finds = [];
+    if (state.rolls[1] === 1) finds.push('the milestone word only you can read');
+    if (hasRelic(TOKEN)) finds.push('a token paid for by being known');
+    if (hasRelic(COMPASS)) finds.push('a brass compass taken from a camp that never came home');
+    if (state.rolls[3] === 1) finds.push('a word in your own hand that you do not remember writing');
+    var f = document.getElementById('report-finds');
+    if (!state.rolls[1] && !state.rolls[2] && !state.rolls[3]) {
+      f.textContent = 'Your journal is still blank — roll the die on Day 1 and begin. Three days in, it may hold things no Archive map admits: a word only you can read, a token paid for by being known, a relic from a camp that never came home.';
+    } else if (finds.length) {
+      f.textContent = 'Three days in, your journal already holds things no Archive map admits: ' + joinList(finds) + '.';
+    } else {
+      f.textContent = 'Three days in, your journal holds your own road — the quiet finds, the ones no Archive map admits either. Every expedition writes a different Vael.';
+    }
+    document.getElementById('report-totals').textContent =
+      'Supplies ' + state.supplies + ' · Wonder ' + state.wonder + ' · Relics ' + state.relics.length +
+      (state.relics.length ? ' (' + state.relics.join('; ') + ')' : '');
+    var doors = ['The sample opened doors it did not close.'];
+    if (state.rolls[2] === 6) doors.push('The names you copied on Day 2 return on Days 9–11.');
+    else doors.push('You may have copied names along the way that return on Days 9–11.');
+    if (hasRelic(COMPASS)) doors.push("The cartographer's compass you took has a pair — and finding it changes the ending.");
+    else if (state.compass === 'left') doors.push("You left the cartographer's compass behind. Its pair still waits out there — and finding it changes the ending.");
+    else doors.push("A relic's pair may still wait somewhere ahead — and finding it changes the ending.");
+    document.getElementById('report-doors').textContent = doors.join(' ');
+  }
+
+  function render() {
+    for (var d = 1; d <= 3; d++) {
+      var rows = document.getElementById('prompts-day' + d).getElementsByTagName('tr');
+      for (var i = 0; i < rows.length; i++) rows[i].classList.toggle('rolled', state.rolls[d] === i + 1);
+      var el = document.getElementById('roll-day' + d);
+      if (state.rolls[d]) {
+        var note = (EFFECT_NOTES[d] || {})[state.rolls[d]] || '';
+        el.textContent = 'You rolled a ' + state.rolls[d] + ' — your prompt is highlighted above.' + (note ? ' ' + note : '');
+      } else {
+        el.textContent = "Roll to find today's prompt.";
+      }
+      var st = document.getElementById('status-day' + d);
+      if (st) st.textContent = 'Expedition so far — Supplies: ' + state.supplies + ' · Wonder: ' + state.wonder +
+        ' · Relics: ' + state.relics.length + '. Everything lives in your Expedition Tracker above and carries into the next day.';
+    }
+    renderTicks('ticks-supplies', state.supplies, 6, 'supplies');
+    renderTicks('ticks-wonder', state.wonder, 10, 'wonder');
+    document.getElementById('val-supplies').textContent = '(' + state.supplies + ' of 6)';
+    document.getElementById('val-wonder').textContent = '(' + state.wonder + ')';
+    var ul = document.getElementById('relic-list');
+    ul.innerHTML = '';
+    state.relics.forEach(function (r) {
+      var li = document.createElement('li');
+      li.textContent = r;
+      ul.appendChild(li);
+    });
+    document.getElementById('relic-empty').style.display = state.relics.length ? 'none' : 'block';
+    var cc = document.getElementById('compass-choice');
+    cc.hidden = state.rolls[3] !== 3;
+    var cn = document.getElementById('compass-note');
+    if (state.compass === 'taken') cn.textContent = 'You took the compass — it is in your Relic List. (You can still change your mind.)';
+    else if (state.compass === 'left') cn.textContent = 'You left the compass on the map table. (You can still change your mind.)';
+    else cn.textContent = '';
+    renderReport();
+  }
+
+  document.getElementById('compass-take').addEventListener('click', function () {
+    state.compass = 'taken'; addRelic(COMPASS); save(); render();
   });
+  document.getElementById('compass-leave').addEventListener('click', function () {
+    state.compass = 'left'; removeRelic(COMPASS); save(); render();
+  });
+  document.getElementById('reset-btn').addEventListener('click', function () {
+    state = defaultState(); save(); render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
   (function buildMap() {
     var grid = document.getElementById('mapgrid');
     for (var i = 0; i < 80; i++) {
@@ -317,6 +476,9 @@
       grid.appendChild(cell);
     }
   })();
+
+  load();
+  render();
 </script>
 </body>
 </html>
