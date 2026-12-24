@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Quest — Case #1 v2: The Missing Golden Whisk (Play Online)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a; margin: 0; background: #f4ecd8; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 48px; }
+  h1, h2, h3, button { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  header { text-align: center; padding: 18px 0 4px; }
+  .series { letter-spacing: 3px; text-transform: uppercase; font-size: 13px; font-family: 'Trebuchet MS', sans-serif; }
+  h1 { font-size: 32px; margin: 6px 0 2px; line-height: 1.15; }
+  .sub { font-style: italic; color: #444; }
+  .card { background: #fffdf5; border: 2px solid #1a1a1a; border-radius: 10px; padding: 16px 18px; margin: 14px 0; box-shadow: 3px 3px 0 rgba(0,0,0,.18); }
+  .promise { border-style: dashed; }
+  .progress { font-family: 'Trebuchet MS', sans-serif; font-size: 14px; text-align: center; margin: 10px 0 0; }
+  .clue { cursor: pointer; }
+  .clue .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .clue .head h3 { margin: 0; font-size: 18px; }
+  .clue .state { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; white-space: nowrap; border: 2px solid #1a1a1a; border-radius: 20px; padding: 2px 10px; background: #ffe9a8; }
+  .clue.open .state { background: #bfe8bf; }
+  .clue .body { display: none; margin-top: 12px; border-top: 1.5px dashed #999; padding-top: 12px; line-height: 1.55; }
+  .clue.open .body { display: block; }
+  table.chart { border-collapse: collapse; width: 100%; margin: 8px 0; }
+  table.chart th, table.chart td { border: 1.5px solid #1a1a1a; padding: 7px; text-align: center; font-size: 14px; }
+  table.chart td.l, table.chart th.l { text-align: left; }
+  .note { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 17px; line-height: 1.6; background: #fff; border: 1.5px solid #1a1a1a; padding: 10px 14px; }
+  .receipt, .slip, .tuner { font-family: 'Courier New', monospace; background: #fff; border: 1.5px dashed #1a1a1a; padding: 10px 14px; font-size: 14px; margin-top: 10px; }
+  .menu { background: #fff; border: 1.5px solid #1a1a1a; padding: 10px 14px; margin-top: 10px; }
+  .photo { background: #222; color: #eee; border-radius: 8px; padding: 12px 14px; }
+  .photo .cap { font-family: 'Trebuchet MS', sans-serif; font-size: 13.5px; }
+  .drawing { background: #fff; border: 1.5px solid #1a1a1a; border-radius: 6px; padding: 10px 12px; }
+  label { display: block; font-family: 'Trebuchet MS', sans-serif; font-weight: bold; margin: 14px 0 5px; }
+  select, input[type=text] { width: 100%; font-size: 16px; padding: 9px; border: 2px solid #1a1a1a; border-radius: 6px; background: #fff; font-family: inherit; }
+  table.timeline input[type=text] { font-size: 14px; padding: 6px; }
+  button.check { display: block; width: 100%; margin-top: 20px; font-size: 19px; font-weight: bold; padding: 13px; background: #f2b705; border: 2.5px solid #1a1a1a; border-radius: 10px; cursor: pointer; }
+  button.check:hover { background: #ffc91f; }
+  #confirmBox { display: none; margin-top: 16px; border: 3px solid #b3001b; background: #fff3f3; border-radius: 10px; padding: 14px 16px; text-align: center; }
+  #confirmBox button { font-size: 16px; padding: 9px 18px; margin: 6px; border: 2px solid #1a1a1a; border-radius: 8px; cursor: pointer; }
+  #yesBtn { background: #b3001b; color: #fff; font-weight: bold; }
+  #noBtn { background: #fff; }
+  #solution { display: none; }
+  #solution ol, #solution ul { padding-left: 20px; }
+  #solution li { margin-bottom: 8px; line-height: 1.5; }
+  .verdict { font-family: 'Trebuchet MS', sans-serif; font-size: 17px; text-align: center; border: 2px dashed #1a1a1a; border-radius: 8px; padding: 10px; margin-bottom: 12px; background: #fffbe8; }
+  .herrings { background: #fdf1ec; border: 1.5px dashed #b3541e; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .locked-note { text-align: center; color: #555; font-size: 14px; font-family: 'Trebuchet MS', sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="series">★ Family Quest ★</div>
+  <svg width="80" height="124" viewBox="0 0 100 160" aria-label="Golden whisk with a hanging loop on its handle">
+    <circle cx="50" cy="10" r="6.5" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+    <rect x="45" y="16" width="10" height="22" rx="4" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+    <path d="M50 38 C 18 60, 16 118, 50 152 C 84 118, 82 60, 50 38" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+    <path d="M50 38 C 34 62, 32 116, 50 152 C 68 116, 66 62, 50 38" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+    <path d="M50 38 C 44 64, 43 114, 50 152 C 57 114, 56 64, 50 38" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+    <path d="M22 96 Q 50 108 78 96" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  </svg>
+  <h1>The Missing Golden Whisk</h1>
+  <p class="sub">Case #1 · A Maplebrook Mystery · 1–4 detectives, ages 8+ · 45–60 minutes</p>
+</header>
+
+<div class="card">
+  <h3 style="margin-top:0;">Maplebrook needs you!</h3>
+  <p>Today is the Golden Whisk Baking Contest — the happiest day of the year in Maplebrook. But at 9:00 this morning, Mayor Maple opened the trophy case… and the Golden Whisk — a long, light whisk with a hanging loop at the top of its handle — was <strong>GONE</strong>. The contest starts at noon, and without the whisk there is no trophy, no winner, and no celebration cake-cutting!</p>
+  <p>Three people had access to the trophy case this morning: <strong>Bella the Baker</strong>, <strong>Marco the Musician</strong>, and <strong>Pip the Caretaker</strong>. One of them knows where the whisk is. All three say they didn't take it to keep.</p>
+  <p>One whisper is already going around the village: <em>Bella came second in last year's contest — maybe she'd rather see this year's contest cancelled than lose again!</em> Detectives don't trust whispers. Detectives check <strong>clues</strong> — all thirteen of them. Cross out what can't be true, build your timeline, and find the whisk before the clock strikes twelve!</p>
+</div>
+<div class="card promise">
+  <strong>⭐ Your Detective Promise:</strong> Everyone in this story tells the truth about what they did — but nobody tells you <em>everything</em>. The clues do.
+</div>
+
+<p class="progress" id="progress">Clues opened: 0 / 13</p>
+
+<!-- CLUE 1 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 1 — The Hall Timeline</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p><strong>Poster from the hall door — the plan for contest day:</strong></p>
+    <table class="chart">
+      <tr><td><strong>7:30</strong></td><td class="l">Hall opens — Pip unlocks</td></tr>
+      <tr><td><strong>8:00</strong></td><td class="l">Bella delivers the contest cakes</td></tr>
+      <tr><td><strong>8:30</strong></td><td class="l">Marco sets up the stage piano</td></tr>
+      <tr><td><strong>9:00</strong></td><td class="l">Mayor Maple opens the trophy case</td></tr>
+      <tr><td><strong>12:00</strong></td><td class="l">🏆 Contest begins!</td></tr>
+    </table>
+    <p>Between 7:30 and 9:00, only <strong>three suspects had access to the trophy case</strong>: Bella, Marco and Pip.</p>
+  </div>
+</div>
+
+<!-- CLUE 2 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 2 — Pip's Opening Checklist</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Pip's clipboard, found by the front door. All in pencil:</p>
+    <ul style="line-height:1.9; font-size:16px;">
+      <li>Unlock doors ✓</li>
+      <li>Sweep steps ✓</li>
+      <li>Check trophy case — whisk in place (7:35) ✓</li>
+      <li>Put up contest banner ✓</li>
+      <li>Water plants ✓</li>
+      <li>Polish the trophy case glass ☐</li>
+      <li>Fetch the tall ladder from the store room ☐</li>
+    </ul>
+    <p>The last two jobs are <strong>not ticked</strong>. Hmm — did Pip never get to them… or did he just never tick them?</p>
+  </div>
+</div>
+
+<!-- CLUE 3 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 3 — Photo: The Empty Trophy Case (9:05)</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <div class="photo">
+      <p class="cap">📸 Mayor Maple took this photo at <strong>9:05</strong>, right after opening the case. Look at three things: the empty case, the footprints in the flour — and the fan's pull-cord, up by the banner.</p>
+      <svg width="100%" height="300" viewBox="0 0 640 360" aria-label="Photo at 9:05: empty trophy case, flour footprints, fan cord pulled up short">
+        <rect x="0" y="0" width="640" height="360" fill="#222"/>
+        <line x1="0" y1="298" x2="640" y2="298" stroke="#888" stroke-width="2"/>
+        <!-- clock 9:05 -->
+        <circle cx="66" cy="56" r="25" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="66" y2="38" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="76" y2="60" stroke="#eee" stroke-width="2.5"/>
+        <text x="48" y="100" fill="#eee" font-size="12" font-family="Trebuchet MS">9:05</text>
+        <!-- trophy case, empty -->
+        <rect x="36" y="130" width="104" height="150" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <rect x="52" y="238" width="72" height="10" fill="#eee"/>
+        <text x="30" y="122" fill="#eee" font-size="12" font-family="Trebuchet MS" font-weight="bold">TROPHY CASE — EMPTY!</text>
+        <!-- cake table -->
+        <rect x="168" y="212" width="120" height="10" fill="#eee"/>
+        <line x1="178" y1="222" x2="178" y2="280" stroke="#eee" stroke-width="3"/>
+        <line x1="278" y1="222" x2="278" y2="280" stroke="#eee" stroke-width="3"/>
+        <path d="M186 212 a16 12 0 0 1 32 0 Z" fill="#eee"/><path d="M226 212 a16 12 0 0 1 32 0 Z" fill="#eee"/>
+        <text x="180" y="200" fill="#eee" font-size="11" font-family="Trebuchet MS">CAKE TABLE</text>
+        <!-- banner -->
+        <line x1="300" y1="30" x2="540" y2="30" stroke="#eee" stroke-width="3"/>
+        <rect x="318" y="30" width="200" height="92" fill="#3a3a3a" stroke="#eee" stroke-width="2"/>
+        <text x="342" y="72" fill="#eee" font-size="16" font-family="Trebuchet MS" font-weight="bold">BAKING</text>
+        <text x="336" y="94" fill="#eee" font-size="16" font-family="Trebuchet MS" font-weight="bold">CONTEST</text>
+        <!-- fan + SHORT cord (ends behind the banner cloth) -->
+        <circle cx="418" cy="16" r="7" fill="#eee"/>
+        <g stroke="#eee" stroke-width="2.5"><path d="M418 16 L418 4"/><path d="M418 16 L436 24"/><path d="M418 16 L400 24"/></g>
+        <line x1="446" y1="22" x2="446" y2="112" stroke="#f2b705" stroke-width="2.5"/>
+        <text x="452" y="70" fill="#f2b705" font-size="11" font-family="Trebuchet MS">fan pull-cord —</text>
+        <text x="452" y="86" fill="#f2b705" font-size="11" font-family="Trebuchet MS">where does it end?</text>
+        <!-- piano, lid up -->
+        <rect x="528" y="196" width="100" height="84" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="528" y1="196" x2="566" y2="150" stroke="#eee" stroke-width="2.5"/>
+        <text x="540" y="296" fill="#eee" font-size="11" font-family="Trebuchet MS">PIANO</text>
+        <!-- flour patch + footprints -->
+        <ellipse cx="250" cy="322" rx="105" ry="15" fill="#f5f5f5" opacity="0.9"/>
+        <g fill="#f5f5f5" stroke="#ccc">
+          <path d="M168 306 C 180 306 184 320 182 334 C 180 346 174 352 166 352 C 158 352 152 344 151 332 C 150 318 156 306 168 306 Z"/>
+          <path d="M238 312 C 250 312 254 326 252 340 C 250 352 244 358 236 358 C 228 358 222 350 221 338 C 220 324 226 312 238 312 Z"/>
+          <path d="M312 304 C 324 304 328 318 326 332 C 324 344 318 350 310 350 C 302 350 296 342 295 330 C 294 316 300 304 312 304 Z"/>
+          <path d="M388 312 C 400 312 404 326 402 340 C 400 352 394 358 386 358 C 378 358 372 350 371 338 C 370 324 376 312 388 312 Z"/>
+          <path d="M462 304 C 474 304 478 318 476 332 C 474 344 468 350 460 350 C 452 350 446 342 445 330 C 444 316 450 304 462 304 Z"/>
+        </g>
+        <polygon points="235,342 236.8,347.5 242.6,347.6 238,351 239.6,356.6 235,353.4 230.4,356.6 232,351 227.4,347.6 233.2,347.5" fill="#222"/>
+        <text x="120" y="30" fill="#eee" font-size="12" font-family="Trebuchet MS">Footprints in the flour → toward the back door →</text>
+      </svg>
+      <p class="cap">Most footprints are smudged — but <strong>one print near the cake table is clear</strong>. Look at its heel. There's a little shape in it. Can you make it out?</p>
+    </div>
+  </div>
+</div>
+
+<!-- CLUE 4 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 4 — Bella's Note, Receipt &amp; Cake Menu</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <div class="note">
+      Delivered 6 cakes at 8:00. 🎂<br>
+      Spilled a little flour by the cake table — sorry!<br>
+      <strong>Left at 8:05</strong> to fetch more eggs.<br>
+      — Bella 🧁
+    </div>
+    <div class="receipt">
+      CORNER SHOP — MAPLEBROOK<br>
+      --------------------------<br>
+      1 dozen eggs ........ €2.40<br>
+      --------------------------<br>
+      TIME: <strong>8:07</strong> · Thank you!
+    </div>
+    <div class="menu">
+      <p style="margin:0 0 6px; font-family:'Trebuchet MS',sans-serif;"><strong>🍰 TODAY'S CONTEST CAKES — by Bella</strong></p>
+      <p style="margin:0; line-height:1.7;">Chocolate Fudge · Apple Cinnamon · Honey · Berry Patch · Carrot &amp; Walnut · Vanilla Bean<br>
+      <em>Taste them all at noon!</em></p>
+    </div>
+    <p>The note was pinned to the cake table, the receipt was in Bella's apron pocket, and the menu card stands by the cakes. The note and the receipt agree: Bella left the hall at <strong>8:05</strong> and was at the corner shop by 8:07 — and she <strong>never came back into the hall</strong>. Somebody was watching the doors all morning; you'll find their sheet in Clue 6.</p>
+  </div>
+</div>
+
+<!-- CLUE 5 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 5 — Marco's Set List, Booking Slip &amp; Tuner's Card</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p style="font-size:16px; line-height:1.9;">
+      ♪ Maplebrook Morning March<br>
+      ♪ The Cakewalk Waltz<br>
+      ♪ Happy Bakers' Polka
+    </p>
+    <p>✏️ Marco's doodle in the corner: a little drawing of the trophy case with an arrow pointing at it, labelled <em>"shiny! good light for the stage ✨"</em></p>
+    <p>✏️ And underneath: <em>"lid up for the contest — brighter sound!"</em></p>
+    <div class="slip">
+      PRACTISE ROOM BOOKING SLIP<br>
+      Name: MARCO · Room: PRACTISE ROOM 2<br>
+      Time: <strong>8:15 – 8:55</strong> · (key returned 8:55)
+    </div>
+    <div class="tuner">
+      TUNER'S CARD — Mr. Bass, piano tuner<br>
+      "Tuned Tuesday. The golden frame inside is polished —<br>
+      it <strong>gleams in the sun when the lid is up</strong>."
+    </div>
+    <p>The slip and the card were tucked inside Marco's set list. Keep them in mind…</p>
+  </div>
+</div>
+
+<!-- CLUE 6 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 6 — The Drawing Corner Sign-In Sheet</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Nora's mum ran the children's drawing corner by the <strong>entrance</strong> — and, being very organised, she wrote down everyone who came and went:</p>
+    <table class="chart">
+      <tr><th>Time</th><th class="l">Who</th><th class="l">Note</th></tr>
+      <tr><td>7:30</td><td class="l">Pip</td><td class="l">opened the hall</td></tr>
+      <tr><td>7:50</td><td class="l">Marco</td><td class="l">straight to the piano</td></tr>
+      <tr><td>8:00</td><td class="l">Bella</td><td class="l">with the cakes</td></tr>
+      <tr><td>8:05</td><td class="l">Bella</td><td class="l">out through the front door (eggs!) — <strong>she never came back in</strong></td></tr>
+      <tr><td>8:05</td><td class="l">Nora &amp; Mum</td><td class="l">drawing corner — <em>we stayed by the entrance all morning</em></td></tr>
+      <tr><td>8:12</td><td class="l">Pip</td><td class="l"><strong>limped past to the kitchenette — hands empty, holding his ankle</strong></td></tr>
+      <tr><td>8:55</td><td class="l">Marco</td><td class="l">out of the practise room</td></tr>
+      <tr><td>9:00</td><td class="l">Mayor Maple</td><td class="l">for the trophy case</td></tr>
+    </table>
+    <p><strong>Mum's extra note, at the bottom of the sheet:</strong> <em>"Marco played the piano without a single stop from about 8:08 to 8:12 — we heard the Morning March twice through while we drew. And at 8:27 Pip came back from the store room, still limping and carrying <strong>nothing at all</strong> — no ladder."</em></p>
+    <p><em>"Bella never came back through the front door, nobody else came in either, and the back door stayed shut all morning — I could see it from the corner." — Nora's mum</em></p>
+  </div>
+</div>
+
+<!-- CLUE 7 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 7 — Mum's Phone Photo (8:05)</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <div class="photo">
+      <p class="cap">📸 Nora's mum took this photo at <strong>8:05</strong> to send to Dad: <em>"The hall is all ready!"</em> Everything looks normal… doesn't it? When you have both photos, compare this one with the Mayor's photo in Clue 3 — <strong>very</strong> carefully.</p>
+      <svg width="100%" height="300" viewBox="0 0 640 360" aria-label="Photo at 8:05: whisk in the case, Marco at the piano, fan cord hanging long">
+        <rect x="0" y="0" width="640" height="360" fill="#222"/>
+        <line x1="0" y1="298" x2="640" y2="298" stroke="#888" stroke-width="2"/>
+        <circle cx="66" cy="56" r="25" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="66" y2="38" stroke="#eee" stroke-width="2.5"/>
+        <line x1="66" y1="56" x2="52" y2="50" stroke="#eee" stroke-width="2.5"/>
+        <text x="48" y="100" fill="#eee" font-size="12" font-family="Trebuchet MS">8:05</text>
+        <!-- trophy case WITH whisk -->
+        <rect x="36" y="130" width="104" height="150" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <rect x="52" y="238" width="72" height="10" fill="#eee"/>
+        <g stroke="#f2b705" fill="none">
+          <circle cx="87.5" cy="170" r="4.5" stroke-width="2.2"/>
+          <rect x="84" y="175" width="7" height="27" rx="3" stroke-width="2.4"/>
+          <path d="M87 202 C 70 216, 69 238, 87 248 C 105 238, 104 216, 87 202" stroke-width="2.4"/>
+          <path d="M87 202 C 79 217, 78 237, 87 248 C 96 237, 95 217, 87 202" stroke-width="1.8"/>
+        </g>
+        <text x="26" y="122" fill="#eee" font-size="12" font-family="Trebuchet MS" font-weight="bold">TROPHY CASE</text>
+        <!-- cake table -->
+        <rect x="168" y="212" width="120" height="10" fill="#eee"/>
+        <line x1="178" y1="222" x2="178" y2="280" stroke="#eee" stroke-width="3"/>
+        <line x1="278" y1="222" x2="278" y2="280" stroke="#eee" stroke-width="3"/>
+        <path d="M186 212 a16 12 0 0 1 32 0 Z" fill="#eee"/><path d="M226 212 a16 12 0 0 1 32 0 Z" fill="#eee"/>
+        <text x="180" y="200" fill="#eee" font-size="11" font-family="Trebuchet MS">CAKE TABLE</text>
+        <!-- banner -->
+        <line x1="300" y1="30" x2="540" y2="30" stroke="#eee" stroke-width="3"/>
+        <rect x="318" y="30" width="200" height="92" fill="#3a3a3a" stroke="#eee" stroke-width="2"/>
+        <text x="342" y="72" fill="#eee" font-size="16" font-family="Trebuchet MS" font-weight="bold">BAKING</text>
+        <text x="336" y="94" fill="#eee" font-size="16" font-family="Trebuchet MS" font-weight="bold">CONTEST</text>
+        <!-- fan + LONG cord, tassel below the banner's bottom edge -->
+        <circle cx="418" cy="16" r="7" fill="#eee"/>
+        <g stroke="#eee" stroke-width="2.5"><path d="M418 16 L418 4"/><path d="M418 16 L436 24"/><path d="M418 16 L400 24"/></g>
+        <line x1="446" y1="22" x2="446" y2="196" stroke="#f2b705" stroke-width="2.5"/>
+        <polygon points="446,196 440,210 452,210" fill="#f2b705"/>
+        <text x="452" y="150" fill="#f2b705" font-size="11" font-family="Trebuchet MS">fan pull-cord,</text>
+        <text x="452" y="166" fill="#f2b705" font-size="11" font-family="Trebuchet MS">hanging long</text>
+        <!-- piano + Marco -->
+        <rect x="528" y="196" width="100" height="84" fill="none" stroke="#eee" stroke-width="2.5"/>
+        <line x1="528" y1="196" x2="566" y2="150" stroke="#eee" stroke-width="2.5"/>
+        <circle cx="512" cy="176" r="9" fill="#eee"/>
+        <path d="M512 185 L512 216 M512 196 L528 206 M512 216 L502 244 M512 216 L522 244" stroke="#eee" stroke-width="3" fill="none"/>
+        <text x="496" y="296" fill="#eee" font-size="11" font-family="Trebuchet MS">MARCO AT THE PIANO</text>
+      </svg>
+      <p class="cap">The whisk is in its case. Marco is at the piano. And the fan's pull-cord hangs <strong>long</strong>, with its tassel showing below the banner. Remember this photo, detectives.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CLUE 8 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 8 — Nora's Report</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <div class="note">
+      <strong>Nora's Report</strong> (Nora is 7, a contest helper)<br><br>
+      "At <strong>8:20</strong> the hall smelled like <strong>LEMONS</strong>. 🍋 Lemons are for cleaning. Or for cakes??"<br><br>
+      "A bit BEFORE that — about <strong>8:10</strong> — I heard a funny <strong>CREAK</strong> and a little 'oof!' from <strong>up high</strong>, by the big banner."<br><br>
+      "And at <strong>8:50</strong> the piano lid was open and <strong>GOLD was shining inside the piano</strong>!! Gold in the piano?? Or lemons?? I am confused."
+    </div>
+    <p>Three little observations. Each one is a thread — pull them gently, detectives.</p>
+  </div>
+</div>
+
+<!-- CLUE 9 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 9 — The Caretaker's Cupboard List</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <table class="chart">
+      <tr><th class="l">Item</th><th class="l">Status</th></tr>
+      <tr><td class="l">Lemon cleaning spray</td><td class="l">✓ In stock</td></tr>
+      <tr><td class="l">Broom</td><td class="l">✓</td></tr>
+      <tr><td class="l">Dustpan</td><td class="l">✓</td></tr>
+      <tr><td class="l">Step-ladder</td><td class="l">⚠️ ONE LEG WOBBLY — careful!</td></tr>
+      <tr><td class="l">Ladder hook (for the fan pull-cord)</td><td class="l">❌ BROKEN — new one on order</td></tr>
+      <tr><td class="l">Spare fan pull-cord</td><td class="l">❌ OUT OF STOCK</td></tr>
+      <tr><td class="l">Tall ladder</td><td class="l">In the STORE ROOM (key on the key board)</td></tr>
+    </table>
+    <p>So if somebody had to fix the fan's pull-cord this morning, the proper tool was <strong>broken</strong>… they would have to improvise with something long, light, and hook-shaped. What in the hall is long and light — with a loop at one end, like a hook?</p>
+  </div>
+</div>
+
+<!-- CLUE 10 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 10 — The Hall Key Log</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Every key in the hall hangs on the key board by the door, and every borrowing is written in the log book:</p>
+    <table class="chart">
+      <tr><th class="l">Key</th><th class="l">Out</th><th class="l">In</th></tr>
+      <tr><td class="l">Front door key</td><td class="l" colspan="2">With Pip all morning (he opened up)</td></tr>
+      <tr><td class="l">Practise Room 2 key</td><td class="l">8:15 — Marco</td><td class="l">8:55 — Marco</td></tr>
+      <tr><td class="l">Store room key</td><td class="l">8:14 — Pip</td><td class="l">8:27 — Pip</td></tr>
+      <tr><td class="l">Back door key</td><td class="l" colspan="2">On its hook all morning — never taken</td></tr>
+    </table>
+    <p>Logs don't have opinions, detectives. Logs just remember.</p>
+  </div>
+</div>
+
+<!-- CLUE 11 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 11 — The Shoe Print Chart</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Detective worksheet: the soles of all three suspects' shoes. Match them to the clear footprint in Clue 3!</p>
+    <table class="chart">
+      <tr><th>BELLA</th><th>MARCO</th><th>PIP</th></tr>
+      <tr>
+        <td>
+          <svg width="80" height="135" viewBox="0 0 60 120" aria-label="Bella's sole: smooth with dots">
+            <path d="M30 8 C 46 8 52 30 49 56 C 46 84 40 100 30 100 C 20 100 14 84 11 56 C 8 30 14 8 30 8 Z" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+            <g fill="#1a1a1a"><circle cx="22" cy="30" r="3"/><circle cx="38" cy="30" r="3"/><circle cx="30" cy="48" r="3"/><circle cx="22" cy="66" r="3"/><circle cx="38" cy="66" r="3"/><circle cx="30" cy="86" r="3"/></g>
+          </svg><br>Smooth with <strong>dots</strong>
+        </td>
+        <td>
+          <svg width="80" height="135" viewBox="0 0 60 120" aria-label="Marco's sole: wavy lines">
+            <path d="M30 8 C 46 8 52 30 49 56 C 46 84 40 100 30 100 C 20 100 14 84 11 56 C 8 30 14 8 30 8 Z" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+            <g fill="none" stroke="#1a1a1a" stroke-width="2.2"><path d="M16 26 Q 23 20 30 26 T 44 26"/><path d="M15 44 Q 22 38 30 44 T 45 44"/><path d="M15 62 Q 22 56 30 62 T 45 62"/><path d="M17 80 Q 24 74 30 80 T 43 80"/></g>
+          </svg><br><strong>Wavy lines</strong>
+        </td>
+        <td>
+          <svg width="80" height="135" viewBox="0 0 60 120" aria-label="Pip's sole: star on the heel">
+            <path d="M30 8 C 46 8 52 30 49 56 C 46 84 40 100 30 100 C 20 100 14 84 11 56 C 8 30 14 8 30 8 Z" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+            <path d="M16 30 H 44 M16 46 H 44" stroke="#1a1a1a" stroke-width="2.2"/>
+            <polygon points="30,78 32.6,85.4 40.4,85.6 34.2,90.4 36.4,98 30,93.6 23.6,98 25.8,90.4 19.6,85.6 27.4,85.4" fill="#1a1a1a"/>
+          </svg><br>A <strong>STAR</strong> heel ⭐
+        </td>
+      </tr>
+    </table>
+    <p>Now look back at the one clear footprint in Clue 3. Whose heel made that little shape?</p>
+  </div>
+</div>
+
+<!-- CLUE 12 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 12 — Nora's Drawing (8:30)</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <div class="drawing">
+      <svg width="100%" height="280" viewBox="0 0 640 340" aria-label="Nora's drawing of the hall at 8:30, with a golden curve peeking over the top of the banner">
+        <rect x="30" y="30" width="580" height="270" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+        <line x1="30" y1="252" x2="610" y2="252" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- trophy case with star -->
+        <rect x="56" y="150" width="76" height="102" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+        <polygon points="94,182 97,191 106,191 99,196.5 101.5,205.5 94,200.5 86.5,205.5 89,196.5 82,191 91,191" fill="#f2b705" stroke="#1a1a1a" stroke-width="1.4"/>
+        <text x="52" y="272" font-size="13" font-family="Comic Sans MS, cursive">the case</text>
+        <!-- fan above banner -->
+        <circle cx="330" cy="52" r="9" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+        <g stroke="#1a1a1a" stroke-width="2.5"><path d="M330 52 L330 34"/><path d="M330 52 L348 60"/><path d="M330 52 L312 60"/></g>
+        <text x="356" y="48" font-size="13" font-family="Comic Sans MS, cursive">the fan</text>
+        <!-- golden curve peeking over the banner's top edge -->
+        <path d="M288 96 C 288 74, 312 66, 322 80 C 330 91, 322 100, 314 96" fill="none" stroke="#f2b705" stroke-width="6" stroke-linecap="round"/>
+        <!-- banner -->
+        <line x1="212" y1="98" x2="470" y2="98" stroke="#1a1a1a" stroke-width="3"/>
+        <rect x="222" y="98" width="230" height="86" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+        <text x="248" y="134" font-size="17" font-family="Comic Sans MS, cursive">BAKING</text>
+        <text x="240" y="160" font-size="17" font-family="Comic Sans MS, cursive">CONTEST</text>
+        <text x="222" y="206" font-size="13" font-family="Comic Sans MS, cursive">the big banner</text>
+        <!-- piano -->
+        <rect x="492" y="176" width="92" height="76" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+        <line x1="492" y1="176" x2="526" y2="138" stroke="#1a1a1a" stroke-width="2.5"/>
+        <text x="500" y="272" font-size="13" font-family="Comic Sans MS, cursive">the piano</text>
+        <!-- Nora's arrow to the golden curve -->
+        <path d="M210 60 C 236 52, 258 58, 278 76" fill="none" stroke="#b3001b" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <polygon points="278,76 268,74 274,84" fill="#b3001b"/>
+        <text x="86" y="66" font-size="14" font-family="Comic Sans MS, cursive" fill="#b3001b">what is THIS?</text>
+        <text x="470" y="322" font-size="14" font-family="Comic Sans MS, cursive">by Nora, 8:30</text>
+      </svg>
+    </div>
+    <p>Nora drew the hall at <strong>8:30</strong> for the drawing contest. She draws <em>everything</em> she sees — even things grown-ups walk straight past. Look very carefully at the top of the banner…</p>
+  </div>
+</div>
+
+<!-- CLUE 13 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 13 — The Hall Map</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <svg width="100%" height="330" viewBox="0 0 640 400" aria-label="Hall floor plan">
+      <rect x="10" y="10" width="620" height="380" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+      <rect x="40" y="10" width="90" height="12" fill="#1a1a1a"/>
+      <text x="40" y="42" font-size="14" font-family="Trebuchet MS" font-weight="bold">BACK DOOR</text>
+      <rect x="150" y="28" width="140" height="52" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="160" y="50" font-size="12" font-family="Trebuchet MS" font-weight="bold">KITCHENETTE</text>
+      <text x="160" y="68" font-size="11" font-family="Trebuchet MS">(freezer with the ice)</text>
+      <rect x="150" y="88" width="140" height="44" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="160" y="108" font-size="12" font-family="Trebuchet MS" font-weight="bold">STORE ROOM</text>
+      <text x="160" y="124" font-size="11" font-family="Trebuchet MS">(tall ladder lives here)</text>
+      <rect x="330" y="30" width="280" height="90" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="345" y="55" font-size="14" font-family="Trebuchet MS" font-weight="bold">STAGE</text>
+      <rect x="520" y="70" width="70" height="38" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="528" y="93" font-size="12" font-family="Trebuchet MS">PIANO 🎹</text>
+      <rect x="470" y="230" width="140" height="120" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="482" y="255" font-size="13" font-family="Trebuchet MS" font-weight="bold">PRACTISE</text>
+      <text x="482" y="273" font-size="13" font-family="Trebuchet MS" font-weight="bold">ROOM 2</text>
+      <text x="482" y="295" font-size="11" font-family="Trebuchet MS">(door to corridor only —</text>
+      <text x="482" y="310" font-size="11" font-family="Trebuchet MS">NO door into the hall!)</text>
+      <rect x="540" y="350" width="40" height="10" fill="#1a1a1a"/>
+      <text x="520" y="378" font-size="11" font-family="Trebuchet MS">door to corridor</text>
+      <rect x="40" y="270" width="110" height="55" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+      <text x="50" y="293" font-size="13" font-family="Trebuchet MS" font-weight="bold">TROPHY</text>
+      <text x="50" y="310" font-size="13" font-family="Trebuchet MS" font-weight="bold">CASE 🏆</text>
+      <rect x="168" y="286" width="86" height="30" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="174" y="300" font-size="11" font-family="Trebuchet MS" font-weight="bold">CAKE TABLE</text>
+      <text x="174" y="313" font-size="10" font-family="Trebuchet MS">(flour spill ✱ here)</text>
+      <rect x="300" y="330" width="130" height="34" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="306" y="346" font-size="11" font-family="Trebuchet MS" font-weight="bold">DRAWING CORNER</text>
+      <text x="306" y="360" font-size="10" font-family="Trebuchet MS">(sees both doors)</text>
+      <rect x="60" y="378" width="100" height="12" fill="#1a1a1a"/>
+      <text x="52" y="368" font-size="13" font-family="Trebuchet MS" font-weight="bold">ENTRANCE</text>
+      <circle cx="180" cy="180" r="42" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+      <g stroke="#1a1a1a" stroke-width="2.5"><path d="M180 180 L180 146"/><path d="M180 180 L210 197"/><path d="M180 180 L150 197"/></g>
+      <circle cx="180" cy="180" r="6" fill="#1a1a1a"/>
+      <text x="118" y="245" font-size="13" font-family="Trebuchet MS" font-weight="bold">CEILING FAN</text>
+      <text x="100" y="262" font-size="11" font-family="Trebuchet MS">(on the ceiling, ~3 m up,</text>
+      <text x="100" y="277" font-size="11" font-family="Trebuchet MS">right by the trophy case)</text>
+      <rect x="232" y="140" width="16" height="95" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="256" y="172" font-size="12" font-family="Trebuchet MS" font-weight="bold">CONTEST BANNER</text>
+      <text x="256" y="189" font-size="11" font-family="Trebuchet MS">(hangs on a rail IN FRONT</text>
+      <text x="256" y="204" font-size="11" font-family="Trebuchet MS">of the fan — the pull-cord hook</text>
+      <text x="256" y="219" font-size="11" font-family="Trebuchet MS">is in the space BEHIND it)</text>
+      <g fill="#999"><circle cx="120" cy="255" r="4"/><circle cx="105" cy="225" r="4"/><circle cx="95" cy="195" r="4"/><circle cx="88" cy="165" r="4"/><circle cx="82" cy="135" r="4"/><circle cx="80" cy="105" r="4"/><circle cx="82" cy="75" r="4"/><circle cx="85" cy="50" r="4"/></g>
+    </svg>
+    <p>Read the map like a detective: the banner hangs on a rail <strong>in front of the fan</strong>. Between the banner cloth and the fan there is a <strong>narrow space</strong> — and you can't see into it from the hall. The fan's pull-cord hook is in that space. The dotted trail is the flour footprints (Clue 3): from the trophy case, past the fan, to the back door and the kitchenette beside it.</p>
+  </div>
+</div>
+
+<!-- TIMELINE WORKSHEET -->
+<div class="card">
+  <h2 style="margin-top:0;">🕐 Detective's Timeline</h2>
+  <p>Real detectives build the morning before they accuse anyone. Fill in each row as you investigate — <em>what happened, who was there, and which clue says so</em>. (This worksheet is not scored. It's your thinking tool — and stuck detectives should look for the clue they haven't used yet!)</p>
+  <table class="chart timeline">
+    <tr><th>Time</th><th class="l">What happened?</th><th class="l">Who was there?</th><th class="l">Clue №</th></tr>
+    <tr><td>7:30</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>7:35</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>7:50</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>8:00</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>8:05</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>~8:10</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>8:12</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>8:15</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>8:20</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>8:30</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>8:50</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>8:55</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>9:00</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+  </table>
+</div>
+
+<!-- DETECTIVE REPORT -->
+<div class="card" id="reportCard">
+  <h2 style="margin-top:0;">🕵️ Detective Report</h2>
+  <p>Fill in all three answers, detectives — then check them. Choose carefully: once you open the solution, the case is closed!</p>
+
+  <label for="teamName">Detective team name (optional)</label>
+  <input type="text" id="teamName" placeholder="e.g. The Maple Street Sleuths">
+
+  <label for="who">1) WHO took the Golden Whisk?</label>
+  <select id="who">
+    <option value="">— choose a suspect —</option>
+    <option value="bella">Bella the Baker took it</option>
+    <option value="marco">Marco the Musician took it</option>
+    <option value="pip">Pip the Caretaker took it</option>
+    <option value="nobody">Nobody took it — it's lost</option>
+  </select>
+
+  <label for="where">2) WHERE is the whisk right now?</label>
+  <select id="where">
+    <option value="">— choose a place —</option>
+    <option value="backdoor">Carried out of the hall through the back door and hidden outside</option>
+    <option value="piano">Hidden inside the stage piano, tucked underneath its raised lid</option>
+    <option value="fan">Hanging up high by the ceiling fan, hidden behind the big banner</option>
+    <option value="storeroom">Locked away in the store room, standing next to the tall ladder</option>
+    <option value="kitchen">Put away in a kitchenette cupboard, behind the plates and cups</option>
+  </select>
+
+  <label for="why">3) WHY did they take it?</label>
+  <select id="why">
+    <option value="">— choose a reason —</option>
+    <option value="sell">To keep the trophy and sell it later for money</option>
+    <option value="cancel">To ruin the contest so nobody could win it</option>
+    <option value="tool">To use it as a tool to mend the fan's pull-cord</option>
+    <option value="joke">To play a trick on the Mayor, just for a laugh</option>
+  </select>
+
+  <label for="sure">How sure are you?</label>
+  <select id="sure">
+    <option value="1">☆ — just guessing</option>
+    <option value="2">☆☆ — a little sure</option>
+    <option value="3">☆☆☆ — quite sure</option>
+    <option value="4">☆☆☆☆ — very sure</option>
+    <option value="5">☆☆☆☆☆ — detective-certain!</option>
+  </select>
+
+  <button class="check" id="checkBtn" type="button">🔍 Check My Answer</button>
+  <p class="locked-note" id="needAll" style="display:none; color:#b3001b;">Please answer all three questions first!</p>
+
+  <div id="confirmBox">
+    <p style="font-size:18px; margin:4px 0;"><strong>🛑 Are you sure, detective?</strong></p>
+    <p>Opening the solution ends the case — no more investigating after this!</p>
+    <button id="yesBtn" type="button">Yes — reveal the solution</button>
+    <button id="noBtn" type="button">Not yet — keep thinking</button>
+  </div>
+</div>
+
+<!-- SOLUTION -->
+<div class="card" id="solution">
+  <h2 style="margin-top:0;">✅ The Solution</h2>
+  <div class="verdict" id="verdict"></div>
+  <p><strong>WHO:</strong> Pip the Caretaker took the Golden Whisk.<br>
+  <strong>WHERE:</strong> It never left the hall. It is hanging by its own hanging loop on the ceiling fan's pull-cord hook — <strong>in the narrow space between the contest banner and the fan</strong>, hidden behind the banner cloth.<br>
+  <strong>WHY:</strong> Pip didn't steal it. He <em>borrowed</em> it, at about 8:10, as an improvised hook to fix the fan's snapped pull-cord before the contest — then the wobbly step-ladder slipped, he twisted his ankle, and he couldn't climb back up to fetch it down. He tried to put it right himself, was too embarrassed to tell anyone, and hoped his ankle would ease before noon.</p>
+
+  <div class="herrings">
+    <h3 style="margin-top:0;">🚧 Three false trails — and the clues that cleared them</h3>
+    <ul>
+      <li><strong>"Marco took it for the stage!"</strong> His doodle called the whisk "shiny!" (Clue 5), and gold was seen shining in his piano (Clue 8). But the key log and his booking slip lock him in Practise Room 2 from 8:15 to 8:55 (Clues 10 + 5), the map shows Room 2 has no door into the hall (Clue 13), the 8:05 photo shows him at the piano (Clue 7), and Mum heard him playing there without a single stop right through the crucial minutes around 8:10 (Clue 6) — and the flour footprints have a star heel, while Marco's soles are wavy lines (Clues 3 + 11).</li>
+      <li><strong>"Bella sneaked back — and the lemon smell is her cakes!"</strong> The village whisper said she wanted the contest cancelled. But her own cake menu lists six cakes — and not one is lemon (Clue 4); her shop receipt is timed 8:07 (Clue 4); the sign-in sheet shows she never came back and the back door stayed shut (Clue 6); and her soles are smooth with dots — not the star heel in the flour (Clues 3 + 11).</li>
+      <li><strong>"The whisk is hidden inside the piano!"</strong> Nora really did see gold shining in the open piano at 8:50 (Clue 8). But the tuner's card explains it: the piano's <em>own</em> golden frame gleams in the sun when the lid is up (Clue 5) — and Marco's set list says he left the lid up on purpose, for a brighter sound (Clue 5).</li>
+    </ul>
+  </div>
+
+  <h3>🔍 How you could have known</h3>
+  <ol>
+    <li><strong>The window is after 8:05.</strong> The whisk was in its case at 7:35 (Clue 2) — and it is still there in Mum's photo at 8:05 (Clue 7). It was gone at 9:00 (Clue 1). So it was taken between 8:05 and 9:00.</li>
+    <li><strong>It never left the hall.</strong> From 8:05 the drawing corner watched the front door, and the back door stayed shut all morning (Clue 6). The key log agrees: the back-door key never left its hook (Clue 10). Nobody carried the whisk out — it is still inside.</li>
+    <li><strong>Bella is ruled out.</strong> Her receipt is timed 8:07 (Clue 4) and the sign-in sheet shows she never returned (Clue 6). And the footprints made through her spilled flour have a star heel — Bella's soles are smooth with dots (Clues 3 + 11).</li>
+    <li><strong>Marco is ruled out.</strong> His booking slip puts him in Practise Room 2 from 8:15 to 8:55 (Clue 5), the key log says exactly the same (Clue 10), and the map shows Room 2 has no door into the hall (Clue 13). Before that, the 8:05 photo shows him at the piano (Clue 7) — and his wavy soles don't match the footprints either (Clues 3 + 11).</li>
+    <li><strong>The lemon smell is cleaning spray.</strong> Nora smelled lemons at 8:20 (Clue 8). Bella's menu has no lemon cake (Clue 4) — but the caretaker's cupboard holds lemon cleaning spray (Clue 9). The smell is the caretaker's cleaning at work in the hall — not a baker's trail, and not somebody running away.</li>
+    <li><strong>Pip was at the case — and he got hurt.</strong> The one clear footprint has a star heel, and only Pip's shoes have a star heel (Clues 3 + 11). At about 8:10 Nora heard a creak and a little "oof!" up high by the banner (Clue 8) — and at 8:12 the sign-in sheet records Pip limping past, hands empty, holding his ankle (Clue 6).</li>
+    <li><strong>The twist: compare the two photos.</strong> At 8:05 the fan's pull-cord hangs long, its tassel showing below the banner (Clue 7). At 9:05 the cord is short — its end has vanished up behind the banner (Clue 3). Between the two photos, nobody carried anything out of the hall (step 2)… but somebody <em>worked on the fan</em>.</li>
+    <li><strong>Why a whisk?</strong> The proper ladder hook for the fan cord was broken, and the spare cord was out of stock (Clue 9). Pip's checklist ends with an unticked job — "fetch the tall ladder" (Clue 2) — and the key log shows he did take the store-room key from 8:14 to 8:27 (Clue 10) — but Mum, watching from the drawing corner, saw him come back carrying nothing at all: no ladder (Clue 6). With his twisted ankle, he couldn't carry it. The only long, light, hook-shaped thing in the hall was the Golden Whisk itself (Clue 9).</li>
+    <li><strong>Where — exactly.</strong> Nora's drawing from 8:30 shows a little golden curve peeking over the top of the banner (Clue 12). The map shows why nobody else saw it: the banner hangs on a rail in front of the fan, and the fan's pull-cord hook sits in the narrow space between the banner and the fan (Clue 13). That is where the whisk still hangs — hooked on the pull-cord, hidden behind the banner.</li>
+  </ol>
+  <p><em>The biggest secret of detective work: the person who looks most suspicious is often just the person who was doing their job. Pip's mistake wasn't taking the whisk — it was not telling anyone. In Maplebrook, we always tell a friend!</em></p>
+  <p><strong>🎉 The contest is saved! Fetch the whisk down carefully — with the tall ladder, and a friend to hold it steady — and let the baking begin!</strong></p>
+</div>
+
+<p style="text-align:center; color:#555; font-family:'Trebuchet MS',sans-serif; font-size:13px;">Family Quest · Case #1 — free test case. The full adventure has 12 cases!</p>
+
+</div>
+
+<script>
+(function () {
+  var opened = {};
+  var cards = document.querySelectorAll('[data-clue]');
+  var progress = document.getElementById('progress');
+  function updateProgress() {
+    var n = Object.keys(opened).length;
+    progress.textContent = 'Clues opened: ' + n + ' / 13' + (n === 13 ? ' — time to build your timeline and write your Detective Report! 🕵️' : '');
+  }
+  cards.forEach(function (card, i) {
+    var state = card.querySelector('.state');
+    card.querySelector('.head').addEventListener('click', function () {
+      card.classList.toggle('open');
+      var isOpen = card.classList.contains('open');
+      if (isOpen) { opened[i] = true; }
+      state.textContent = isOpen ? 'Opened ✓ (tap to close)' : 'Tap to open';
+      updateProgress();
+    });
+  });
+
+  var checkBtn = document.getElementById('checkBtn');
+  var confirmBox = document.getElementById('confirmBox');
+  var needAll = document.getElementById('needAll');
+  var solution = document.getElementById('solution');
+  var verdict = document.getElementById('verdict');
+
+  checkBtn.addEventListener('click', function () {
+    var who = document.getElementById('who').value;
+    var where = document.getElementById('where').value;
+    var why = document.getElementById('why').value;
+    if (!who || !where || !why) {
+      needAll.style.display = 'block';
+      confirmBox.style.display = 'none';
+      return;
+    }
+    needAll.style.display = 'none';
+    confirmBox.style.display = 'block';
+    confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('noBtn').addEventListener('click', function () {
+    confirmBox.style.display = 'none';
+    document.getElementById('reportCard').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('yesBtn').addEventListener('click', function () {
+    var score = 0;
+    if (document.getElementById('who').value === 'pip') score++;
+    if (document.getElementById('where').value === 'fan') score++;
+    if (document.getElementById('why').value === 'tool') score++;
+    var team = document.getElementById('teamName').value.trim();
+    var name = team ? 'Well done, ' + team + '! ' : '';
+    if (score === 3) {
+      verdict.textContent = '🏆 ' + name + 'CASE SOLVED — 3 out of 3! The Mayor is delighted. Maplebrook salutes you, detectives!';
+    } else if (score === 2) {
+      verdict.textContent = '🔎 ' + name + 'So close — 2 out of 3! Read the full solution below to see the one piece that slipped away.';
+    } else if (score === 1) {
+      verdict.textContent = '🧩 ' + name + '1 out of 3 — a tricky case! The full solution below shows how the clues fit together.';
+    } else {
+      verdict.textContent = '🌱 ' + name + '0 out of 3 this time — every great detective starts somewhere! Read the solution below, then try Case #2 when it arrives.';
+    }
+    confirmBox.style.display = 'none';
+    solution.style.display = 'block';
+    solution.scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
