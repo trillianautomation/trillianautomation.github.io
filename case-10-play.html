@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Quest — Case #10: The Museum's Wandering Knight (Play Online)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a; margin: 0; background: #f3f1e3; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 48px; }
+  h1, h2, h3, button { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  header { text-align: center; padding: 18px 0 4px; }
+  .series { letter-spacing: 3px; text-transform: uppercase; font-size: 13px; font-family: 'Trebuchet MS', sans-serif; }
+  h1 { font-size: 32px; margin: 6px 0 2px; line-height: 1.15; }
+  .sub { font-style: italic; color: #444; }
+  .card { background: #fffdf5; border: 2px solid #1a1a1a; border-radius: 10px; padding: 16px 18px; margin: 14px 0; box-shadow: 3px 3px 0 rgba(0,0,0,.18); }
+  .promise { border-style: dashed; }
+  .progress { font-family: 'Trebuchet MS', sans-serif; font-size: 14px; text-align: center; margin: 10px 0 0; }
+  .clue { cursor: pointer; }
+  .clue .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .clue .head h3 { margin: 0; font-size: 18px; }
+  .clue .state { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; white-space: nowrap; border: 2px solid #1a1a1a; border-radius: 20px; padding: 2px 10px; background: #ffe9a8; }
+  .clue.open .state { background: #bfe8bf; }
+  .clue .body { display: none; margin-top: 12px; border-top: 1.5px dashed #999; padding-top: 12px; line-height: 1.55; }
+  .clue.open .body { display: block; }
+  table.chart { border-collapse: collapse; width: 100%; margin: 8px 0; }
+  table.chart th, table.chart td { border: 1.5px solid #1a1a1a; padding: 7px; text-align: center; font-size: 14px; }
+  table.chart td.l, table.chart th.l { text-align: left; }
+  .note { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-size: 17px; line-height: 1.6; background: #fff; border: 1.5px solid #1a1a1a; padding: 10px 14px; }
+  .receipt, .slip, .tuner { font-family: 'Courier New', monospace; background: #fff; border: 1.5px dashed #1a1a1a; padding: 10px 14px; font-size: 14px; margin-top: 10px; }
+  .menu { background: #fff; border: 1.5px solid #1a1a1a; padding: 10px 14px; margin-top: 10px; }
+  .photo { background: #22303c; color: #eee; border-radius: 8px; padding: 12px 14px; }
+  .photo .cap { font-family: 'Trebuchet MS', sans-serif; font-size: 13.5px; }
+  .drawing { background: #fff; border: 1.5px solid #1a1a1a; border-radius: 6px; padding: 10px 12px; }
+  label { display: block; font-family: 'Trebuchet MS', sans-serif; font-weight: bold; margin: 14px 0 5px; }
+  select, input[type=text] { width: 100%; font-size: 16px; padding: 9px; border: 2px solid #1a1a1a; border-radius: 6px; background: #fff; font-family: inherit; }
+  table.timeline input[type=text] { font-size: 14px; padding: 6px; }
+  button.check { display: block; width: 100%; margin-top: 20px; font-size: 19px; font-weight: bold; padding: 13px; background: #f2b705; border: 2.5px solid #1a1a1a; border-radius: 10px; cursor: pointer; }
+  button.check:hover { background: #ffc91f; }
+  #confirmBox { display: none; margin-top: 16px; border: 3px solid #b3001b; background: #fff3f3; border-radius: 10px; padding: 14px 16px; text-align: center; }
+  #confirmBox button { font-size: 16px; padding: 9px 18px; margin: 6px; border: 2px solid #1a1a1a; border-radius: 8px; cursor: pointer; }
+  #yesBtn { background: #b3001b; color: #fff; font-weight: bold; }
+  #noBtn { background: #fff; }
+  #solution { display: none; }
+  #solution ol, #solution ul { padding-left: 20px; }
+  #solution li { margin-bottom: 8px; line-height: 1.5; }
+  .verdict { font-family: 'Trebuchet MS', sans-serif; font-size: 17px; text-align: center; border: 2px dashed #1a1a1a; border-radius: 8px; padding: 10px; margin-bottom: 12px; background: #fffbe8; }
+  .herrings { background: #fdf1ec; border: 1.5px dashed #b3541e; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .locked-note { text-align: center; color: #555; font-size: 14px; font-family: 'Trebuchet MS', sans-serif; }
+  .mirror { display: inline-block; transform: scaleX(-1); font-family: 'Trebuchet MS', sans-serif; font-weight: bold; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="series">★ Family Quest ★</div>
+  <svg width="120" height="130" viewBox="0 0 120 132" aria-label="Sir Roland, the museum's little wooden knight, holding a shield with a red star">
+    <rect x="52" y="6" width="16" height="10" fill="#b3001b" stroke="#1a1a1a" stroke-width="1.6"/>
+    <path d="M38 44 C 38 24, 46 16, 60 16 C 74 16, 82 24, 82 44 L 82 50 L 38 50 Z" fill="#c8ccd2" stroke="#1a1a1a" stroke-width="2"/>
+    <rect x="38" y="42" width="44" height="6" fill="#9aa0a8" stroke="#1a1a1a" stroke-width="1.6"/>
+    <rect x="52" y="30" width="16" height="5" fill="#22303c"/>
+    <path d="M46 50 L 74 50 L 78 84 L 42 84 Z" fill="#7a4a21" stroke="#1a1a1a" stroke-width="2"/>
+    <path d="M30 56 C 26 70, 28 82, 34 90 L 60 96 L 86 90 C 92 82, 94 70, 90 56 C 76 50, 44 50, 30 56 Z" fill="#2f5aa8" stroke="#1a1a1a" stroke-width="2.2"/>
+    <path d="M60 60 L 64 72 L 77 73 L 67 81 L 70 94 L 60 87 L 50 94 L 53 81 L 43 73 L 56 72 Z" fill="#e03a2f" stroke="#1a1a1a" stroke-width="1.4"/>
+    <line x1="88" y1="52" x2="102" y2="30" stroke="#1a1a1a" stroke-width="3"/>
+    <path d="M102 30 L 106 20 L 110 32 L 104 38 Z" fill="#c8ccd2" stroke="#1a1a1a" stroke-width="1.4"/>
+    <rect x="46" y="98" width="10" height="22" fill="#5a4632" stroke="#1a1a1a" stroke-width="1.8"/>
+    <rect x="64" y="98" width="10" height="22" fill="#5a4632" stroke="#1a1a1a" stroke-width="1.8"/>
+    <rect x="30" y="122" width="60" height="5" fill="#a9713a" stroke="#1a1a1a" stroke-width="1.6"/>
+  </svg>
+  <h1>The Museum's Wandering Knight</h1>
+  <p class="sub">Case #10 · A Maplebrook Mystery · 1–4 detectives, ages 8+ (with a Detective+ layer for older kids, 10+, and grown-ups) · 45–60 minutes · ★★★ Hard</p>
+</header>
+
+<div class="card">
+  <h3 style="margin-top:0;">Maplebrook needs you!</h3>
+  <p>🏰 The Maplebrook History Museum has a beloved mascot: <strong>Sir Roland, the little knight</strong> — a small wooden figure, 30 cm tall, with a painted shield. He stands on his plinth in the Knights' Hall, and on <strong>Saturday</strong> the new <strong>"Knights &amp; Castles"</strong> exhibition opens around him.</p>
+  <p>But Sir Roland has been <strong>wandering</strong>. On Tuesday morning he was found in the <strong>Pottery Room</strong>. On Wednesday morning he was found in the <strong>Costume Corner</strong>. And this morning — the morning after the school sleepover — his plinth is <strong>empty</strong>, and he is in <strong>no gallery at all</strong>. Knights cannot walk… can they?</p>
+  <p>Four people were around the knight this week: <strong>Curator Elena</strong>, <strong>Guide Tomas</strong>, <strong>Mr. Bruno</strong> the night cleaner, and <strong>Nora</strong> (age 11), a sleepover guest. Detectives, check <strong>all thirteen clues</strong>, build your timeline, and find Sir Roland before Saturday!</p>
+</div>
+<div class="card promise">
+  <strong>⭐ Your Detective Promise:</strong> Everyone in this story tells the truth about what they did — but nobody tells you <em>everything</em>. The clues do.
+</div>
+
+<p class="progress" id="progress">Clues opened: 0 / 13</p>
+
+<!-- CLUE 1 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 1 — The Museum Notice + Sleepover Poster</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p><strong>The notice pinned by the museum door — THIS WEEK:</strong></p>
+    <table class="chart">
+      <tr><td><strong>⭐</strong></td><td class="l"><strong>Sir Roland, the little knight</strong> — our beloved mascot! A small <strong>wooden figure, 30 cm tall</strong>, with a <strong>painted shield: a red star on blue</strong>. He stands on his plinth in the <strong>Knights' Hall</strong>.</td></tr>
+      <tr><td><strong>🌙</strong></td><td class="l"><strong>LAST NIGHT:</strong> the Maplebrook School Sleepover slept in the Knights' Hall!</td></tr>
+      <tr><td><strong>🏰</strong></td><td class="l"><strong>SATURDAY:</strong> our new exhibition <strong>"Knights &amp; Castles"</strong> opens!</td></tr>
+      <tr><td><strong>🗺️</strong></td><td class="l">We rearranged the museum <strong>in the spring</strong> — pick up the <strong>NEW blue floor plan</strong> at the desk. The rooms have new names!</td></tr>
+    </table>
+    <p><strong>Detectives' note:</strong> Sir Roland stood on his plinth at <strong>18:30</strong> last night, when the sleepover children arrived. This morning at <strong>08:15</strong> the plinth was empty. Four people were around the knight this week: Curator Elena, Guide Tomas, Mr. Bruno the night cleaner, and Nora (age 11), a sleepover guest.</p>
+  </div>
+</div>
+
+<!-- CLUE 2 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 2 — The Gallery Log: Three Mornings</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>The museum's <strong>gallery logbook</strong> — three mornings, three different handwritings:</p>
+    <div class="receipt">
+      TUESDAY 08:05 — Sir Roland found in the POTTERY ROOM (Tomas, opening round). Returned to his plinth 09:10.<br><br>
+      WEDNESDAY 08:20 — Sir Roland found in the COSTUME CORNER (Elena). Carried back to his plinth.<br><br>
+      THURSDAY 08:15 — Sir Roland NOT on his plinth. Not in any gallery. Club called! (Elena)
+    </div>
+    <p>And a note at the bottom of the page, in pencil:</p>
+    <div class="note">
+      "Three mornings running. Is our knight walking in his sleep?"
+    </div>
+    <p>Three mornings, detectives. Two strange rooms… and today, nowhere at all.</p>
+  </div>
+</div>
+
+<!-- CLUE 3 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 3 — Curator Elena's Statement Card</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Curator Elena wrote her statement in quick, busy handwriting:</p>
+    <div class="note">
+      "I am preparing the new 'Knights &amp; Castles' exhibition — it opens on Saturday, and half the museum is upside down because of it. On Wednesday morning I found Sir Roland in the Costume Corner myself, and carried him back to his plinth with my own hands. This morning I did my restoration intake first, as always — I logged everything waiting on the restoration bench: two donated vases, a torn banner for repair, and one wrapped figure I haven't assessed yet. Then I checked the galleries — and Sir Roland's plinth was EMPTY. He was in no gallery. I called the Club at once. I would never hide our knight — Saturday is coming, and an exhibition about knights needs its knight!"
+    </div>
+    <p>Half the museum upside down, detectives. And a curator in a hurry…</p>
+  </div>
+</div>
+
+<!-- CLUE 4 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 4 — Guide Tomas's Statement Card</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Guide Tomas wrote his statement on the back of a tour leaflet:</p>
+    <div class="note">
+      "I tell Sir Roland's story on my tours — the children love him. On Monday I borrowed him for a school tour, with the loans form signed, and brought him back at 12:15, as the register shows. On Tuesday morning I found him standing in the Pottery Room on my opening round — third room I checked, and there he was among the bowls! I carried him back to his plinth myself. On Wednesday I did my afternoon tour and went home at half past five — the sleepover was the teachers' evening, not mine. As for Mr. Bruno — he has dusted this museum for twenty years and knows every corner of it. The old museum, anyway."
+    </div>
+    <p>"The old museum, anyway." What an odd thing to say, detectives…</p>
+  </div>
+</div>
+
+<!-- CLUE 5 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 5 — Nora's Statement Card + Bedtime Drawing</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Nora (age 11), a sleepover guest, wrote her statement in pencil — and drew a picture to go with it:</p>
+    <div class="note">
+      "When we unrolled our sleeping bags in the Knights' Hall, Sir Roland was on his plinth. I drew him before bed — see? At nine o'clock I said goodnight to him, and he was still there. Just as I was falling asleep I heard a squeaky wheel, far away, like a trolley. In the night I woke up for water and the hall clock said ten to twelve — and the plinth was EMPTY. I did NOT hide him. He is too heavy to hide in a sleeping bag, and anyway I was asleep."
+    </div>
+    <div class="drawing">
+      <svg width="100%" height="170" viewBox="0 0 640 190" aria-label="Nora's bedtime drawing of the Knights' Hall: Sir Roland on his plinth, a row of sleeping bags below, and the hall clock showing nine o'clock">
+        <rect x="14" y="10" width="612" height="170" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+        <text x="30" y="34" font-size="14" font-family="Comic Sans MS, Segoe Print, cursive">THE KNIGHTS' HALL — by Nora, age 11</text>
+        <!-- clock -->
+        <circle cx="560" cy="52" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+        <line x1="560" y1="52" x2="560" y2="36" stroke="#1a1a1a" stroke-width="2.6"/>
+        <line x1="560" y1="52" x2="548" y2="58" stroke="#1a1a1a" stroke-width="2.6"/>
+        <text x="560" y="94" text-anchor="middle" font-size="11" font-family="Trebuchet MS">the hall clock — 9 o'clock</text>
+        <!-- plinth + knight -->
+        <rect x="96" y="96" width="54" height="56" fill="#a9713a" stroke="#1a1a1a" stroke-width="2.2"/>
+        <text x="123" y="166" text-anchor="middle" font-size="11" font-family="Trebuchet MS">his plinth</text>
+        <g transform="translate(103 34) scale(0.52)">
+          <path d="M38 44 C 38 24, 46 16, 60 16 C 74 16, 82 24, 82 44 L 82 50 L 38 50 Z" fill="#c8ccd2" stroke="#1a1a1a" stroke-width="3"/>
+          <path d="M30 56 C 26 70, 28 82, 34 90 L 60 96 L 86 90 C 92 82, 94 70, 90 56 C 76 50, 44 50, 30 56 Z" fill="#2f5aa8" stroke="#1a1a1a" stroke-width="3"/>
+          <path d="M60 60 L 64 72 L 77 73 L 67 81 L 70 94 L 60 87 L 50 94 L 53 81 L 43 73 L 56 72 Z" fill="#e03a2f" stroke="#1a1a1a" stroke-width="2"/>
+        </g>
+        <text x="123" y="30" text-anchor="middle" font-size="12" font-family="Comic Sans MS, Segoe Print, cursive">Sir Roland ✓</text>
+        <!-- sleeping bags -->
+        <g fill="#c95d7a" stroke="#1a1a1a" stroke-width="2">
+          <rect x="210" y="128" width="86" height="26" rx="12"/>
+          <rect x="316" y="128" width="86" height="26" rx="12" fill="#5aa75a"/>
+          <rect x="422" y="128" width="86" height="26" rx="12" fill="#9fc6e8"/>
+        </g>
+        <circle cx="228" cy="141" r="8" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="1.8"/>
+        <circle cx="334" cy="141" r="8" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="1.8"/>
+        <circle cx="440" cy="141" r="8" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="1.8"/>
+        <text x="360" y="172" text-anchor="middle" font-size="11" font-family="Trebuchet MS">our sleeping bags — mine is the pink one</text>
+      </svg>
+    </div>
+    <p>A squeaky wheel in the night, detectives — and an empty plinth at ten to twelve…</p>
+  </div>
+</div>
+
+<!-- CLUE 6 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 6 — The Loans Register</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>The museum's <strong>props loans book</strong>, kept at the desk. Everything borrowed is signed out — and signed back in:</p>
+    <div class="receipt">
+      MONDAY 10:00 — Sir Roland — borrowed by TOMAS (school tour) — RETURNED Monday 12:15 ✓ signed<br>
+      TUESDAY — the dragon costume — borrowed by the drama club — returned Tuesday 16:40 ✓<br>
+      WEDNESDAY — NO LOANS.
+    </div>
+    <p>Nobody signed Sir Roland out on Wednesday, detectives. And nobody signs him out at night, ever — the book lives at the desk, and night loans are not allowed.</p>
+  </div>
+</div>
+
+<!-- CLUE 7 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 7 — The Two Floor Plans ⭐ The Twist</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Two plans of the same museum. Read them <em>both</em>, very carefully…</p>
+    <div class="drawing">
+      <p style="margin:2px 0;"><strong>🗺️ THE NEW PLAN (blue — printed this spring)</strong></p>
+      <svg width="100%" height="150" viewBox="0 0 640 170" aria-label="The new blue floor plan: entrance hall, Pottery Room, Costume Corner, the Knights' Hall where Sir Roland's plinth stands, and upstairs the Restoration Room">
+        <rect x="20" y="30" width="130" height="60" fill="#dceef7" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="85" y="56" text-anchor="middle" font-size="12.5" font-family="Trebuchet MS" font-weight="bold">POTTERY ROOM</text>
+        <text x="85" y="74" text-anchor="middle" font-size="10.5" font-family="Trebuchet MS">the first room</text>
+        <rect x="170" y="30" width="130" height="60" fill="#dceef7" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="235" y="56" text-anchor="middle" font-size="12.5" font-family="Trebuchet MS" font-weight="bold">COSTUME CORNER</text>
+        <text x="235" y="74" text-anchor="middle" font-size="10.5" font-family="Trebuchet MS">costumes &amp; dressing-up</text>
+        <rect x="320" y="30" width="170" height="60" fill="#ffe9a8" stroke="#1a1a1a" stroke-width="2.4"/>
+        <text x="405" y="52" text-anchor="middle" font-size="13" font-family="Trebuchet MS" font-weight="bold">THE KNIGHTS' HALL</text>
+        <text x="405" y="70" text-anchor="middle" font-size="10.5" font-family="Trebuchet MS">⭐ Sir Roland's plinth stands HERE</text>
+        <rect x="510" y="30" width="110" height="60" fill="#dceef7" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="565" y="52" text-anchor="middle" font-size="12" font-family="Trebuchet MS" font-weight="bold">RESTORATION</text>
+        <text x="565" y="68" text-anchor="middle" font-size="12" font-family="Trebuchet MS" font-weight="bold">ROOM</text>
+        <text x="565" y="82" text-anchor="middle" font-size="10" font-family="Trebuchet MS">upstairs · staff only</text>
+        <text x="320" y="122" text-anchor="middle" font-size="11.5" font-family="Trebuchet MS">the entrance hall is below — the museum was rearranged in the spring</text>
+      </svg>
+    </div>
+    <div class="drawing" style="margin-top:10px;">
+      <p style="margin:2px 0;"><strong>🗺️ THE OLD PLAN (yellow — dated 2023, the one pinned in the cleaner's cupboard)</strong></p>
+      <svg width="100%" height="150" viewBox="0 0 640 170" aria-label="The old yellow floor plan from 2023: the first room is labelled The Knights' Hall, the Costume Corner is labelled The Armoury, the great hall is labelled The Great Hall, and upstairs is The Safe Room, where valuables sleep during events">
+        <rect x="20" y="30" width="130" height="60" fill="#f7ecc8" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="85" y="52" text-anchor="middle" font-size="12.5" font-family="Trebuchet MS" font-weight="bold">THE KNIGHTS'</text>
+        <text x="85" y="68" text-anchor="middle" font-size="12.5" font-family="Trebuchet MS" font-weight="bold">HALL</text>
+        <text x="85" y="82" text-anchor="middle" font-size="10" font-family="Trebuchet MS">the first room</text>
+        <rect x="170" y="30" width="130" height="60" fill="#f7ecc8" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="235" y="56" text-anchor="middle" font-size="12.5" font-family="Trebuchet MS" font-weight="bold">THE ARMOURY</text>
+        <text x="235" y="74" text-anchor="middle" font-size="10.5" font-family="Trebuchet MS">for the knight's things</text>
+        <rect x="320" y="30" width="170" height="60" fill="#f7ecc8" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="405" y="56" text-anchor="middle" font-size="13" font-family="Trebuchet MS" font-weight="bold">THE GREAT HALL</text>
+        <text x="405" y="74" text-anchor="middle" font-size="10.5" font-family="Trebuchet MS">for feasts and dances</text>
+        <rect x="510" y="30" width="110" height="60" fill="#f7ecc8" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="565" y="48" text-anchor="middle" font-size="12" font-family="Trebuchet MS" font-weight="bold">THE SAFE ROOM</text>
+        <text x="565" y="66" text-anchor="middle" font-size="9.5" font-family="Trebuchet MS">valuables sleep here</text>
+        <text x="565" y="79" text-anchor="middle" font-size="9.5" font-family="Trebuchet MS">during events</text>
+        <text x="320" y="122" text-anchor="middle" font-size="11.5" font-family="Trebuchet MS">same museum. same rooms. DIFFERENT NAMES.</text>
+      </svg>
+    </div>
+    <p>Same rooms, detectives — <strong>different names</strong>. Now read <strong>Clue 2</strong> again, and think about which plan a person might be using… 👀</p>
+  </div>
+</div>
+
+<!-- CLUE 8 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 8 — Elena's Exhibition Notebook</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>The curator's <strong>working notebook</strong> for the new exhibition — this week's pages:</p>
+    <div class="note">
+      "MONDAY — Exhibition plan: banners for the great hall, labels for the Armoury corner.<br>
+      TUESDAY 16:00 — Crates into the Pottery Room — labels, banners, spare plinths. Room FULL.<br>
+      WEDNESDAY — Found Sir Roland in the Costume Corner at opening — carried him back myself. Note: his plinth has a loose screw — ask Bruno to fix it.<br>
+      THURSDAY — Intake first, galleries second. Knight missing?! Club called."
+    </div>
+    <p>A room FULL of crates on Tuesday, detectives. Remember that…</p>
+  </div>
+</div>
+
+<!-- CLUE 9 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 9 — Mr. Bruno's Statement Card</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>Mr. Bruno, the night cleaner, wrote his statement slowly, in big careful letters:</p>
+    <div class="note">
+      "I have dusted this museum every night for twenty years. Sir Roland's plinth I dust every night — a knight should never stand in dust. I lift him down, I dust the plinth, and I put him back where he belongs, by the plan in my cupboard — the proper plan. On Monday I put him in the Knights' Hall, as always. On Tuesday the Knights' Hall was full of crates — full! — so I put him in the Armoury, like we did in the old days. Last night there was an event — children sleeping in the museum — and for events, the knight sleeps in the Safe Room, same as always. I left him on the workbench there and covered him with a dust cloth, to keep him clean. Nobody told me the rooms had new names. Rooms are rooms."
+    </div>
+    <p>Read it twice, detectives. Mr. Bruno has told you <em>everything</em> — in the room names of a plan from 2023…</p>
+  </div>
+</div>
+
+<!-- CLUE 10 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 10 — The Dusting Rota</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>The caretaker's <strong>rota card</strong> for the night cleaner, signed by Mr. Bruno himself:</p>
+    <table class="chart">
+      <tr><th class="l">When</th><th class="l">The job</th></tr>
+      <tr><td class="l"><strong>Every night, 20:00–22:30</strong></td><td class="l">Dust the galleries, in order.</td></tr>
+      <tr><td class="l"><strong>Every night</strong></td><td class="l">⭐ <strong>Sir Roland's plinth — dust NIGHTLY: lift the figure, dust the plinth, put the figure back.</strong></td></tr>
+      <tr><td class="l"><strong>Wednesday (sleepover night)</strong></td><td class="l">Knights' Hall LAST, <strong>21:45</strong>, quietly — the children will be asleep.</td></tr>
+    </table>
+    <p>And a note at the bottom, in the caretaker's handwriting:</p>
+    <div class="note">
+      "Bruno's trolley wheel squeaks — oil it on Friday."
+    </div>
+    <p>A squeaky trolley wheel, detectives. Where have you heard one of those before…?</p>
+  </div>
+</div>
+
+<!-- CLUE 11 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 11 — The Restoration Log ⭐ The Second Twist</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>The <strong>intake log</strong> for the Restoration Room, in Elena's handwriting. Everything left on the workbench gets logged before it is assessed:</p>
+    <div class="receipt">
+      MONDAY — Donated vase, chipped — to assess.<br>
+      WEDNESDAY — Torn banner from the great hall — for repair.<br>
+      THURSDAY 08:10 — № 214 — UNIDENTIFIED OBJECT: small wooden figure, about 30 cm, painted shield with a red star, wrapped in a dust cloth, found on the workbench. Donation? To assess.
+    </div>
+    <p>Wait, detectives. Read that last entry again. <em>Small wooden figure. About 30 cm. Painted shield with a red star.</em> Now read <strong>Clue 1</strong> again… 👀</p>
+  </div>
+</div>
+
+<!-- CLUE 12 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 12 — The Morning Search Note</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>On Thursday at <strong>08:30</strong>, the sleepover teacher, Mrs. Lane, wrote down the search:</p>
+    <div class="note">
+      "We searched the Knights' Hall — every sleeping bag shaken out, with the children's help. The lost-property box: umbrellas, one glove, no knight. The café and the cloakroom: no knight. We did NOT search the Restoration Room — it is staff-only and was locked, and Elena had logged everything on its bench this morning: donations, she said."
+    </div>
+    <p>Everywhere was searched, detectives — except one locked room, whose bench had already been… <em>logged</em>.</p>
+  </div>
+</div>
+
+<!-- CLUE 13 -->
+<div class="card clue" data-clue>
+  <div class="head"><h3>🔎 Clue 13 — The Key &amp; Alarm Log ⭐ Detective+</h3><span class="state">Tap to open</span></div>
+  <div class="body">
+    <p>The museum's <strong>key log</strong> for Wednesday — every key that opened the museum, signed in and out:</p>
+    <div class="receipt">
+      17:30 — TOMAS — OUT (signed)<br>
+      18:30 — SLEEPOVER — IN (teacher's key)<br>
+      20:00 — BRUNO — IN (cleaner's key)<br>
+      22:30 — BRUNO — OUT, alarm set<br>
+      — no other keys, all night —
+    </div>
+    <p>⭐ <strong>Detective+ challenges</strong> (for older kids and grown-ups — you don't need these for your main report, but real detectives prove <em>everything</em>):</p>
+    <ul>
+      <li><strong>Challenge 1:</strong> Prove from <em>two</em> documents that Tomas never entered the museum on Wednesday night.</li>
+      <li><strong>Challenge 2:</strong> Prove the knight was moved between 21:00 and 23:50 on Wednesday — using <em>two</em> documents with times on them.</li>
+      <li><strong>Challenge 3:</strong> Match each morning's room — the Pottery Room, the Costume Corner, the Restoration Room — to the name that room has on the OLD plan. All three!</li>
+    </ul>
+    <p>The Detective+ answers are waiting at the end of the solution. No peeking!</p>
+  </div>
+</div>
+
+<!-- CRAFT -->
+<div class="card">
+  <h2 style="margin-top:0;">⭐ Detective's Craft: Sir Roland's Shield Badge</h2>
+  <p>Every Maplebrook detective earns a shield — just like Sir Roland's, with a red star. Make yours now — or right after your report, as your prize!</p>
+  <p><strong>✂️ Grown-up step (marked at the start, as always):</strong> cutting out the badge with scissors is a job for a grown-up, or for careful older detectives with a grown-up nearby.</p>
+  <ul>
+    <li><strong>Normal version:</strong> Draw a shield on thick paper or card (use Sir Roland's shield on this page as your guide!), colour the shield blue and the star red, cut it out, and pin or tape it on like a knight. Write your detective team name under the star.</li>
+    <li><strong>Easy hands version</strong> (for our youngest detectives, 6–7): a grown-up draws — or pre-cuts — one <strong>BIG</strong> shield outline with <strong>thick lines</strong>. You only colour it in and write (or dictate) your name. Two steps, done! No clue hides in the craft — the clues are all in the case.</li>
+  </ul>
+  <p><strong>🧹 The Night-Cleaner Game:</strong> choose one shelf at home. Lift everything off it, dust the shelf like Mr. Bruno — then put everything back <em>using a plan you draw first</em>, and check your plan twice before you start! Easy hands detectives tidy just three things. (Play it at home — no clue hides in the game!)</p>
+  <p>Psst — there is a <strong>hidden message</strong> written on the back of Sir Roland's shield. Hold it up to a mirror to read it:</p>
+  <p style="text-align:center; font-size:20px;"><span class="mirror">CHECK THE PAPERWORK!</span></p>
+</div>
+
+<!-- TIMELINE WORKSHEET -->
+<div class="card">
+  <h2 style="margin-top:0;">🕐 Detective's Timeline</h2>
+  <p>Real detectives build the week before they accuse anyone. These rows all come from <strong>the knight's week</strong>. Fill in each row as you investigate — <em>what happened, who was there, and which clue says so</em>. (This worksheet is not scored. It's your thinking tool — and stuck detectives should look for the clue they haven't used yet!)</p>
+  <table class="chart timeline">
+    <tr><th>Time</th><th class="l">What happened?</th><th class="l">Who was there?</th><th class="l">Clue №</th></tr>
+    <tr><td>Mon 10:00</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Mon 12:15</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Tue 08:05</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Tue 16:00</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Wed 08:20</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Wed 18:30</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Wed 21:00</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Wed 21:45</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Wed 22:30</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Wed 23:50</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Thu 08:10</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Thu 08:15</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+  </table>
+</div>
+
+<!-- DETECTIVE REPORT -->
+<div class="card" id="reportCard">
+  <h2 style="margin-top:0;">🕵️ Detective Report</h2>
+  <p>Fill in all three answers, detectives — then check them. Choose carefully: once you open the solution, the case is closed!</p>
+
+  <label for="teamName">Detective team name (optional)</label>
+  <input type="text" id="teamName" placeholder="e.g. The Maple Street Sleuths">
+
+  <label for="who">1) WHO has been moving Sir Roland at night?</label>
+  <select id="who">
+    <option value="">— choose a suspect —</option>
+    <option value="elena">Elena — the curator who is rearranging the museum for Saturday</option>
+    <option value="tomas">Tomas — the guide who tells the knight's story on his tours</option>
+    <option value="nora">Nora — the sleepover guest who heard a squeak in the night</option>
+    <option value="bruno">Mr. Bruno — the night cleaner who dusts the knight's plinth</option>
+    <option value="himself">Sir Roland himself — nobody moved him, he walked in his sleep!</option>
+  </select>
+
+  <label for="where">2) WHERE is Sir Roland right now?</label>
+  <select id="where">
+    <option value="">— choose a place —</option>
+    <option value="pottery">In the Pottery Room, on the low shelf between the painted bowls and the clay pots by the door</option>
+    <option value="costume">In the Costume Corner, inside the dragon costume's long green tail, hanging on the costume rail</option>
+    <option value="workbench">On the workbench in the Restoration Room, under a dust cloth, logged as unidentified object № 214 in the restoration log</option>
+    <option value="lostbox">In the lost-property box in the cloakroom, under the umbrellas and the single glove by the door</option>
+    <option value="cafe">In the café store cupboard, behind the biscuit tins on the middle shelf, next to the teapot</option>
+  </select>
+
+  <label for="why">3) WHY did he move him?</label>
+  <select id="why">
+    <option value="">— choose a reason —</option>
+    <option value="keep">Because he wanted to keep the little knight at home, on the shelf where his grandchildren could see him</option>
+    <option value="oldplan">Because he dusts the plinth every night and puts the knight back by the old floor plan in his cupboard</option>
+    <option value="joke">Because he meant to play a joke on the museum staff and make them hunt for the knight all week</option>
+    <option value="sell">Because he planned to sell the old figure at the market and buy himself a new mop and bucket set</option>
+  </select>
+
+  <label for="sure">How sure are you?</label>
+  <select id="sure">
+    <option value="1">☆ — just guessing</option>
+    <option value="2">☆☆ — a little sure</option>
+    <option value="3">☆☆☆ — quite sure</option>
+    <option value="4">☆☆☆☆ — very sure</option>
+    <option value="5">☆☆☆☆☆ — detective-certain!</option>
+  </select>
+
+  <button class="check" id="checkBtn" type="button">🔍 Check My Answer</button>
+  <p class="locked-note" id="needAll" style="display:none; color:#b3001b;">Please answer all three questions first!</p>
+
+  <div id="confirmBox">
+    <p style="font-size:18px; margin:4px 0;"><strong>🛑 Are you sure, detective?</strong></p>
+    <p>Opening the solution ends the case — no more investigating after this!</p>
+    <button id="yesBtn" type="button">Yes — reveal the solution</button>
+    <button id="noBtn" type="button">Not yet — keep thinking</button>
+  </div>
+</div>
+
+<!-- SOLUTION -->
+<div class="card" id="solution">
+  <h2 style="margin-top:0;">✅ The Solution</h2>
+  <div class="verdict" id="verdict"></div>
+  <p><strong>WHO:</strong> Mr. Bruno, the night cleaner, has been moving Sir Roland every night — as his job.<br>
+  <strong>WHERE:</strong> Sir Roland is <strong>on the workbench in the Restoration Room, under a dust cloth, logged as unidentified object № 214 in the restoration log</strong> — exactly where Mr. Bruno left him, and exactly where Elena filed him.<br>
+  <strong>WHY:</strong> Nobody stole anything. Mr. Bruno dusts the knight's plinth every night and puts the knight back "where he belongs" — by the OLD floor plan in his cupboard, whose room names nobody uses any more.</p>
+
+  <div class="herrings">
+    <h3 style="margin-top:0;">🚧 Three false trails — and the clues that cleared them</h3>
+    <ul>
+      <li><strong>"Tomas took him — he borrows the knight for his tours, and he was seen carrying him on Tuesday!"</strong> Both sightings are real — and both are <em>returns</em>. Tomas borrowed Sir Roland on Monday at 10:00 and signed him back in at 12:15 (Clue 6); on Tuesday he carried him <em>back</em> to the plinth from the Pottery Room, logged at 09:10 (Clue 2). And on Wednesday night Tomas was never in the museum at all: his key signed him out at 17:30 (Clue 13).</li>
+      <li><strong>"Elena hid him — she's rearranging the whole museum, and a 'wandering knight' is perfect advertising for Saturday!"</strong> Elena really did move the knight this week — <em>back to his plinth</em>, with a note about his loose screw (Clue 8). And the log entry that "hides" him was written openly by Elena herself at 08:10 (Clue 11) — five minutes <em>before</em> she raised the alarm at 08:15 (Clue 2). A hider does not file the paperwork and then call the detectives.</li>
+      <li><strong>"A sleepover child hid him as a prank — Nora heard someone moving in the night, and the plinth was empty by midnight!"</strong> Nora's report is accurate in every detail (Clue 5) — but the squeak she heard was Mr. Bruno's trolley, scheduled in that very hall at 21:45 (Clue 10). The morning search shook out every sleeping bag and checked the lost-property box, the café and the cloakroom: no knight (Clue 12). And after Bruno's 22:30 exit, no key opened the museum all night (Clue 13).</li>
+    </ul>
+  </div>
+
+  <h3>🔍 How you could have known</h3>
+  <ol>
+    <li><strong>Sir Roland stood on his plinth on Wednesday evening — and was gone by Thursday morning.</strong> The sleepover leader's check has him on the plinth at 18:30 when the children arrived (Clue 1), Nora said goodnight to him there at 21:00 (Clue 5), and at 08:15 on Thursday Elena found the plinth empty and the knight in no gallery (Clue 2).</li>
+    <li><strong>And this was the third morning running.</strong> On Tuesday he was found in the Pottery Room (Clue 2) and on Wednesday in the Costume Corner (Clue 2) — and each time, a member of staff carried him back to his plinth: Tomas on Tuesday (Clues 2 + 4), Elena on Wednesday (Clues 2 + 3).</li>
+    <li><strong>Tomas did not take him.</strong> His only loan of the knight was Monday 10:00, signed back in at 12:15 (Clue 6); there were no loans at all on Wednesday (Clue 6); and his key signed him out at 17:30 on Wednesday — he was never in the museum on sleepover night (Clue 13). His Tuesday carrying was a return to the plinth, logged at 09:10 (Clue 2).</li>
+    <li><strong>Elena did not hide him.</strong> Her notebook shows her carrying him back to his plinth on Wednesday morning and noting his loose plinth screw (Clue 8); she reported him missing herself at 08:15 (Clues 2 + 3); and she had logged the Restoration Room bench openly at 08:10 (Clue 11).</li>
+    <li><strong>One person handles the knight every single night — as his job.</strong> The dusting rota orders the knight's plinth dusted NIGHTLY: "lift the figure, dust the plinth, put the figure back" (Clue 10) — and the key log shows Mr. Bruno's cleaner's key was the only staff key used after closing on Wednesday: in at 20:00, out at 22:30 (Clue 13).</li>
+    <li><strong>Nora's night fits the rota, not a thief.</strong> The knight was there at 21:00 (Clue 5); the rota puts Bruno's quiet Knights' Hall round at 21:45 on sleepover night (Clue 10), and the caretaker's note says his trolley wheel squeaks (Clue 10) — the squeak Nora heard as she fell asleep (Clue 5). By 23:50 the plinth was empty (Clue 5). No child hid him: the morning search shook out every sleeping bag and checked the lost-property box, the café and the cloakroom (Clue 12).</li>
+    <li><strong>Bruno says himself what he does.</strong> Every night he lifts the knight, dusts the plinth, and puts him back "where he belongs — by the plan in my cupboard, the proper plan" (Clue 9). The rota confirms the handling (Clue 10). The only question left is: <em>which plan?</em></li>
+    <li><strong>His plan is the OLD plan — and the rooms have new names.</strong> The two plans (Clue 7): on the OLD yellow plan, the first room is "The Knights' Hall" and the Costume Corner is "The Armoury"; on the NEW blue plan, those rooms are the Pottery Room and the Costume Corner, and the Knights' Hall is the old Great Hall, where the plinth stands now (Clue 7). The poster warned everyone in the spring: the rooms have new names (Clue 1). Bruno has been putting the knight "home" by a map from before the rearrangement (Clues 7 + 9).</li>
+    <li><strong>Every morning's room matches Bruno's account.</strong> Monday night he used the old "Knights' Hall" — today's Pottery Room, where Tomas found the knight on Tuesday (Clues 9 + 7 + 2). On Tuesday the Pottery Room stood full of Elena's exhibition crates (Clue 8), so he used the old "Armoury" — today's Costume Corner, where Elena found the knight on Wednesday (Clues 9 + 7 + 2).</li>
+    <li><strong>Last night was an event night — so the knight slept in the "Safe Room".</strong> The old plan labels the upstairs room "The Safe Room — valuables sleep here during events" (Clue 7); the sleepover was an event; and Bruno says he left the knight on the workbench in that room, covered with a dust cloth (Clue 9). That room's name today is the <strong>Restoration Room</strong> (Clue 7) — staff-only and locked, which is why the morning search never looked inside it (Clue 12).</li>
+    <li><strong>And the knight had already been found — on paper.</strong> At 08:10 on Thursday, five minutes before the alarm, Elena's restoration log records: "№ 214 — small wooden figure, about 30 cm, painted shield with a red star, wrapped in a dust cloth, found on the workbench" (Clue 11). Sir Roland's description — a small wooden figure, 30 cm tall, painted shield, a red star — is printed on the museum poster (Clue 1). The Club unwrapped № 214: Sir Roland himself, dusty but safe, and back on his plinth before the museum opened (Clues 11 + 9). Bruno has a brand-new blue plan for his cupboard now, with his name on it — and Maplebrook learns its hardest lesson: <strong>check the paperwork before suspecting people.</strong> 📋</li>
+  </ol>
+
+  <div class="herrings">
+    <h3 style="margin-top:0;">⭐ Detective+ answers</h3>
+    <ul>
+      <li><strong>Challenge 1 — Tomas never entered the museum on Wednesday night:</strong> the key log signs his key OUT at 17:30 on Wednesday, with no return entry (Clue 13) — and the loans register shows no loans at all on Wednesday, so he had neither a key nor a reason to be carrying the knight (Clue 6).</li>
+      <li><strong>Challenge 2 — the knight was moved between 21:00 and 23:50:</strong> Nora said goodnight to Sir Roland on his plinth at 21:00, and found the plinth empty at 23:50 (Clue 5) — and the dusting rota schedules Mr. Bruno's quiet Knights' Hall round at 21:45, right between those two times (Clue 10).</li>
+      <li><strong>Challenge 3 — every morning's room, in old-plan names:</strong> the Pottery Room is the OLD plan's "Knights' Hall" — where Bruno put him on Monday (Clues 7 + 9). The Costume Corner is the OLD plan's "Armoury" — where Bruno put him on Tuesday, when the first room was full of crates (Clues 7 + 9 + 8). And the Restoration Room is the OLD plan's "Safe Room" — where valuables sleep during events, and where the knight slept on sleepover night (Clues 7 + 9).</li>
+    </ul>
+  </div>
+
+  <p><em>Sir Roland's secret was no secret at all — just an old map, a dusty plinth, and a logbook nobody read twice. In Maplebrook, we always check the paperwork before we suspect a person!</em></p>
+  <p><strong>🎉 The knight is found! On Saturday, under brand-new banners, Sir Roland — dusted, polished, and standing on his own plinth in the Knights' Hall — opens the "Knights &amp; Castles" exhibition, and Mr. Bruno cuts the ribbon with the brand-new blue plan under his arm!</strong></p>
+</div>
+
+<p style="text-align:center; color:#555; font-family:'Trebuchet MS',sans-serif; font-size:13px;">Family Quest · Case #10 — one of 12 cases in the full set!</p>
+
+</div>
+
+<script>
+(function () {
+  var opened = {};
+  var cards = document.querySelectorAll('[data-clue]');
+  var progress = document.getElementById('progress');
+  function updateProgress() {
+    var n = Object.keys(opened).length;
+    progress.textContent = 'Clues opened: ' + n + ' / 13' + (n === 13 ? ' — time to build your timeline and write your Detective Report! 🕵️' : '');
+  }
+  cards.forEach(function (card, i) {
+    var state = card.querySelector('.state');
+    card.querySelector('.head').addEventListener('click', function () {
+      card.classList.toggle('open');
+      var isOpen = card.classList.contains('open');
+      if (isOpen) { opened[i] = true; }
+      state.textContent = isOpen ? 'Opened ✓ (tap to close)' : 'Tap to open';
+      updateProgress();
+    });
+  });
+
+  var checkBtn = document.getElementById('checkBtn');
+  var confirmBox = document.getElementById('confirmBox');
+  var needAll = document.getElementById('needAll');
+  var solution = document.getElementById('solution');
+  var verdict = document.getElementById('verdict');
+
+  checkBtn.addEventListener('click', function () {
+    var who = document.getElementById('who').value;
+    var where = document.getElementById('where').value;
+    var why = document.getElementById('why').value;
+    if (!who || !where || !why) {
+      needAll.style.display = 'block';
+      confirmBox.style.display = 'none';
+      return;
+    }
+    needAll.style.display = 'none';
+    confirmBox.style.display = 'block';
+    confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('noBtn').addEventListener('click', function () {
+    confirmBox.style.display = 'none';
+    document.getElementById('reportCard').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('yesBtn').addEventListener('click', function () {
+    var score = 0;
+    if (document.getElementById('who').value === 'bruno') score++;
+    if (document.getElementById('where').value === 'workbench') score++;
+    if (document.getElementById('why').value === 'oldplan') score++;
+    var team = document.getElementById('teamName').value.trim();
+    var name = team ? 'Well done, ' + team + '! ' : '';
+    if (score === 3) {
+      verdict.textContent = '🏆 ' + name + 'CASE SOLVED — 3 out of 3! Sir Roland is back on his plinth in time for Saturday. Maplebrook salutes you, detectives!';
+    } else if (score === 2) {
+      verdict.textContent = '🔎 ' + name + 'So close — 2 out of 3! Read the full solution below to see the one piece that slipped away.';
+    } else if (score === 1) {
+      verdict.textContent = '🧩 ' + name + '1 out of 3 — a slippery case! The full solution below shows how the clues fit together.';
+    } else {
+      verdict.textContent = '🌱 ' + name + '0 out of 3 this time — every great detective starts somewhere! Read the solution below, then try another case.';
+    }
+    confirmBox.style.display = 'none';
+    solution.style.display = 'block';
+    solution.scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
