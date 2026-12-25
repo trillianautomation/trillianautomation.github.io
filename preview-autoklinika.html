@@ -4,58 +4,186 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Autoklīnika — priekšskatījums (TRILLIAN)</title>
+<title>Autoklīnika Rīgā — priekšskatījums (TRILLIAN)</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Arial,sans-serif;color:#1a1a1a;background:#f6f6f4;line-height:1.5}
-.banner{background:#1d3557;color:#fff;text-align:center;font-size:13px;padding:8px 12px}
-header{background:#1d3557;color:#fff;padding:32px 20px;text-align:center}
-h1{margin:0 0 8px;font-size:26px}
-.rating{font-size:15px;opacity:.9}
-.btn{display:inline-block;background:#e63946;color:#fff;text-decoration:none;padding:14px 24px;border-radius:8px;font-weight:bold;margin-top:16px}
-section{max-width:640px;margin:0 auto;padding:24px 20px}
-h2{font-size:20px;margin:0 0 12px}
-ul{padding-left:20px;margin:0}
-li{margin:6px 0}
-.card{background:#fff;border-radius:8px;padding:14px;border:1px solid #e3e3e0}
-footer{text-align:center;font-size:13px;color:#555;padding:24px 20px;border-top:1px solid #ddd}
+:root{--paper:#f4f1ea;--ink:#16181c;--muted:#5b6068;--amber:#d9822b;--line:#dcd7cb;--dark:#16181c;--dark2:#22252b}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.banner{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:9px 12px}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.03}
+h1{font-size:clamp(2.4rem,7.5vw,5rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4.8vw,3.1rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.lead{font-size:clamp(1.05rem,2.2vw,1.25rem);color:var(--muted);max-width:34rem}
+.hero{padding:56px 0 64px}
+.hero-grid{display:grid;gap:40px;align-items:center}
+.hero h1 span{color:var(--amber)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.tyre{width:min(78vw,400px);height:auto;justify-self:center;animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.services{background:var(--dark);color:#f4f1ea;padding:88px 0}
+.services h2{max-width:14ch}
+.svc-groups{display:grid;gap:34px;margin-top:44px}
+.svc{padding:0}
+.svc h3{color:#fff;margin-bottom:14px}
+.svc ul{list-style:none;margin:0;padding:0}
+.svc li{padding:10px 0;font-size:1.05rem;color:#d8d4ca}
+.svc .tag{display:none}
+.contact{padding:88px 0}
+.contact-grid{display:grid;gap:40px}
+.info dl{margin:24px 0 0;display:grid;gap:18px}
+.info dt{font-size:14px;color:var(--muted);font-weight:600}
+.info dd{margin:2px 0 0;font-size:1.15rem;font-weight:700}
+.info a{text-decoration:none;border-bottom:2px solid var(--amber)}
+form{background:#fff;border-radius:20px;padding:26px;border:1px solid var(--line)}
+.demo{background:#fff3cd;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:14px;border:1.5px solid #c9c3b4;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:110px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--amber);outline-offset:2px}
+form .btn{width:100%;margin-top:6px}
+.offer{background:var(--amber);color:var(--ink);padding:88px 0}
+.offer-grid{display:grid;gap:36px;align-items:end}
+.price{font-size:clamp(4rem,14vw,7rem);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.offer ul{padding-left:20px;margin:18px 0 0}
+.offer li{margin:8px 0}
+footer{background:var(--ink);color:#c9c5bb;text-align:center;font-size:14px;padding:28px 20px 110px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 16px;background:rgba(244,241,234,.96);border-top:1px solid var(--line);display:flex;justify-content:center}
+.sticky .btn{width:100%;max-width:520px;background:var(--amber);border-color:var(--amber);color:var(--ink)}
+@media (min-width:860px){
+.hero-grid{grid-template-columns:1.1fr .9fr;gap:56px}
+.svc-groups{grid-template-columns:repeat(3,1fr);gap:48px}
+.contact-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.offer-grid{grid-template-columns:1fr 1fr}
+.sticky{justify-content:flex-end}
+footer{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){.tyre{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="banner">Priekšskatījums — sagatavoja TRILLIAN. Šī nav uzņēmuma oficiālā mājaslapa.</div>
-<header>
-<h1>Autoklīnika</h1>
-<div class="rating">★ 4.5 · 61 Google atsauksmes</div>
-<a class="btn" href="tel:+37129151964">Zvanīt: +371 29151964</a>
-</header>
-<section>
-<h2>Pakalpojumi</h2>
+<section class="hero" id="sakums">
+<div class="wrap hero-grid">
+<div>
+<h1>Riepas, savirze, motors un virsbūve — <span>vienā vietā Rīgā.</span></h1>
+<p class="lead" style="margin-top:24px">Autoklīnika Priedkalna ielā 4. Zvaniet, lai pieteiktos vai uzzinātu, kad var atbraukt.</p>
+<div class="cta-row">
+<a class="btn" href="tel:+37129151964">Zvanīt +371 29151964</a>
+<a class="btn ghost" href="#pieteikums">Atstāt pieteikumu</a>
+</div>
+</div>
+<svg class="tyre" viewBox="0 0 400 400" role="img" aria-label="Riepas zīmējums">
+<circle cx="200" cy="200" r="190" fill="#16181c"/>
+<circle cx="200" cy="200" r="168" fill="none" stroke="#2c3038" stroke-width="30" stroke-dasharray="14 10"/>
+<circle cx="200" cy="200" r="132" fill="#c9c3b4"/>
+<circle cx="200" cy="200" r="118" fill="#2a2e36"/>
+<g fill="#c9c3b4">
+<rect x="192" y="96" width="16" height="104" rx="6"/>
+<rect x="192" y="96" width="16" height="104" rx="6" transform="rotate(72 200 200)"/>
+<rect x="192" y="96" width="16" height="104" rx="6" transform="rotate(144 200 200)"/>
+<rect x="192" y="96" width="16" height="104" rx="6" transform="rotate(216 200 200)"/>
+<rect x="192" y="96" width="16" height="104" rx="6" transform="rotate(288 200 200)"/>
+</g>
+<circle cx="200" cy="200" r="40" fill="#d9822b"/>
+<circle cx="200" cy="200" r="12" fill="#16181c"/>
+<g fill="#d9822b">
+<circle cx="200" cy="82" r="5"/><circle cx="200" cy="318" r="5"/><circle cx="82" cy="200" r="5"/><circle cx="318" cy="200" r="5"/>
+</g>
+</svg>
+</div>
+</section>
+<section class="services" id="pakalpojumi">
+<div class="wrap">
+<h2>Pakalpojumi, ko veicam šeit.</h2>
+<div class="svc-groups">
+<div class="svc">
+<h3>Riepas</h3>
 <ul>
 <li>Riepu montāža un balansēšana</li>
 <li>Riepu tirdzniecība</li>
 <li>Savirzes-sagāzuma regulēšana</li>
+</ul>
+</div>
+<div class="svc">
+<h3>Motors un šasija</h3>
+<ul>
 <li>Eļļas un filtru maiņa</li>
 <li>Ritošās daļas remonts</li>
 <li>Dzinēju remonts</li>
+</ul>
+</div>
+<div class="svc">
+<h3>Virsbūve un transports</h3>
+<ul>
 <li>Lukturu pulēšana</li>
 <li>Virsbūves remonts</li>
 <li>Mikroautobusu remonts</li>
 </ul>
-</section>
-<section>
-<h2>Kontakti</h2>
-<div class="card">
-<p><strong>Adrese:</strong> Priedkalna iela 4, Rīga</p>
-<p><strong>Tālrunis:</strong> <a href="tel:+37129151964">+371 29151964</a> · <a href="tel:+37129146955">+371 29146955</a></p>
+</div>
+</div>
 </div>
 </section>
-<section>
-<h2>Ko TRILLIAN darītu, ja piekrītat</h2>
-<div class="card">
-<p>Pilnvērtīga mājaslapa ar jūsu pašu domēnu, pakalpojumu lapas, kontaktforma un tālrunis, adaptēta mobilajām ierīcēm.</p>
-<p><strong>Cena:</strong> €590 — 50% avansā, 50% pēc uzstādīšanas.</p>
+<section class="contact" id="kontakti">
+<div class="wrap contact-grid">
+<div class="info">
+<h2>Atbrauciet vai zvaniet.</h2>
+<dl>
+<div><dt>Adrese</dt><dd>Priedkalna iela 4, Rīga</dd></div>
+<div><dt>Tālrunis</dt><dd><a href="tel:+37129151964">+371 29151964</a><br><a href="tel:+37129146955">+371 29146955</a></dd></div>
+</dl>
+</div>
+<div id="pieteikums">
+<h2 style="margin-bottom:24px">Pieteikums</h2>
+<form onsubmit="return false">
+<div class="demo">Demo forma — priekšskatījumā nekas netiek sūtīts.</div>
+<label>Vārds<input type="text" autocomplete="name" placeholder="Jānis"></label>
+<label>Tālrunis<input type="tel" autocomplete="tel" placeholder="+371"></label>
+<label>Pakalpojums
+<select>
+<option>Riepu montāža un balansēšana</option>
+<option>Riepu tirdzniecība</option>
+<option>Savirzes-sagāzuma regulēšana</option>
+<option>Eļļas un filtru maiņa</option>
+<option>Ritošās daļas remonts</option>
+<option>Dzinēju remonts</option>
+<option>Lukturu pulēšana</option>
+<option>Virsbūves remonts</option>
+<option>Mikroautobusu remonts</option>
+</select>
+</label>
+<label>Ziņojums<textarea placeholder="Kas jāpārbauda vai jāsalabo?"></textarea></label>
+<button type="button" class="btn" onclick="alert('Demo forma — priekšskatījumā nekas netiek sūtīts.')">Nosūtīt</button>
+</form>
+</div>
+</div>
+</section>
+<section class="offer" id="piedavajums">
+<div class="wrap offer-grid">
+<div>
+<h2>Jūsu mājaslapa — jūsu domēnā.</h2>
+<ul>
+<li>Pilnvērtīga mājaslapa ar jūsu pašu domēnu</li>
+<li>Pakalpojumu lapas un kontaktforma</li>
+<li>Pielāgota mobilajām ierīcēm</li>
+</ul>
+</div>
+<div>
+<div class="price">€590</div>
+<p style="margin-top:14px;font-weight:700">50% avansā, 50% pēc uzstādīšanas.</p>
+</div>
 </div>
 </section>
 <footer>Priekšskatījumu sagatavoja TRILLIAN — trillianautomation@gmail.com</footer>
+<div class="sticky" aria-label="Ātrs zvans">
+<a class="btn" href="tel:+37129151964">Zvanīt +371 29151964</a>
+</div>
 </body>
 </html>
