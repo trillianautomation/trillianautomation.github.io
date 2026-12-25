@@ -1,0 +1,19 @@
+name: Publish Case 1 v2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename files to target names
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f family-quest-case-01-v2.html
+          git mv case-01-v2-play.html family-quest-case-01-v2.html
+          git mv case-01-v2-print.html family-quest-case-01-v2-print.html
+          git mv case-01-v2-print.pdf family-quest-case-01-v2-print.pdf
+          git commit -m "Case 1 v2: enlarged footprint detail + print layout fixes (Jess QA)"
+          git push
