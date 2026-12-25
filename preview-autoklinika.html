@@ -34,6 +34,8 @@ p{margin:0 0 1em}
 @keyframes glow{0%,100%{opacity:.85}50%{opacity:1}}
 .hero-photo{width:100%;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(22,24,28,.25)}
 .hero-photo img{width:100%;height:auto;animation:kenburns 26s ease-in-out infinite alternate}
+figure{margin:0}
+.hero-photo figcaption{font-size:12.5px;color:var(--muted);padding:8px 14px;background:var(--paper2)}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
 .services{background:var(--dark);color:#f4f1ea;padding:104px 0}
 .services h2{max-width:14ch}
@@ -108,7 +110,7 @@ html{scroll-behavior:auto}
 <a class="btn ghost" href="#pieteikums">Atstāt pieteikumu</a>
 </div>
 </div>
-<div class="hero-photo reveal" style="--d:.15s"><img src="preview-hero-workshop.jpg" alt="Auto uz pacēlāja autoservisā"></div>
+<figure class="hero-photo reveal" style="--d:.15s"><img src="preview-hero-workshop.jpg" alt="Auto uz pacēlāja autoservisā"><figcaption>Ilustratīvs foto (Pexels / Artem Podrez) — nav uzņēmuma telpas.</figcaption></figure>
 </div>
 </section>
 <section class="services" id="pakalpojumi">
