@@ -1,0 +1,23 @@
+name: move-case1
+on:
+  push:
+    branches: [case-1-v2-alt-text]
+    paths: [.github/workflows/move-case1.yml]
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: case-1-v2-alt-text
+      - run: |
+          mv -f case-01-v2-play.html family-quest-case-01-v2.html
+          mv -f case-01-v2-print.html family-quest-case-01-v2-print.html
+          git rm -q .github/workflows/move-case1.yml
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Case 1 v2: neutral alt text for Clue 3 photo"
+          git push origin HEAD:case-1-v2-alt-text
