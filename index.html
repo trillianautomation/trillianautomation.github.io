@@ -1,414 +1,211 @@
 <!DOCTYPE html>
 <html lang="lv">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__v6ok){document.documentElement.classList.add('v6-fallback')}},2500);</script>
-<title>TRILLIAN — Mājaslapas un automatizācija maziem uzņēmumiem</title>
-<meta name="description" content="Mājaslapas, čatboti, pierakstu atgādinājumi un atsauksmju pārvaldība maziem uzņēmumiem. Bezmaksas skice: redzi sava uzņēmuma jauno lapu, pirms maksā.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="TRILLIAN">
-<meta property="og:title" content="TRILLIAN — Mājaslapas un automatizācija maziem uzņēmumiem">
-<meta property="og:description" content="Bezmaksas skice: redzi sava uzņēmuma jauno lapu, pirms maksā.">
-<meta property="og:url" content="https://trillianautomation.github.io/">
-<meta property="og:image" content="https://trillianautomation.github.io/og-cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TRILLIAN — mājaslapas un automatizācija maziem uzņēmumiem.">
+<title>TRILLIAN — mājaslapas un automatizācija maziem uzņēmumiem</title>
 <style>
-:root{
---gold:#e3ac45;
---gold-bright:#f0c35e;
---gold-deep:#c98f2b;
---ink:#f4efe6;
---muted:#c2bba9;
---bg:#0a0a0c;
---bg-band:rgba(16,16,19,.85);
---card:rgba(255,255,255,.045);
---card-border:rgba(227,172,69,.22);
---line:rgba(255,255,255,.09);
+*{box-sizing:border-box}
+:root{--paper:#f4f1ea;--paper2:#ebe6da;--ink:#16181c;--muted:#5b6068;--amber:#d9822b;--amber-dark:#b96a1f;--line:#ddd6c8;--radius:18px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:clamp(2.5rem,7.4vw,5.5rem);font-weight:800}
+h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800}
+h3{font-size:1.15rem;letter-spacing:-.02em}
+p{margin:0}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(60% 50% at 20% 0%,#f7f2e7 0%,var(--paper) 60%),var(--paper)}
+.bg span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.bg span:nth-child(1){width:52vmax;height:52vmax;left:-14vmax;top:-18vmax;background:#f3c489;animation:drift1 26s ease-in-out infinite alternate}
+.bg span:nth-child(2){width:44vmax;height:44vmax;right:-12vmax;top:8vmax;background:#e8dcc3;animation:drift2 32s ease-in-out infinite alternate}
+.bg span:nth-child(3){width:38vmax;height:38vmax;left:22vmax;bottom:-20vmax;background:#f0d9b8;animation:drift3 38s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vmax,7vmax) scale(1.08)}}
+@keyframes drift2{to{transform:translate(-10vmax,10vmax) scale(.92)}}
+@keyframes drift3{to{transform:translate(-8vmax,-9vmax) scale(1.1)}}
+header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font-weight:900;letter-spacing:.18em;text-decoration:none}
+.nav nav{margin-left:auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-size:15px}
+.lang{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.lang a{text-decoration:none;color:var(--muted)}
+.lang a[aria-current="page"]{color:var(--ink);border-bottom:2px solid var(--amber)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border:0;border-radius:999px;padding:14px 24px;font-weight:700;cursor:pointer;font-size:16px}
+.btn:hover{background:#000}
+.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hero{padding:52px 0 40px}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.hero h1 span{display:block;color:var(--amber-dark)}
+.rot{display:block;min-height:1.6em;margin-top:18px;font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:700;color:var(--muted);transition:opacity .5s ease}
+.rot.fade{opacity:0}
+.lead{margin-top:14px;font-size:1.12rem;color:var(--muted);max-width:34rem}
+.cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.trust{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.trust li{padding-left:26px;position:relative;color:var(--muted)}
+.trust li::before{content:"✓";position:absolute;left:0;color:var(--amber-dark);font-weight:900}
+.hero-art{margin:0}
+.hero-art img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border-radius:var(--radius);border:1px solid var(--line)}
+.hero-art figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.hero-svg{display:none}
+.hero-art.no-photo img{display:none}
+.hero-art.no-photo .hero-svg{display:block;width:100%;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper2)}
+.blink{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.services{padding:104px 0}
+.services h2{margin-bottom:12px;max-width:16ch}
+.services .sub{color:var(--muted);max-width:38rem;margin-bottom:48px}
+.price-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.price-list li{display:grid;gap:8px;padding:26px 0;border-bottom:1px solid var(--line)}
+.price-list p{color:var(--muted);max-width:34rem}
+.price-list .inc{margin-top:8px;font-size:14px}
+.price{font-size:1.7rem;font-weight:900;letter-spacing:-.03em}
+.price small{display:block;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+.price-list .featured{background:linear-gradient(90deg,rgba(217,130,43,.10),transparent 70%);padding-left:16px;padding-right:16px;border-radius:12px}
+.demos{padding:104px 0;background:rgba(235,230,218,.55);border-block:1px solid var(--line)}
+.demos h2{margin-bottom:12px;max-width:18ch}
+.demos .sub{color:var(--muted);max-width:36rem;margin-bottom:44px}
+.demo-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.demo-list li{background:#fffdf8;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.demo-list p{color:var(--muted);margin:10px 0 18px}
+.demo-list .note-small{font-size:14px;margin-top:-8px}
+.demo-list a{font-weight:800;text-decoration:none;border-bottom:2px solid var(--amber)}
+.own{padding:104px 0}
+.own-grid{display:grid;gap:34px}
+.own h2{max-width:12ch}
+.own ul{list-style:none;margin:0;padding:0;display:grid;gap:16px;font-size:1.1rem}
+.own li{border-top:1px solid var(--line);padding-top:16px;color:var(--muted)}
+.own b{color:var(--ink)}
+.process{padding:104px 0;background:var(--ink);color:#f4f1ea}
+.process h2{margin-bottom:56px;max-width:14ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:34px;counter-reset:step}
+.steps li{counter-increment:step}
+.steps li::before{content:counter(step,decimal-leading-zero);display:block;color:var(--amber);font-weight:900;letter-spacing:.14em;margin-bottom:14px}
+.steps p{color:#c9c5bb;margin-top:10px}
+.note{padding:104px 0}
+.note-grid{display:grid;gap:26px}
+.note blockquote{margin:0;font-size:clamp(1.5rem,3.6vw,2.4rem);font-weight:750;letter-spacing:-.03em;line-height:1.18;max-width:24ch}
+.sign{color:var(--muted);font-weight:700}
+.faq{padding:104px 0}
+.faq h2{margin-bottom:44px;max-width:14ch}
+.faq details{border-top:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-weight:800;font-size:1.05rem}
+.faq details p{color:var(--muted);margin-top:12px;max-width:42rem}
+.contact{padding:104px 0;background:rgba(235,230,218,.55);border-top:1px solid var(--line)}
+.contact-grid{display:grid;gap:42px}
+.contact dl{margin:30px 0 0}
+.contact dt{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:800}
+.contact dd{margin:2px 0 0;font-size:1.2rem;font-weight:700}
+.contact dd a{text-decoration:none;border-bottom:2px solid var(--amber)}
+.sign-off{margin-top:28px;font-weight:700}
+.reviews{margin-top:18px;color:var(--muted);max-width:32rem}
+form{display:grid;gap:16px;background:#fffdf8;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+label{display:grid;gap:7px;font-weight:700;font-size:14px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.privacy{font-size:13px;color:var(--muted)}
+.thanks{padding:80px 0;text-align:center}
+.thanks p{color:var(--muted);margin-top:14px}
+footer{background:var(--ink);color:#c9c5bb;text-align:center;font-size:14px;padding:30px 20px 40px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media(min-width:860px){
+.hero{padding:76px 0 64px}
+.hero-grid{grid-template-columns:1.08fr .92fr;gap:56px}
+.trust{grid-template-columns:1fr 1fr}
+.price-list li{grid-template-columns:1fr auto auto;align-items:start;column-gap:44px}
+.price{text-align:right;min-width:150px}
+.demo-list{grid-template-columns:repeat(3,1fr)}
+.own-grid{grid-template-columns:.8fr 1.2fr;gap:70px}
+.steps{grid-template-columns:repeat(4,1fr);gap:40px}
+.note-grid{grid-template-columns:1fr 1fr;gap:70px}
+.contact-grid{grid-template-columns:1fr 1fr;gap:70px}
 }
-*{margin:0;padding:0;box-sizing:border-box}
-[hidden]{display:none!important}
-body{
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-background:
-radial-gradient(1100px 520px at 50% -160px,rgba(227,172,69,.14),rgba(227,172,69,0) 62%),
-var(--bg);
-color:var(--ink);
-line-height:1.62;
--webkit-font-smoothing:antialiased;
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.reveal{opacity:1;transform:none}
+.rot{transition:none}
 }
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-section{padding:84px 0}
-h1,h2,h3{line-height:1.16;letter-spacing:-.02em}
-h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:14px}
-h3{font-size:21px}
-p{margin:0 0 14px}
-a{color:var(--gold)}
-.lead{font-size:19px;color:var(--muted);max-width:680px}
-.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(10,10,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:.16em;font-size:18px}
-.logo-mark{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#14100a;background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));font-weight:900}
-.nav-links{display:flex;gap:26px;align-items:center}
-.nav-links a{color:#ddd6c6;text-decoration:none;font-size:14.5px}
-.nav-links a:hover{color:#fff}
-.nav-cta{color:#171207!important;background:linear-gradient(135deg,var(--gold-bright),var(--gold));font-weight:700;padding:9px 16px;border-radius:999px}
-/* hero */
-.hero{padding:78px 0 72px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-h1{font-size:clamp(38px,6vw,62px);margin:0 0 20px}
-h1 .accent{color:var(--gold)}
-.hero .lead{font-size:20px}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 18px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:15px 26px;font-size:16px;line-height:1}
-.btn-gold{color:#171207;background:linear-gradient(135deg,var(--gold-bright),var(--gold));box-shadow:0 10px 28px rgba(227,172,69,.28)}
-.btn-ghost{color:var(--ink);border:1px solid rgba(255,255,255,.28)}
-.hero-proof{font-size:14px;color:var(--muted)}
-.hero-media{position:relative}
-.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;display:block;border-radius:18px;border:1px solid var(--card-border);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.hero-media figcaption{font-size:13px;color:#9d9684;margin-top:10px}
-.hero-fallback{position:absolute;inset:0;border-radius:18px;display:none;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(135deg,#221a0c,#171207 58%,#0d0d10);border:1px solid var(--card-border)}
-.hero-fallback .big{font-size:44px;line-height:1.1;font-weight:800}
-.hero-fallback .big span{color:var(--gold)}
-.hero-fallback p{color:var(--muted);margin:12px 0 0}
-.hero-media.no-photo img{display:none}
-.hero-media.no-photo .hero-fallback{display:flex}
-/* trust */
-.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;background:rgba(255,255,255,.02)}
-.trust ul{list-style:none;display:flex;gap:34px;flex-wrap:wrap;justify-content:center}
-.trust li{color:#ddd6c6;font-size:14.5px}
-.trust li::before{content:"✓ ";color:var(--gold);font-weight:800}
-/* typing */
-.typing{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:var(--gold);min-height:22px}
-.typing::after{content:"▍";animation:blink 1s steps(1) infinite}
-@keyframes blink{to{opacity:0}}
-
-/* services and prices */
-.services{background:var(--bg-band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.card{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:26px}
-.card h3{margin-bottom:8px}
-.card p{color:var(--muted);font-size:15px}
-.card .price{font-size:26px;font-weight:800;margin:14px 0 4px}
-.card .price span{font-size:14px;color:var(--muted);font-weight:400}
-.card ul{list-style:none;margin:12px 0 0}
-.card li{font-size:14.5px;color:#ddd6c6;padding:5px 0 5px 22px;position:relative}
-.card li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
-/* why */
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.checks{list-style:none;margin-top:8px}
-.checks li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)}
-.checks li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
-.note{background:rgba(227,172,69,.07);border:1px solid var(--card-border);border-radius:14px;padding:20px 22px}
-.note p{margin:0;color:#e8dfca}
-/* examples */
-.examples{background:var(--bg-band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.example-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
-.example-card{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:26px}
-.example-card h3{margin-bottom:6px}
-.example-card p{color:var(--muted);font-size:15px}
-.example-card .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
-.example-card .btn{margin-top:14px;padding:11px 20px;font-size:14.5px}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px;counter-reset:step}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
-.step::before{counter-increment:step;content:counter(step);position:absolute;top:18px;right:20px;font-size:34px;font-weight:800;color:rgba(227,172,69,.35)}
-.step h3{font-size:17px;margin-bottom:6px}
-.step p{color:var(--muted);font-size:14.5px;margin:0}
-/* faq */
-.faq{background:var(--bg-band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.faq-list{margin-top:26px;border-top:1px solid var(--line)}
-.faq-item{border-bottom:1px solid var(--line)}
-.faq-q{width:100%;background:none;border:0;color:var(--ink);font:inherit;font-size:18px;font-weight:700;text-align:left;padding:20px 34px 20px 0;cursor:pointer;position:relative}
-.faq-q::after{content:"+";position:absolute;right:4px;top:18px;color:var(--gold);font-size:24px;font-weight:400}
-.faq-item.open .faq-q::after{content:"−"}
-.faq-a{display:none;padding:0 34px 20px 0;color:var(--muted)}
-.faq-item.open .faq-a{display:block}
-.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.timeline .t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.timeline .t b{display:block;font-size:15px;color:var(--gold);margin-bottom:6px}
-.timeline .t p{margin:0;font-size:14.5px;color:var(--muted)}
-/* contact */
-.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start}
-.contact-info p{color:var(--muted)}
-.contact-info a{color:var(--ink)}
-form label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
-form input,form select,form textarea{width:100%;background:#141416;border:1px solid rgba(255,255,255,.16);color:var(--ink);border-radius:10px;padding:13px 14px;font:inherit;font-size:15.5px;margin-bottom:16px}
-form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
-form textarea{min-height:120px;resize:vertical}
-.form-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
-.thanks{display:none;background:rgba(227,172,69,.09);border:1px solid var(--card-border);border-radius:14px;padding:22px;margin-top:6px}
-.thanks:target{display:block}
-.thanks p{margin:0}
-/* footer */
-footer{border-top:1px solid var(--line);padding:34px 0;color:#9d9684;font-size:14px}
-.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-@media(max-width:860px){
-.hero-grid,.why-grid,.contact-grid{grid-template-columns:1fr;gap:34px}
-.cards{grid-template-columns:1fr}
-.example-cards{grid-template-columns:1fr}
-.steps{grid-template-columns:1fr 1fr}
-.timeline{grid-template-columns:1fr}
-.nav-links a:not(.nav-cta){display:none}
-section{padding:62px 0}
-}
-@media(max-width:520px){.steps{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.typing::after{animation:none}}
-.bg-anim { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; } .bg-anim::before, .bg-anim::after { content: ""; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); opacity: .35; } .bg-anim::before { background: radial-gradient(circle, #f5b30155, transparent 60%); top: -20vmax; left: -15vmax; animation: drift1 26s ease-in-out infinite alternate; } .bg-anim::after { background: radial-gradient(circle, #7a5cff55, transparent 60%); bottom: -25vmax; right: -15vmax; animation: drift2 32s ease-in-out infinite alternate; } @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(12vmax, 8vmax) scale(1.15); } } @keyframes drift2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-10vmax, -8vmax) scale(1); } } @media (prefers-reduced-motion: reduce) { .bg-anim::before, .bg-anim::after { animation: none; } } </style>
+</style>
 </head>
-
-<body><div class="bg-anim" aria-hidden="true"></div>
-<header>
-<div class="wrap nav">
-<a class="logo" href="#top"><span class="logo-mark">T</span>TRILLIAN</a>
-<nav class="nav-links" aria-label="Galvenā navigācija">
-<a href="#pakalpojumi">Pakalpojumi</a>
-<a href="#piemeri">Piemēri</a>
-<a href="#ka-tas-notiek">Kā tas notiek</a>
-<a href="#buj">Biežāk uzdotie jautājumi</a>
-<a class="nav-cta" href="#kontakti">Bezmaksas skice</a>
-</nav>
-</div>
-</header>
+<body>
+<div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
+<header><div class="wrap nav"><a class="logo" href="#top">TRILLIAN</a><nav aria-label="Galvenā navigācija"><a href="#pakalpojumi">Pakalpojumi</a><a href="#demo">Demo</a><a href="#process">Process</a><a href="#kontakti">Kontakti</a><span class="lang"><a href="https://trillianautomation.github.io/" aria-current="page">LV</a><span aria-hidden="true">|</span><a href="https://trillianautomation.github.io/en.html">EN</a></span></nav></div></header>
 <main id="top">
-<section class="hero">
-<div class="wrap hero-grid">
-<div>
-<p class="eyebrow">Mājaslapas un automatizācija maziem uzņēmumiem</p>
-<h1>Tava mājaslapa, kas <span class="accent">strādā</span>, kamēr tu strādā.</h1>
-<p class="lead">Izveidoju mājaslapas, čatbotus un pierakstu atgādinājumus maziem uzņēmumiem Latvijā — bez liekām izmaksām un bez tehniska stresa.</p>
-<div class="hero-cta">
-<a class="btn btn-gold" href="#kontakti">Saņemt bezmaksas skici</a>
-<a class="btn btn-ghost" href="#piemeri">Apskatīt piemērus</a>
+<section class="hero"><div class="wrap hero-grid"><div>
+<h1>Mājaslapas, kas strādā <span>jūsu vietā.</span></h1>
+<p class="rot" id="rot">Čatbots atbild, kamēr tu esi aizņemts.</p>
+<p class="lead">Mēs veidojam mājaslapas un vienkāršu automatizāciju maziem uzņēmumiem — bez liekām kārtām un ar fiksētu cenu pirms darba sākuma.</p>
+<div class="cta"><a class="btn" href="#kontakti">Saņemt bezmaksas skici</a><a class="btn secondary" href="#demo">Skatīt demo</a></div>
+<ul class="trust"><li>Skice bez maksas</li><li>Fiksēta cena pirms darba</li><li>Atbilde 1 darba dienas laikā</li><li>Viss pieder jums</li></ul>
 </div>
-<p class="hero-proof">✓ Bez maksas pirms lēmuma &nbsp;·&nbsp; ✓ Atbilde 1 darba dienas laikā</p>
-<p class="typing" id="typing"></p>
-</div>
-<figure class="hero-media" id="heroMedia">
-<img id="heroImg" src="hero-main.jpg" alt="Mazā uzņēmuma īpašniece pie galda ar klēpjdatoru" width="1200" height="900" fetchpriority="high">
-<figcaption>Ilustratīvs foto (Pexels / RDNE Stock project) — nav uzņēmuma telpas.</figcaption>
-<div class="hero-fallback" aria-hidden="true">
-<div>
-<div class="big">Mājaslapa, kas<br><span>strādā tavā vietā.</span></div>
-<p>Bezmaksas skice tavam uzņēmumam — pirms maksā.</p>
-</div>
-</div>
-</figure>
-</div>
-</section>
-<div class="trust">
-<div class="wrap">
-<ul>
-<li>Nav jāmaksā, pirms redzi skici</li>
-<li>Gatavs 5–7 darba dienās</li>
-<li>Atbalsts latviešu valodā</li>
-</ul>
-</div>
-</div>
-<section class="services" id="pakalpojumi">
-<div class="wrap">
-<p class="eyebrow">Pakalpojumi</p>
-<h2>Kas tev palīdzēs pārdot vairāk</h2>
-<p class="lead">Trīs vienkārši pakalpojumi, kas aizstāj manuālu darbu un neatbildētus zvanus.</p>
-<div class="cards">
-<article class="card">
-<h3>Mājaslapa</h3>
-<p>Ātra, skaidra un uzticama lapa, kas parāda tavus pakalpojumus un ļauj klientam uzreiz sazināties.</p>
-<p class="price">no €180 <span>vienreizējs maksājums</span></p>
-<ul>
-<li>Līdz 5 lapām un tavu tekstu rediģēšana</li>
-<li>Kontaktforma un karte</li>
-<li>Pielāgota telefonam un datoram</li>
-</ul>
-</article>
-<article class="card">
-<h3>Čatbots un atgādinājumi</h3>
-<p>Automātiskas atbildes biežākajiem jautājumiem un pierakstu atgādinājumi — lai neviens klients nepazūd.</p>
-<p class="price">no €18 <span>mēnesī</span></p>
-<ul>
-<li>Atbild uz biežākajiem jautājumiem 24/7</li>
-<li>Pierakstu atgādinājumi SMS/e-pastā</li>
-<li>Mazāk neierašanās</li>
-</ul>
-</article>
-<article class="card">
-<h3>Google atsauksmes</h3>
-<p>Palīdzu savākt vairāk pozitīvu atsauksmju no apmierinātiem klientiem — vienkārši un automātiski.</p>
-<p class="price">no €18 <span>mēnesī</span></p>
-<ul>
-<li>Automātiski lūgumi pēc apmeklējuma</li>
-<li>Viegli atstāt atsauksmi</li>
-<li>Augstāks reitings meklēšanā</li>
-</ul>
-</article>
-</div>
-</div>
-</section>
-<section id="kapec">
-<div class="wrap why-grid">
-<div>
-<p class="eyebrow">Kāpēc TRILLIAN</p>
-<h2>Tu saņem skici pirms maksā</h2>
-<p class="lead">Neviens nepērk mājaslapu neredzētu. Es sagatavoju tavas jaunās lapas skici no tavām fotogrāfijām un informācijas — un tikai tad tu izlem.</p>
-</div>
-<div>
-<ul class="checks">
-<li><strong>Bez riska:</strong> skice ir bezmaksas un neuzliek saistības.</li>
-<li><strong>Ātri:</strong> pirmo skici saņem 2 darba dienu laikā.</li>
-<li><strong>Skaidra cena:</strong> zini pilnu cenu pirms darba sākšanas.</li>
-<li><strong>Viens cilvēks, viens kontakts:</strong> tu sazinies ar mani, nevis ar aģentūru.</li>
-</ul>
-<div class="note" style="margin-top:22px">
-<p>“Labākā mājaslapa ir tā, kuru klients saprot 5 sekundēs.”</p>
-<p style="margin-top:8px;color:var(--muted);font-size:14px">— Toms, TRILLIAN</p>
-</div>
-</div>
-</div>
-</section>
-<section class="examples" id="piemeri">
-<div class="wrap">
-<p class="eyebrow">Piemēri</p>
-<h2>Dzīvi piemēri — atver un izmēģini</h2>
-<p class="lead">Šīs ir īstas darbojošās demonstrācijas — nevis ekrānšāviņi. Atver un izmēģini pats.</p>
-<div class="example-cards">
-<article class="example-card">
-<span class="tag">Skaistumkopšana</span>
-<h3>Pierakstu un atgādinājumu demo</h3>
-<p>Klients izvēlas pakalpojumu un laiku, saņem pieraksta apstiprinājumu, bet uzņēmums — mazāk tukšo pierakstu.</p>
-<a class="btn btn-gold" href="front-desk-demo.html">Atvērt demo →</a>
-</article>
-<article class="example-card">
-<span class="tag">Skaistumkopšana</span>
-<h3>Neierašanās samazināšanas demo</h3>
-<p>Automātiski atgādinājumi pirms vizītes un vienkārša atcelšana vai pārcelšana, bez zvaniem.</p>
-<a class="btn btn-gold" href="noshow-demo.html">Atvērt demo →</a>
-</article>
-<article class="example-card">
-<span class="tag">Autoserviss</span>
-<h3>Pierakstu piltuves demo</h3>
-<p>Auto apkopei izveidots pierakstu ceļš no pirmā klikšķa līdz gatavam vizītes laikam.</p>
-<a class="btn btn-gold" href="workflow-demo.html">Atvērt demo →</a>
-</article>
-<article class="example-card">
-<span class="tag">Autoserviss</span>
-<h3>Priekšskatījums — Autoklīnika</h3>
-<p>Izpildīta priekšskatījuma lapa autotransporta uzņēmumam: piedāvājums, cenas un saziņas iespējas vienā vietā.</p>
-<a class="btn btn-gold" href="preview-autoklinika.html">Atvērt demo →</a>
-</article>
-</div>
-</div>
-</section>
-<section id="ka-tas-notiek">
-<div class="wrap">
-<p class="eyebrow">Kā tas notiek</p>
-<h2>Četri soļi līdz jaunai lapai</h2>
-<div class="steps">
-<div class="step"><h3>1. Tu raksti</h3><p>Nosūti ziņu ar sava uzņēmuma nosaukumu, pakalpojumiem un pāris fotogrāfijām.</p></div>
-<div class="step"><h3>2. Es sagatavoju skici</h3><p>2 darba dienu laikā saņem savas jaunās lapas skici — bez maksas.</p></div>
-<div class="step"><h3>3. Tu apstiprini</h3><p>Pasaki, kas jāmaina, vai apstiprini — maksā tikai tad, kad skice patīk.</p></div>
-<div class="step"><h3>4. Lapa iet tiešsaistē</h3><p>5–7 darba dienās tava lapa ir publicēta un gatava klientiem.</p></div>
-</div>
-</div>
-</section>
-<section class="faq" id="buj">
-<div class="wrap">
-<p class="eyebrow">Biežāk uzdotie jautājumi</p>
-<h2>Jautājumi, pirms raksti</h2>
-<div class="faq-list">
-<div class="faq-item">
-<button class="faq-q" type="button">Cik maksā mājaslapa?</button>
-<div class="faq-a"><p>Mājaslapa ir no €180, vienreizējs maksājums. Čatbots vai atsauksmju rīks — no €18 mēnesī. Pilnu cenu zini pirms darba sākšanas, un skice ir bezmaksas.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" type="button">Cik ilgi tas aizņem?</button>
-<div class="faq-a"><p>Pirmo skici saņem 2 darba dienu laikā. Gatava lapa ir tiešsaistē 5–7 darba dienās no apstiprinājuma.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" type="button">Kas notiek, ja skice nepatīk?</button>
-<div class="faq-a"><p>Nekas — skice ir bezmaksas un neuzliek saistības. Ja nepatīk, tu nemaksā.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" type="button">Vai man vajadzīgas tehniskas zināšanas?</button>
-<div class="faq-a"><p>Nē. Tu nosūti informāciju un fotogrāfijas, pārējo izdaru es. Pēc publicēšanas parādīšu, kā mainīt tekstu un cenas.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" type="button">Vai darbojas uz telefona?</button>
-<div class="faq-a"><p>Jā, visas lapas ir pielāgotas telefonam, planšetei un datoram.</p></div>
-</div>
-</div>
-<div class="timeline">
-<div class="t"><b>1. diena</b><p>Tu nosūti ziņu ar sava uzņēmuma informāciju.</p></div>
-<div class="t"><b>2. diena</b><p>Saņem savas jaunās lapas skici un pasaki, kas jāmaina.</p></div>
-<div class="t"><b>5.–7. diena</b><p>Tava lapa ir publicēta un gatava klientiem.</p></div>
-</div>
-</div>
-</section>
-<section id="kontakti">
-<div class="wrap contact-grid">
-<div class="contact-info">
-<p class="eyebrow">Kontakti</p>
-<h2>Saņem bezmaksas skici</h2>
-<p>Aizpildi formu — atbildēšu 1 darba dienas laikā ar tavas jaunās lapas skici.</p>
-<p>E-pasts: <a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a><br>Atrašanās vieta: Rīga, Latvija</p>
-</div>
-<form action="https://formsubmit.co/trillianautomation@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Jauns pieprasījums — TRILLIAN bezmaksas skice">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
+<figure class="hero-art">
+<img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Gaišs birojs ar galdiem un datoriem" onerror="this.closest('.hero-art').classList.add('no-photo')">
+<svg class="hero-svg" viewBox="0 0 560 420" role="img" aria-label="Datora ekrāns ar mājaslapas skici un čatbota logu"><rect width="560" height="420" fill="#ebe6da"/><circle cx="470" cy="70" r="120" fill="#f3c489" opacity=".65"/><circle cx="70" cy="360" r="110" fill="#e8dcc3"/><g><rect x="92" y="72" width="376" height="252" rx="16" fill="#fffdf8" stroke="#ddd6c8"/><rect x="92" y="72" width="376" height="42" rx="16" fill="#16181c"/><circle cx="118" cy="93" r="6" fill="#d9822b"/><circle cx="140" cy="93" r="6" fill="#f4f1ea"/><circle cx="162" cy="93" r="6" fill="#f4f1ea" opacity=".55"/><rect x="120" y="142" width="210" height="26" rx="6" fill="#16181c"/><rect x="120" y="182" width="160" height="14" rx="6" fill="#c9c5bb"/><rect x="120" y="206" width="190" height="14" rx="6" fill="#ddd6c8"/><rect x="120" y="244" width="118" height="36" rx="18" fill="#d9822b"/><rect x="354" y="142" width="86" height="138" rx="12" fill="#f4f1ea" stroke="#ddd6c8"/><rect x="368" y="158" width="58" height="34" rx="10" fill="#16181c"/><rect x="368" y="202" width="44" height="26" rx="10" fill="#e9e4d8"/><rect x="368" y="238" width="52" height="26" rx="10" fill="#f3c489"/><rect x="238" y="324" width="84" height="14" rx="4" fill="#16181c"/><rect x="196" y="338" width="168" height="10" rx="5" fill="#16181c"/></g><g><rect x="392" y="286" width="118" height="76" rx="16" fill="#16181c"/><rect x="410" y="306" width="70" height="10" rx="5" fill="#f4f1ea"/><rect x="410" y="326" width="48" height="10" rx="5" fill="#c9c5bb"/><rect class="blink" x="452" y="330" width="6" height="14" rx="2" fill="#d9822b"/></g><g transform="translate(54 292)"><rect width="132" height="64" rx="14" fill="#fffdf8" stroke="#ddd6c8"/><circle cx="28" cy="32" r="13" fill="#d9822b"/><path d="M22 32l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="20" width="62" height="10" rx="5" fill="#16181c"/><rect x="50" y="38" width="44" height="9" rx="4" fill="#c9c5bb"/></g></svg>
+<figcaption>Foto: Unsplash.</figcaption>
+</figure></div></section>
+<section class="services" id="pakalpojumi"><div class="wrap">
+<h2 class="reveal">Pakalpojumi un cenas.</h2>
+<p class="sub reveal">Ja pakalpojumam cena nav norādīta, piedāvājumu sagatavojam pēc jūsu pieprasījuma. Katrā piedāvājumā skaidri norādām, kas ietilpst cenā.</p>
+<ul class="price-list">
+<li class="reveal featured"><div><h3>Mājaslapa</h3><p>Pilnvērtīga mājaslapa ar jūsu pašu domēnu, pakalpojumu lapām un kontaktformu.</p><p class="inc">Ietver: lapu jūsu domēnā, pakalpojumu lapas, kontaktformu un pielāgojumu mobilajām ierīcēm.</p></div><div class="price">€590<small>vai €990 ar papildus sadaļām</small></div><div class="price" style="font-size:1rem;font-weight:700">50% avansā<br>50% pēc palaišanas</div></li>
+<li class="reveal" style="--d:.05s"><div><h3>Pasūtījumu un pieteikumu formas</h3><p>Formas, kas saņem pieteikumus un paziņo par tiem.</p></div><div class="price"><small>pēc piedāvājuma</small></div><div></div></li>
+<li class="reveal" style="--d:.1s"><div><h3>Tērzēšanas bots</h3><p>Tērzēšanas palīgs, kas atbild uz biežākajiem jautājumiem jūsu mājaslapā.</p></div><div class="price"><small>pēc piedāvājuma</small></div><div></div></li>
+<li class="reveal" style="--d:.15s"><div><h3>Atsauksmju un pieteikumu glābšanas risinājumi</h3><p>Sistēmas, kas palīdz nepazaudēt atsauksmes un pieteikumus.</p></div><div class="price"><small>pēc piedāvājuma</small></div><div></div></li>
+<li class="reveal" style="--d:.2s"><div><h3>n8n automatizācijas pilots</h3><p>Viens automatizēts process, kas pārbaudīts jūsu darbā.</p><p class="inc">Ietver: vienu automatizācijas procesu.</p></div><div class="price">€249</div><div></div></li>
+</ul></div></section>
+<section class="demos" id="demo"><div class="wrap">
+<h2 class="reveal">Dzīvi piemēri — atveriet un izmēģiniet.</h2>
+<p class="sub reveal">Tie ir darba paraugi un demo, nevis izdomāti klienti.</p>
+<ul class="demo-list">
+<li class="reveal"><h3>Balss administrators demo</h3><p>Balss administrators zobārstniecības praksei — atbild arī naktī un brīvdienās.</p><a href="https://trillianautomation.github.io/front-desk-demo.html">Atvērt demo →</a></li>
+<li class="reveal" style="--d:.05s"><h3>No-show SMS demo</h3><p>Atgādinājumi, kas samazina neierašanos uz pierakstu.</p><p class="note-small">Demo darbojas tikai ar izdomātiem datiem.</p><a href="https://trillianautomation.github.io/noshow-demo.html">Atvērt demo →</a></li>
+<li class="reveal" style="--d:.1s"><h3>Darbplūsmas demo</h3><p>Nedēļas atskaite: cik pieteikumu pienāca, cik atbildēti, cik pazuda.</p><a href="https://trillianautomation.github.io/workflow-demo.html">Atvērt demo →</a></li>
+</ul></div></section>
+<section class="own" id="jauns"><div class="wrap own-grid"><h2 class="reveal">Viss pieder jums.</h2><ul class="reveal" style="--d:.1s"><li><b>Domēns</b> — uz jūsu uzņēmuma vārda.</li><li><b>Lapa</b> — jūsu kods un jūsu saturs.</li><li><b>Pieejas</b> — jūsu e-pasts un jūsu konti.</li><li><b>Aizejot</b> — paņemat visu līdzi.</li></ul></div></section>
+<section class="process" id="process"><div class="wrap"><h2 class="reveal">Kā tas notiek.</h2><ol class="steps">
+<li class="reveal"><h3>Bezmaksas skice</h3><p>Skici sagatavojam 2 darba dienu laikā, izmantojot jūsu datus.</p></li>
+<li class="reveal" style="--d:.1s"><h3>Fiksēts piedāvājums</h3><p>Cena un termiņš tiek norādīti pirms darba sākuma.</p></li>
+<li class="reveal" style="--d:.2s"><h3>Būve ar starprezultātiem</h3><p>Redzat progresu, pirms lapa ir gatava. Gatava vienkārša mājaslapa parasti top 1–2 nedēļās no piedāvājuma apstiprināšanas.</p></li>
+<li class="reveal" style="--d:.3s"><h3>Palaišana un apmācība</h3><p>Lapa tiek palaista jūsu domēnā, un jūs saņemat apmācību.</p></li>
+</ol></div></section>
+<section class="note"><div class="wrap note-grid"><blockquote class="reveal">Mēs strādājam mazām Latvijas firmām, kurām vajag vienkāršu, skaidru tīmekļa klātbūtni, un ātru atbildi bez liekām kārtām.</blockquote><p class="sign reveal" style="--d:.1s">Toms, TRILLIAN</p></div></section>
+<section class="faq" id="bujs"><div class="wrap"><h2 class="reveal">Biežākie jautājumi.</h2><div class="reveal">
+<details><summary>Cik maksā mājaslapa?</summary><p>Mājaslapa maksā €590, vai €990, ja ir papildus sadaļas. Cena ir fiksēta pirms darba sākuma.</p></details>
+<details><summary>Vai var maksāt pa daļām?</summary><p>Jā. Maksājums ir 50% avansā un 50% pēc palaišanas.</p></details>
+<details><summary>Cik ilgi tas aizņem?</summary><p>Bezmaksas skici sagatavojam 2 darba dienu laikā. Gatava vienkārša mājaslapa parasti top 1–2 nedēļās no piedāvājuma apstiprināšanas.</p></details>
+<details><summary>Kas notiek pēc palaišanas?</summary><p>Lapa tiek palaista jūsu domēnā, un jūs saņemat apmācību, lai varat to pārvaldīt.</p></details>
+<details><summary>Vai strādājat arī ārpus Latvijas?</summary><p>Jā, strādājam attālināti.</p></details>
+</div></div></section>
+<section class="contact" id="kontakti"><div class="wrap contact-grid">
+<div class="reveal"><h2>Sākt ar bezmaksas skici.</h2><p style="margin-top:18px;color:var(--muted)">Atbildam 1 darba dienas laikā.</p><dl><div><dt>E-pasts</dt><dd><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></dd></div></dl><p class="sign-off">Toms, TRILLIAN</p><p class="reviews">Aicinām visus klientus, kuri strādājuši ar mums, atstāt godīgu atsauksmi Google. Nesolām konkrētu vērtējumu — svarīgs ir jūsu viedoklis.</p></div>
+<div class="reveal" style="--d:.15s"><form action="https://formsubmit.co/trillianautomation@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Jauns pieteikums — TRILLIAN sākumlapa">
 <input type="hidden" name="_next" value="https://trillianautomation.github.io/#paldies">
-<label for="vards">Tavs vārds</label>
-<input id="vards" name="vards" type="text" required autocomplete="name" placeholder="Piemēram, Anna Bērziņa">
-<label for="uznemums">Uzņēmuma nosaukums</label>
-<input id="uznemums" name="uznemums" type="text" required placeholder="Piemēram, Salons Anna">
-<label for="epasts">E-pasts</label>
-<input id="epasts" name="epasts" type="email" required autocomplete="email" placeholder="anna@piemers.lv">
-<label for="pakalpojums">Kas nepieciešams?</label>
-<select id="pakalpojums" name="pakalpojums" required>
-<option value="" selected>Izvēlies…</option>
-<option>Mājaslapa</option>
-<option>Čatbots un atgādinājumi</option>
-<option>Google atsauksmes</option>
-<option>Vairāki pakalpojumi</option>
-</select>
-<label for="zina">Pastāsti īsumā par savu uzņēmumu</label>
-<textarea id="zina" name="zina" required placeholder="Ko piedāvā, kas ir tavi klienti, un kas lapā noteikti jābūt?"></textarea>
-<button class="btn btn-gold" type="submit" style="border:0;cursor:pointer">Nosūtīt pieprasījumu</button>
-<p class="form-note">Nospiežot “Nosūtīt pieprasījumu”, tavi dati tiek nosūtīti tikai man — TRILLIAN — lai sagatavotu bezmaksas skici. Bez reklāmas un bez nodošanas trešajām pusēm.</p>
-</form>
-</div>
-<div class="wrap">
-<div class="thanks" id="paldies">
-<p><strong>Paldies!</strong> Tavs pieprasījums nosūtīts. Atbildēšu 1 darba dienas laikā ar tavas jaunās lapas skici.</p>
-</div>
-</div>
-</section>
+<input type="hidden" name="_captcha" value="true">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+<label>Vārds<input type="text" name="name" required autocomplete="name" placeholder="Jānis"></label>
+<label>E-pasts<input type="email" name="email" required autocomplete="email" placeholder="jus@uznemums.lv"></label>
+<label>Ziņojums<textarea name="message" required placeholder="Ko vēlaties sasniegt ar savu mājaslapu?"></textarea></label>
+<button type="submit" class="btn">Nosūtīt</button>
+<p class="privacy">Pieteikumus piegādā e-pasta serviss FormSubmit. Ziņojumā neievadiet paroles vai maksājumu datus.</p>
+</form></div></div></section>
+<section class="thanks" id="paldies"><div class="wrap"><h2>Paldies!</h2><p>Mēs saņēmām jūsu ziņu un atbildēsim 1 darba dienas laikā.</p></div></section>
 </main>
-<footer>
-<div class="wrap footer-inner">
-<span>© 2025 TRILLIAN — Mājaslapas un automatizācija maziem uzņēmumiem</span>
-<span>Rīga, Latvija · <a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
-</div>
-</footer>
+<footer>TRILLIAN — trillianautomation@gmail.com</footer>
 <script>
-window.__v6ok=true;
 (function(){
-var img=document.getElementById('heroImg'),media=document.getElementById('heroMedia');
-if(img){if(img.complete&&img.naturalWidth===0){media.classList.add('no-photo')}img.addEventListener('error',function(){media.classList.add('no-photo')})}
-var phrases=["Mājaslapa, kas strādā, kamēr tu strādā.","Čatbots atbild, kamēr tu esi aizņemts.","Atgādinājumi, kas samazina neierašanos."];
-var el=document.getElementById('typing'),pi=0,ci=0,del=false;
-function tick(){
-if(!el)return;
-var p=phrases[pi];
-if(!del){ci++;el.textContent=p.slice(0,ci);if(ci===p.length){del=true;setTimeout(tick,1600);return}}
-else{ci--;el.textContent=p.slice(0,ci);if(ci===0){del=false;pi=(pi+1)%phrases.length}}
-setTimeout(tick,del?22:48)}
-if(el&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){tick()}else if(el){el.textContent=phrases[0]}
+var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+else{var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e);});}
+var phrases=['Čatbots atbild, kamēr tu esi aizņemts.','Pieteikumi nepazūd, kamēr tu strādā.','Tava lapa strādā arī naktī.'];
+var rot=document.getElementById('rot'),i=0;
+if(rot && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(function(){rot.classList.add('fade');setTimeout(function(){i=(i+1)%phrases.length;rot.textContent=phrases[i];rot.classList.remove('fade');},500);},3800);}
 })();
-document.querySelectorAll('.faq-q').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('open')})});
 </script>
-<style> #scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#f5b301,#7a5cff);z-index:9999} .bg-lines{position:fixed;inset:-50% 0;z-index:-1;pointer-events:none;animation:linesDrift 12s linear infinite alternate;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(245,179,1,.10) 46px 47px,transparent 47px 92px,rgba(122,92,255,.10) 92px 93px);will-change:transform} .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease} .rv.on{opacity:1;transform:none} @keyframes linesDrift{from{background-position:0 0}to{background-position:140px 70px}} @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}} </style> <div id="scroll-progress"></div> <div class="bg-lines" aria-hidden="true"></div> <script> (function(){ var bar=document.getElementById('scroll-progress'),lines=document.querySelector('.bg-lines'),glow=document.querySelector('.bg-anim'); function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;var p=max>0?(h.scrollTop/max):0;bar.style.width=(p*100)+'%';var y=h.scrollTop;if(lines)lines.style.transform='translateY('+(y*0.25)+'px)';if(glow)glow.style.transform='translateY('+(y*0.12)+'px)';} window.addEventListener('scroll',onScroll,{passive:true});onScroll(); var els=document.querySelectorAll('section, .card, .step, .faq-item, .price-card'); els.forEach(function(el){el.classList.add('rv')}); if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:0.12});els.forEach(function(el){io.observe(el)});}else{els.forEach(function(el){el.classList.add('on')});} })(); </script> </body>
+</body>
 </html>
