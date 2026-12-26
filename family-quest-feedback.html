@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Quest — Playtest Feedback</title>
+<style>
+  :root{--ink:#1d2440;--paper:#fff7e8;--accent:#e4572e;--teal:#0f766e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);padding:24px 16px 64px}
+  .wrap{max-width:640px;margin:0 auto}
+  h1{font-size:28px;margin:8px 0 4px}
+  .sub{color:#4b5563;margin:0 0 24px;line-height:1.5}
+  label{display:block;font-weight:bold;margin:20px 0 6px}
+  .hint{font-weight:normal;color:#6b7280;font-size:14px}
+  select,input[type=text],input[type=number],textarea{width:100%;padding:10px 12px;border:1px solid #d6c9a8;border-radius:8px;font-size:16px;background:#fff;font-family:inherit}
+  textarea{min-height:84px;resize:vertical}
+  .radio label{display:inline-block;font-weight:normal;margin:0 16px 0 4px}
+  button{margin-top:28px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;font-weight:bold;cursor:pointer;width:100%}
+  button:hover{opacity:.92}
+  .note{margin-top:18px;font-size:13px;color:#6b7280;line-height:1.5}
+  a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Family Quest — Playtest Feedback</h1>
+  <p class="sub">Thank you for playing! We are measuring one thing above all: <strong>can young detectives prove the solution with two clues, on their own?</strong> Your answers shape the final version. It takes about 2 minutes.</p>
+
+  <form action="https://formsubmit.co/trillianautomation@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="Family Quest playtest feedback">
+    <input type="hidden" name="_captcha" value="true">
+    <input type="hidden" name="_next" value="https://trillianautomation.github.io/family-quest.html">
+
+    <label for="case">Which case did you play?</label>
+    <select id="case" name="case" required>
+      <option value="">Choose…</option>
+      <option>Case #1 — The Missing Golden Whisk</option>
+      <option>Case #2 — The Night Train's Missing Conductor Hat</option>
+      <option>Case #3 — The Library Book That Walks at Night</option>
+      <option>Case #4 — The Campsite Lantern</option>
+      <option>Case #5 — The School Exhibition's Vanishing Ribbon</option>
+      <option>Case #6 — The Circus Ringmaster's Lost Whistle</option>
+      <option>Case #7 — The Aquarium's Missing Midnight Pearl</option>
+      <option>Case #8 — The Snow Day Sled Swap</option>
+      <option>Case #9 — The Garden Club's Golden Trowel</option>
+      <option>Case #10 — The Museum's Wandering Knight</option>
+      <option>Case #11 — The Beach Day Umbrella Puzzle</option>
+      <option>Case #12 — The Space Camp's Missing Moon Rock</option>
+      <option>DELUXE — The Grand Hotel Mystery</option>
+      <option>Lost Worlds Journal (sample)</option>
+      <option>MapForge (sample maps)</option>
+    </select>
+
+    <label for="ages">Ages of the child detectives <span class="hint">(e.g. 7 and 10 — no names, please)</span></label>
+    <input type="text" id="ages" name="child_ages" placeholder="e.g. 9">
+
+    <label>Could the children find two proofs for the culprit on their own?</label>
+    <div class="radio">
+      <input type="radio" id="p1" name="two_proofs" value="yes_on_their_own" required><label for="p1">Yes, on their own</label>
+      <input type="radio" id="p2" name="two_proofs" value="yes_with_hints"><label for="p2">Yes, with hints</label>
+      <input type="radio" id="p3" name="two_proofs" value="no"><label for="p3">No</label>
+    </div>
+
+    <label for="first">Which clue did the children notice first?</label>
+    <input type="text" id="first" name="first_clue_noticed" placeholder="e.g. the footprints by the cake table">
+
+    <label for="stuck">Where did they get stuck, if anywhere?</label>
+    <textarea id="stuck" name="where_stuck" placeholder="Be as specific as you like — this is the most useful answer of all."></textarea>
+
+    <label>Would you pay €19 for the full set (12 cases + DELUXE)?</label>
+    <div class="radio">
+      <input type="radio" id="b1" name="would_pay_19" value="yes" required><label for="b1">Yes</label>
+      <input type="radio" id="b2" name="would_pay_19" value="no"><label for="b2">No</label>
+      <input type="radio" id="b3" name="would_pay_19" value="maybe"><label for="b3">Maybe</label>
+    </div>
+
+    <label for="email">Your email <span class="hint">(optional — only if you want the finished set news)</span></label>
+    <input type="text" id="email" name="email" placeholder="you@example.com">
+
+    <button type="submit">Send feedback</button>
+    <p class="note">Sent to Family Quest Studio (trillianautomation@gmail.com) via FormSubmit. We read every answer. Illustrations in the games are AI-assisted and human-checked — disclosed openly, always.</p>
+  </form>
+  <p class="note"><a href="https://trillianautomation.github.io/family-quest.html">← Back to all cases</a></p>
+</div>
+</body>
+</html>
