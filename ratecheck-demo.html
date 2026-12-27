@@ -10,6 +10,7 @@
     --accent:#1d4ed8; --accent-dark:#1e40af;
     --green:#15803d; --green-bg:#f0fdf4; --green-line:#bbf7d0;
     --amber:#b45309; --amber-bg:#fffbeb; --amber-line:#fde68a;
+    --red:#b91c1c; --red-bg:#fef2f2; --red-line:#fecaca;
     --radius:12px;
   }
   *{box-sizing:border-box}
@@ -31,7 +32,7 @@
   .howit strong{color:var(--ink)}
 
   /* ---------- panels ---------- */
-  .panels{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px}
+  .panels{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:18px; margin-top:18px}
   @media (max-width:900px){ .panels{grid-template-columns:1fr} }
   .panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
   .panel h2{font-size:15px; margin:0; padding:14px 16px 4px}
@@ -46,8 +47,10 @@
   td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
   td.sku{font-weight:600; white-space:nowrap}
   td.upc{color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.rownum{color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
   tr.scanning{background:#eff6ff !important; box-shadow:inset 3px 0 0 var(--accent)}
   tr.checked-match{background:var(--green-bg)}
+  tr.checked-diff{background:var(--red-bg)}
   tr.checked-exception{background:var(--amber-bg)}
 
   /* ---------- controls & summary ---------- */
@@ -61,7 +64,7 @@
   #printBtn:hover:not(:disabled){border-color:var(--muted)}
   #printBtn:disabled{opacity:.45; cursor:default}
   .statusline{font-size:14px; color:var(--muted)}
-  .summary{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px}
+  .summary{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px}
   @media (max-width:700px){ .summary{grid-template-columns:repeat(2,1fr)} }
   .stat{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px}
   .stat .k{font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700}
@@ -69,6 +72,7 @@
   .stat .n{font-size:12.5px; color:var(--muted)}
   .stat.risk{border-color:var(--amber-line); background:var(--amber-bg)}
   .stat.ok{border-color:var(--green-line); background:var(--green-bg)}
+  .stat.diff{border-color:var(--red-line); background:var(--red-bg)}
 
   /* ---------- results ---------- */
   .results{margin-top:20px; background:var(--card); border:1px solid var(--line);
@@ -79,6 +83,7 @@
   .pill{display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.05em;
     padding:3px 9px; border-radius:999px; white-space:nowrap}
   .pill.match{background:#dcfce7; color:var(--green); border:1px solid var(--green-line)}
+  .pill.diff{background:#fee2e2; color:var(--red); border:1px solid var(--red-line)}
   .pill.exception{background:#fef3c7; color:var(--amber); border:1px solid var(--amber-line)}
   .finding{font-size:13px}
   .sources{display:block; color:var(--muted); font-size:12px; margin-top:2px}
@@ -87,20 +92,29 @@
 
   /* ---------- print evidence report ---------- */
   #printReport{display:none}
+  @page{size:A4; margin:10mm}
   @media print{
     body{background:#fff}
     .wrap{max-width:none; padding:0}
     .app{display:none !important}
-    #printReport{display:block !important; color:#000; font-size:12.5px}
-    #printReport h1{font-size:20px; color:#000; margin:0 0 4px}
-    #printReport h2{font-size:14px; margin:18px 0 6px}
+    #printReport{display:block !important; color:#000; font-size:11.5px; line-height:1.32}
+    #printReport h1{font-size:18px; color:#000; margin:0 0 3px}
+    #printReport h2{font-size:13.5px; margin:8px 0 4px}
     #printReport p{margin:0 0 6px}
-    #printReport table{font-size:12px}
-    #printReport th,#printReport td{border:1px solid #999; padding:5px 7px}
+    #printReport table{font-size:11px}
+    #printReport th,#printReport td{border:1px solid #999; padding:4px 6px}
     #printReport thead th{background:#eee !important; color:#000}
     #printReport .pill{border:1px solid #666; background:#fff !important; color:#000}
     #printReport .sources{color:#333}
-    #printReport .meta{color:#333; border-bottom:2px solid #000; padding-bottom:8px; margin-bottom:10px}
+    #printReport .meta{color:#333; border-bottom:2px solid #000; padding-bottom:5px; margin-bottom:6px}
+    #printReport .srcgrid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px 10px}
+    #printReport .srcgrid .src{min-width:0}
+    #printReport .srcgrid h3{font-size:11px; margin:0 0 2px}
+    #printReport .srcgrid table{font-size:9px}
+    #printReport .srcgrid th,#printReport .srcgrid td{padding:1.5px 3px; overflow-wrap:anywhere}
+    #printReport table.results{font-size:10px}
+    #printReport table.results th,#printReport table.results td{padding:2px 4px}
+    #printReport .sources{display:inline; margin:0 0 0 6px}
   }
 </style>
 </head>
@@ -118,17 +132,30 @@
   </header>
 
   <p class="howit"><strong>How it works:</strong> every invoice line is matched to the agreed rate card by
-  SKU&nbsp;+&nbsp;UPC. An exact match gets the rate-card price. Anything else — a changed code, a wrong barcode,
-  a missing item, a bad quantity — is flagged as an <strong>exception</strong> with the reason and the source rows
-  from both documents. Nothing is ever guessed.</p>
+  SKU&nbsp;+&nbsp;UPC. A line is a clean <strong>match</strong> only when the invoiced price also equals the
+  agreed rate-card price. If SKU and UPC match but the price differs, the line is flagged as a
+  <strong>price difference</strong> — never as a clean match — with the exact difference for the whole line.
+  Anything else — a changed code, a wrong barcode, a missing item, a bad quantity — is flagged as a
+  <strong>data exception</strong> with the reason and the source rows from both documents. Nothing is ever guessed.</p>
 
   <div class="panels">
     <section class="panel" aria-label="Rate card">
       <h2>Rate card / PO — agreed prices</h2>
-      <p class="sub">Current supplier rate card (fictional). This is the price source of truth.</p>
+      <p class="sub">Current supplier rate card (fictional). This is the price source of truth. Row = row in the source file (header = row 1).</p>
       <div class="tablewrap">
         <table id="rateTable">
-          <thead><tr><th>SKU</th><th>UPC</th><th>Product</th><th class="num">Agreed unit price</th></tr></thead>
+          <thead><tr><th>Row</th><th>SKU</th><th>UPC</th><th>Product</th><th class="num">Agreed unit price</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Previous rate card">
+      <h2>Previous rate card — for reference</h2>
+      <p class="sub">Earlier supplier price file (fictional), shown so every source-row reference in the results can be checked. Row = row in the source file (header = row 1).</p>
+      <div class="tablewrap">
+        <table id="prevTable">
+          <thead><tr><th>Row</th><th>SKU</th><th>UPC</th><th>Product</th><th class="num">Unit price</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -136,10 +163,10 @@
 
     <section class="panel" aria-label="Invoice">
       <h2>Invoice — lines to check</h2>
-      <p class="sub">Supplier invoice received for payment (fictional). 9 lines.</p>
+      <p class="sub">Supplier invoice received for payment (fictional). 9 lines. Row = row in the source file (header = row 1).</p>
       <div class="tablewrap">
         <table id="invoiceTable">
-          <thead><tr><th>SKU</th><th>UPC</th><th class="num">Qty</th><th class="num">Invoiced unit price</th><th class="num">Line amount</th></tr></thead>
+          <thead><tr><th>Row</th><th>SKU</th><th>UPC</th><th class="num">Qty</th><th class="num">Invoiced unit price</th><th class="num">Line amount</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -154,9 +181,11 @@
 
   <div class="summary" id="summary" aria-label="Summary">
     <div class="stat"><div class="k">Lines checked</div><div class="v" id="statChecked">–</div><div class="n">of 9 invoice lines</div></div>
-    <div class="stat ok"><div class="k">Matched</div><div class="v" id="statMatched">–</div><div class="n" id="statMatchedVal">exact SKU + UPC matches</div></div>
-    <div class="stat"><div class="k">Exceptions</div><div class="v" id="statExceptions">–</div><div class="n">need a human decision</div></div>
-    <div class="stat risk"><div class="k">Amount at risk</div><div class="v" id="statRisk">–</div><div class="n">invoiced value on exception lines</div></div>
+    <div class="stat ok"><div class="k">SKU+UPC matched</div><div class="v" id="statSkuMatched">–</div><div class="n" id="statSkuMatchedVal">lines matched on SKU + UPC</div></div>
+    <div class="stat ok"><div class="k">Exact price</div><div class="v" id="statExact">–</div><div class="n">invoiced price equals the agreed rate</div></div>
+    <div class="stat diff"><div class="k">Price differences</div><div class="v" id="statDiffs">–</div><div class="n">matched lines with a different price</div></div>
+    <div class="stat"><div class="k">Data exceptions</div><div class="v" id="statExceptions">–</div><div class="n">need a human decision</div></div>
+    <div class="stat risk"><div class="k">Unresolved invoice value</div><div class="v" id="statUnresolved">–</div><div class="n">invoiced value on exception lines — not a saving</div></div>
   </div>
 
   <section class="results" aria-label="Check results">
@@ -166,7 +195,7 @@
       <table id="resultsTable">
         <thead><tr>
           <th>#</th><th>Invoice line</th><th class="num">Qty</th><th class="num">Invoiced</th>
-          <th class="num">Rate card</th><th class="num">Difference</th><th>Verdict</th><th>Finding &amp; source rows</th>
+          <th class="num">Rate card</th><th class="num">Difference (invoice − agreed)</th><th>Verdict</th><th>Finding &amp; source rows</th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -174,7 +203,8 @@
     <p class="empty" id="resultsEmpty">No results yet — press “Run check”.</p>
   </section>
 
-  <footer>Concept demo by TRILLIAN — fictional data only.</footer>
+  <footer>Concept demo by TRILLIAN — fictional data only.<br>
+  Concept demo on a fixed fictional sample — not yet a checker for your own files.</footer>
 </div>
 
 <!-- Print-only evidence report, populated after the check runs -->
@@ -188,7 +218,8 @@
    "Rate card" = current supplier price file; "Previous rate card" =
    the earlier price file (used for source-row references);
    "Invoice" = the order / open-quote list being checked.
-   Row numbers are the rows in those source files (header = row 1).
+   Row numbers are the rows in those source files (header = row 1),
+   and every table is displayed above with those same row numbers.
 ------------------------------------------------------------------- */
 var PREV_RATE_CARD = [ // previous supplier price file
   {row:2, sku:"WD40-350ML",   upc:"5010324053052", product:"Lubricant Spray 350ml",       price:4.20},
@@ -221,95 +252,121 @@ function money(n){ return "$" + n.toFixed(2); }
 function bySku(list, sku){ for (var i=0;i<list.length;i++) if (list[i].sku===sku) return list[i]; return null; }
 function byUpc(list, upc){ for (var i=0;i<list.length;i++) if (list[i].upc===upc) return list[i]; return null; }
 
-/* The check — same rules as the reference fixture:
-   a price is applied only on an exact SKU+UPC match against the
-   current rate card; everything else becomes an exception with a
-   reason and source rows. Nothing is guessed. */
+/* Difference of a whole line: invoice − agreed, as $ and as % of the agreed price. */
+function fmtDelta(d, p){
+  if (d === null || d === undefined) return "—";
+  var s = (d > 0 ? "+" : d < 0 ? "-" : "") + "$" + Math.abs(d).toFixed(2);
+  var ps = (p > 0 ? "+" : "") + p.toFixed(1) + "%";
+  return s + " (" + ps + ")";
+}
+var STATUS_LABEL = {MATCH:"MATCH", PRICE_DIFF:"PRICE DIFFERENCE", EXCEPTION:"DATA EXCEPTION"};
+var STATUS_CLASS = {MATCH:"checked-match", PRICE_DIFF:"checked-diff", EXCEPTION:"checked-exception"};
+
+/* The check — three verdicts:
+   MATCH          — SKU + UPC match AND the invoiced price equals the agreed rate-card price.
+   PRICE DIFFERENCE — SKU + UPC match, but the invoiced price differs (never a clean match).
+   DATA EXCEPTION — everything else, with a reason and source rows. Nothing is guessed. */
 function checkLine(line){
   var invoicedTotal = +(line.qty * line.price).toFixed(2);
   if (line.qty <= 0){
-    return {status:"EXCEPTION", ratePrice:null, change:null, lineTotal:null, invoicedTotal:invoicedTotal,
+    return {status:"EXCEPTION", ratePrice:null, delta:null, deltaPct:null, lineTotal:null, invoicedTotal:invoicedTotal,
       finding:"Quantity is 0 — data error, confirm with the buyer",
       sources:"Invoice row " + line.row};
   }
   var hit = bySku(RATE_CARD, line.sku);
   if (hit){
     if (hit.upc !== line.upc){
-      return {status:"EXCEPTION", ratePrice:null, change:null, lineTotal:null, invoicedTotal:invoicedTotal,
+      return {status:"EXCEPTION", ratePrice:null, delta:null, deltaPct:null, lineTotal:null, invoicedTotal:invoicedTotal,
         finding:"SKU found on the rate card but the UPC differs from the rate card",
+        printFinding:"SKU on rate card, but the UPC differs",
         sources:"Invoice row " + line.row + " · Rate card row " + hit.row};
     }
     var prev = bySku(PREV_RATE_CARD, line.sku);
-    var change = line.price ? Math.round(((hit.price - line.price) / line.price) * 1000) / 10 : 0;
-    return {status:"MATCH", ratePrice:hit.price, change:change,
-      lineTotal:+(line.qty * hit.price).toFixed(2), invoicedTotal:invoicedTotal,
-      finding:"Exact SKU + UPC match — rate-card price applied." +
-        (change !== 0 ? " Invoiced price differs from the current rate card by " +
-          (change > 0 ? "+" : "") + change.toFixed(1) + "%." : " Price unchanged against the rate card."),
-      sources:"Invoice row " + line.row + " · Previous rate card row " + (prev ? prev.row : "—") +
-              " · Rate card row " + hit.row};
+    var sources = "Invoice row " + line.row + " · Previous rate card row " + (prev ? prev.row : "—") +
+                  " · Rate card row " + hit.row;
+    var lineTotal = +(line.qty * hit.price).toFixed(2);
+    if (Math.round(line.price * 100) === Math.round(hit.price * 100)){
+      return {status:"MATCH", ratePrice:hit.price, delta:0, deltaPct:0,
+        lineTotal:lineTotal, invoicedTotal:invoicedTotal,
+        finding:"Exact SKU + UPC match, and the invoiced price equals the agreed rate-card price.",
+        sources:sources};
+    }
+    var delta = +(line.qty * (line.price - hit.price)).toFixed(2);
+    var deltaPct = Math.round(((line.price - hit.price) / hit.price) * 1000) / 10;
+    return {status:"PRICE_DIFF", ratePrice:hit.price, delta:delta, deltaPct:deltaPct,
+      lineTotal:lineTotal, invoicedTotal:invoicedTotal,
+      finding:"SKU + UPC match, but the invoiced unit price " + money(line.price) +
+        " differs from the agreed rate-card price " + money(hit.price) +
+        " — line difference " + fmtDelta(delta, deltaPct) + ". Not a clean match: hold for a decision.",
+      sources:sources};
   }
   var hitUpc = byUpc(RATE_CARD, line.upc);
   if (hitUpc){
-    return {status:"EXCEPTION", ratePrice:null, change:null, lineTotal:null, invoicedTotal:invoicedTotal,
+    return {status:"EXCEPTION", ratePrice:null, delta:null, deltaPct:null, lineTotal:null, invoicedTotal:invoicedTotal,
       finding:"SKU code changed on the current rate card (now " + hitUpc.sku + ") — confirm before use",
+      printFinding:"SKU code changed on rate card (now " + hitUpc.sku + ") — confirm before use",
       sources:"Invoice row " + line.row + " · Rate card row " + hitUpc.row};
   }
   var inPrev = bySku(PREV_RATE_CARD, line.sku);
   if (inPrev){
-    return {status:"EXCEPTION", ratePrice:null, change:null, lineTotal:null, invoicedTotal:invoicedTotal,
+    return {status:"EXCEPTION", ratePrice:null, delta:null, deltaPct:null, lineTotal:null, invoicedTotal:invoicedTotal,
       finding:"On the previous rate card but absent from the current one — possibly discontinued",
+      printFinding:"On previous rate card, absent from current — possibly discontinued",
       sources:"Invoice row " + line.row + " · Previous rate card row " + inPrev.row};
   }
-  return {status:"EXCEPTION", ratePrice:null, change:null, lineTotal:null, invoicedTotal:invoicedTotal,
+  return {status:"EXCEPTION", ratePrice:null, delta:null, deltaPct:null, lineTotal:null, invoicedTotal:invoicedTotal,
     finding:"Not found on either rate card — no price guessed",
     sources:"Invoice row " + line.row};
 }
 
 /* ---------------- render source panels ---------------- */
 function renderPanels(){
-  var rt = document.querySelector("#rateTable tbody");
-  RATE_CARD.forEach(function(r){
-    var tr = document.createElement("tr");
-    tr.innerHTML = "<td class='sku'></td><td class='upc'></td><td></td><td class='num'></td>";
-    tr.children[0].textContent = r.sku;
-    tr.children[1].textContent = r.upc;
-    tr.children[2].textContent = r.product;
-    tr.children[3].textContent = money(r.price);
-    rt.appendChild(tr);
-  });
+  function fillPriceTable(tbodySel, list){
+    var tb = document.querySelector(tbodySel);
+    list.forEach(function(r){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td class='rownum'></td><td class='sku'></td><td class='upc'></td><td></td><td class='num'></td>";
+      tr.children[0].textContent = r.row;
+      tr.children[1].textContent = r.sku;
+      tr.children[2].textContent = r.upc;
+      tr.children[3].textContent = r.product;
+      tr.children[4].textContent = money(r.price);
+      tb.appendChild(tr);
+    });
+  }
+  fillPriceTable("#rateTable tbody", RATE_CARD);
+  fillPriceTable("#prevTable tbody", PREV_RATE_CARD);
   var it = document.querySelector("#invoiceTable tbody");
   INVOICE.forEach(function(r, i){
     var tr = document.createElement("tr");
     tr.id = "inv-row-" + i;
-    tr.innerHTML = "<td class='sku'></td><td class='upc'></td><td class='num'></td><td class='num'></td><td class='num'></td>";
-    tr.children[0].textContent = r.sku;
-    tr.children[1].textContent = r.upc;
-    tr.children[2].textContent = r.qty;
-    tr.children[3].textContent = money(r.price);
-    tr.children[4].textContent = money(+(r.qty * r.price).toFixed(2));
+    tr.innerHTML = "<td class='rownum'></td><td class='sku'></td><td class='upc'></td><td class='num'></td><td class='num'></td><td class='num'></td>";
+    tr.children[0].textContent = r.row;
+    tr.children[1].textContent = r.sku;
+    tr.children[2].textContent = r.upc;
+    tr.children[3].textContent = r.qty;
+    tr.children[4].textContent = money(r.price);
+    tr.children[5].textContent = money(+(r.qty * r.price).toFixed(2));
     it.appendChild(tr);
   });
 }
 
 /* ---------------- run the check (animated) ---------------- */
 var results = [];
-function fmtChange(c){ if (c === null) return "—"; return (c > 0 ? "+" : "") + c.toFixed(1) + "%"; }
 
 function addResultRow(idx, line, res){
   var tbody = document.querySelector("#resultsTable tbody");
   var tr = document.createElement("tr");
   tr.className = "result-row";
-  var pill = res.status === "MATCH"
-    ? "<span class='pill match'>MATCH</span>"
-    : "<span class='pill exception'>EXCEPTION</span>";
+  var pillCls = res.status === "MATCH" ? "match" : res.status === "PRICE_DIFF" ? "diff" : "exception";
+  var pill = "<span class='pill " + pillCls + "'>" + STATUS_LABEL[res.status] + "</span>";
   tr.innerHTML =
     "<td>" + (idx + 1) + "</td>" +
     "<td class='sku'>" + line.sku + "<br><span class='upc'>" + line.upc + "</span></td>" +
     "<td class='num'>" + line.qty + "</td>" +
     "<td class='num'>" + money(line.price) + "</td>" +
     "<td class='num'>" + (res.ratePrice !== null ? money(res.ratePrice) : "—") + "</td>" +
-    "<td class='num'>" + fmtChange(res.change) + "</td>" +
+    "<td class='num'>" + (res.status === "EXCEPTION" ? "—" : fmtDelta(res.delta, res.deltaPct)) + "</td>" +
     "<td>" + pill + "</td>" +
     "<td class='finding'></td>";
   var f = tr.querySelector(".finding");
@@ -321,48 +378,100 @@ function addResultRow(idx, line, res){
   tbody.appendChild(tr);
 }
 
-function updateSummary(done){
-  var matched = results.filter(function(r){ return r.status === "MATCH"; });
+function tally(){
+  var matchedLines = results.filter(function(r){ return r.status === "MATCH" || r.status === "PRICE_DIFF"; });
+  var exact = results.filter(function(r){ return r.status === "MATCH"; });
+  var diffs = results.filter(function(r){ return r.status === "PRICE_DIFF"; });
   var exceptions = results.filter(function(r){ return r.status === "EXCEPTION"; });
-  var matchedVal = matched.reduce(function(a, r){ return a + r.lineTotal; }, 0);
-  var risk = exceptions.reduce(function(a, r){ return a + r.invoicedTotal; }, 0);
+  return {
+    matchedLines: matchedLines,
+    exact: exact,
+    diffs: diffs,
+    exceptions: exceptions,
+    matchedVal: matchedLines.reduce(function(a, r){ return a + r.lineTotal; }, 0),
+    unresolved: exceptions.reduce(function(a, r){ return a + r.invoicedTotal; }, 0)
+  };
+}
+
+function updateSummary(done){
+  var t = tally();
   document.getElementById("statChecked").textContent = done;
-  document.getElementById("statMatched").textContent = matched.length;
-  document.getElementById("statMatchedVal").textContent =
-    matched.length ? "matched value " + money(+matchedVal.toFixed(2)) + " at rate-card prices" : "exact SKU + UPC matches";
-  document.getElementById("statExceptions").textContent = exceptions.length;
-  document.getElementById("statRisk").textContent = money(+risk.toFixed(2));
-  return {matchedVal: matchedVal, risk: risk};
+  document.getElementById("statSkuMatched").textContent = t.matchedLines.length;
+  document.getElementById("statSkuMatchedVal").textContent =
+    t.matchedLines.length ? "matched value " + money(+t.matchedVal.toFixed(2)) + " at rate-card prices" : "lines matched on SKU + UPC";
+  document.getElementById("statExact").textContent = t.exact.length;
+  document.getElementById("statDiffs").textContent = t.diffs.length;
+  document.getElementById("statExceptions").textContent = t.exceptions.length;
+  document.getElementById("statUnresolved").textContent = money(+t.unresolved.toFixed(2));
+  return t;
+}
+
+function srcTable(title, head, rowsHtml, wide){
+  return "<div class='src" + (wide ? " wide" : "") + "'><h3>" + title + "</h3><table><thead><tr>" + head +
+    "</tr></thead><tbody>" + rowsHtml + "</tbody></table></div>";
 }
 
 function buildPrintReport(){
-  var matched = results.filter(function(r){ return r.status === "MATCH"; });
-  var exceptions = results.filter(function(r){ return r.status === "EXCEPTION"; });
-  var matchedVal = matched.reduce(function(a, r){ return a + r.lineTotal; }, 0);
-  var risk = exceptions.reduce(function(a, r){ return a + r.invoicedTotal; }, 0);
+  var t = tally();
   var rows = results.map(function(r, i){
     var line = INVOICE[i];
+    var finding = r.finding;
+    if (r.status === "PRICE_DIFF"){ // shorter wording in print so the report stays on one page
+      finding = "SKU + UPC match; invoiced " + money(line.price) + " vs agreed " + money(r.ratePrice) +
+        " — line difference " + fmtDelta(r.delta, r.deltaPct) + ". Not a clean match.";
+    }
+    if (r.status === "MATCH"){
+      finding = "Exact SKU + UPC match; invoiced price equals the agreed rate-card price.";
+    }
+    if (r.status === "EXCEPTION" && r.printFinding){ finding = r.printFinding; }
+    var shortSources = r.sources
+      .replace("Invoice row ", "invoice ")
+      .replace("Previous rate card row ", "prev rate card ")
+      .replace("Rate card row ", "rate card ");
     return "<tr><td>" + (i + 1) + "</td><td>" + line.sku + " (" + line.upc + ")</td>" +
       "<td>" + line.qty + "</td><td>" + money(line.price) + "</td>" +
       "<td>" + (r.ratePrice !== null ? money(r.ratePrice) : "—") + "</td>" +
-      "<td>" + fmtChange(r.change) + "</td>" +
-      "<td><span class='pill'>" + r.status + "</span></td>" +
-      "<td>" + r.finding + "<span class='sources'>Source rows: " + r.sources + "</span></td></tr>";
+      "<td>" + (r.status === "EXCEPTION" ? "—" : fmtDelta(r.delta, r.deltaPct)) + "</td>" +
+      "<td><span class='pill'>" + STATUS_LABEL[r.status] + "</span></td>" +
+      "<td>" + finding + "<span class='sources'>Rows: " + shortSources + "</span></td></tr>";
+  }).join("");
+  var rateRows = RATE_CARD.map(function(r){
+    return "<tr><td>" + r.row + "</td><td>" + r.sku + "</td><td>" + r.upc + "</td><td>" + money(r.price) + "</td></tr>";
+  }).join("");
+  var prevRows = PREV_RATE_CARD.map(function(r){
+    return "<tr><td>" + r.row + "</td><td>" + r.sku + "</td><td>" + r.upc + "</td><td>" + money(r.price) + "</td></tr>";
+  }).join("");
+  var invRows = INVOICE.map(function(r){
+    return "<tr><td>" + r.row + "</td><td>" + r.sku + "</td><td>" + r.qty + "</td><td>" + money(r.price) + "</td></tr>";
   }).join("");
   document.getElementById("printReport").innerHTML =
     "<div class='meta'><h1>Invoice Check — Evidence Report</h1>" +
-    "<p>RateCheck concept demo · All data in this report is fictional.</p></div>" +
+    "<p>RateCheck concept demo · All data in this report is fictional. " +
+    "Concept demo on a fixed fictional sample — not yet a checker for your own files.</p></div>" +
     "<p><strong>Lines checked:</strong> " + results.length + " of " + INVOICE.length +
-    " &nbsp;·&nbsp; <strong>Matched:</strong> " + matched.length + " lines, " + money(+matchedVal.toFixed(2)) +
-    " at rate-card prices &nbsp;·&nbsp; <strong>Exceptions:</strong> " + exceptions.length +
-    " lines &nbsp;·&nbsp; <strong>Amount at risk:</strong> " + money(+risk.toFixed(2)) +
-    " (invoiced value on exception lines)</p>" +
+    " &nbsp;·&nbsp; <strong>SKU+UPC matched:</strong> " + t.matchedLines.length + " lines, " +
+    money(+t.matchedVal.toFixed(2)) + " at rate-card prices" +
+    " &nbsp;·&nbsp; <strong>Exact price:</strong> " + t.exact.length +
+    " &nbsp;·&nbsp; <strong>Price differences:</strong> " + t.diffs.length +
+    " &nbsp;·&nbsp; <strong>Data exceptions:</strong> " + t.exceptions.length +
+    " &nbsp;·&nbsp; <strong>Unresolved invoice value:</strong> " + money(+t.unresolved.toFixed(2)) +
+    " (invoiced value on exception lines — not a saving)</p>" +
+    "<h2>Source documents (with row numbers)</h2>" +
+    "<div class='srcgrid'>" +
+    srcTable("Rate card — agreed prices", "<th>Row</th><th>SKU</th><th>UPC</th><th>Agreed price</th>", rateRows) +
+    srcTable("Previous rate card", "<th>Row</th><th>SKU</th><th>UPC</th><th>Price</th>", prevRows) +
+    srcTable("Invoice", "<th>Row</th><th>SKU</th><th>Qty</th><th>Invoiced price</th>", invRows) +
+    "</div>" +
     "<h2>Line-by-line results</h2>" +
-    "<table><thead><tr><th>#</th><th>Invoice line</th><th>Qty</th><th>Invoiced</th><th>Rate card</th>" +
-    "<th>Difference</th><th>Verdict</th><th>Finding &amp; source rows</th></tr></thead>" +
+    "<table class='results'><colgroup><col style='width:3%'><col style='width:17%'><col style='width:5%'>" +
+    "<col style='width:8%'><col style='width:8%'><col style='width:13%'><col style='width:13%'>" +
+    "<col style='width:33%'></colgroup>" +
+    "<thead><tr><th>#</th><th>Invoice line</th><th>Qty</th><th>Invoiced</th><th>Rate card</th>" +
+    "<th>Difference (inv − agreed)</th><th>Verdict</th><th>Finding &amp; source rows</th></tr></thead>" +
     "<tbody>" + rows + "</tbody></table>" +
-    "<p style='margin-top:14px'>Rule applied: a price is applied only on an exact SKU + UPC match against the " +
-    "current rate card. Every other line is listed as an exception with a reason and source rows — no price is guessed.</p>" +
+    "<p style='margin-top:6px'>Rule applied: a clean match needs SKU + UPC match AND the invoiced price " +
+    "equal to the agreed price. A different price on a matched line is a price difference, never a clean " +
+    "match. All other lines are data exceptions with a reason and source rows — no price is guessed.</p>" +
     "<p>Concept demo by TRILLIAN — fictional data only.</p>";
 }
 
@@ -379,12 +488,14 @@ function runCheck(fast){
   runBtn.textContent = "Checking…";
   INVOICE.forEach(function(line, i){
     var invRow = document.getElementById("inv-row-" + i);
-    invRow.classList.remove("checked-match", "checked-exception");
+    invRow.classList.remove("checked-match", "checked-diff", "checked-exception");
   });
   updateSummary(0);
-  document.getElementById("statMatched").textContent = "0";
+  document.getElementById("statSkuMatched").textContent = "0";
+  document.getElementById("statExact").textContent = "0";
+  document.getElementById("statDiffs").textContent = "0";
   document.getElementById("statExceptions").textContent = "0";
-  document.getElementById("statRisk").textContent = money(0);
+  document.getElementById("statUnresolved").textContent = money(0);
 
   var delay = fast ? 60 : 420;
   var i = 0;
@@ -392,15 +503,15 @@ function runCheck(fast){
     if (i > 0){
       var prevRow = document.getElementById("inv-row-" + (i - 1));
       prevRow.classList.remove("scanning");
-      prevRow.classList.add(results[i - 1].status === "MATCH" ? "checked-match" : "checked-exception");
+      prevRow.classList.add(STATUS_CLASS[results[i - 1].status]);
     }
     if (i >= INVOICE.length){
-      var totals = updateSummary(INVOICE.length);
+      var t = updateSummary(INVOICE.length);
       document.getElementById("statusLine").textContent =
-        "Check complete — " + results.filter(function(r){return r.status==="MATCH";}).length +
-        " matched (" + money(+totals.matchedVal.toFixed(2)) + "), " +
-        results.filter(function(r){return r.status==="EXCEPTION";}).length +
-        " exceptions, " + money(+totals.risk.toFixed(2)) + " at risk.";
+        "Check complete — " + t.matchedLines.length + " SKU+UPC matched (" +
+        money(+t.matchedVal.toFixed(2)) + "): " + t.exact.length + " exact price, " +
+        t.diffs.length + " price differences; " + t.exceptions.length + " data exceptions, " +
+        money(+t.unresolved.toFixed(2)) + " unresolved invoice value.";
       buildPrintReport();
       document.getElementById("printBtn").disabled = false;
       runBtn.disabled = false;
