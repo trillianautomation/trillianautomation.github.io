@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRILLIAN — Tour Rescue demo for wedding &amp; event venues</title>
+<style>
+  :root{
+    --ink:#f3f1ff;
+    --ink-soft:#b6b1d9;
+    --navy:#241f5e;
+    --navy-2:#3a2a7a;
+    --accent:#7c6cf6;
+    --accent-2:#a06bf3;
+    --green:#2eccA0;
+    --green-dk:#6fe3bb;
+    --amber:#f5a623;
+    --amber-tx:#fcd34d;
+    --red-tx:#fca5a5;
+    --line:#37336b;
+    --bg:#12102a;
+    --card:#1e1b42;
+    --radius:16px;
+    --shadow:0 14px 40px rgba(5,4,20,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);line-height:1.45;padding:0 0 40px;
+    background:radial-gradient(1000px 500px at 88% -5%,rgba(124,108,246,.20),transparent 60%),radial-gradient(800px 460px at 4% 108%,rgba(160,107,243,.12),transparent 55%),var(--bg);
+  }
+  /* ---------- Header ---------- */
+  header{background:linear-gradient(135deg,#241f5e 0%,#3a2a7a 100%);color:#fff;padding:22px 18px 20px}
+  .brand{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto}
+  .logo{
+    width:44px;height:44px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,#7c6cf6,#a06bf3);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:22px;letter-spacing:-1px;
+    box-shadow:0 6px 18px rgba(124,108,246,.45);
+  }
+  .brand h1{font-size:21px;font-weight:800;letter-spacing:2px;line-height:1.1}
+  .brand p{font-size:13.5px;color:#c9c3ee;margin-top:2px;letter-spacing:.2px}
+  .demo-tag{
+    max-width:1080px;margin:14px auto 0;padding:0 14px;
+  }
+  .demo-tag span{
+    display:block;background:rgba(251,191,36,.12);border:1px dashed #92600a;color:var(--amber-tx);
+    border-radius:12px;padding:9px 14px;font-size:13px;text-align:center;
+  }
+  /* ---------- Steps ---------- */
+  .steps{max-width:1080px;margin:16px auto 0;padding:0 14px;display:flex;gap:6px;flex-wrap:wrap}
+  .step{
+    flex:1 1 auto;min-width:104px;text-align:center;cursor:pointer;font:inherit;
+    background:#1c1940;color:var(--ink-soft);border-radius:999px;
+    padding:7px 8px;font-size:12.5px;font-weight:600;
+    border:1px solid var(--line);transition:all .25s;
+  }
+  .step .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:19px;height:19px;border-radius:50%;background:#12102a;color:var(--ink-soft);
+    font-size:11.5px;font-weight:800;margin-right:5px;border:1px solid var(--line);
+    vertical-align:-4px;
+  }
+  .step.active{background:linear-gradient(135deg,#7c6cf6,#a06bf3);color:#fff;border-color:transparent}
+  .step.active .n{background:#fff;color:#5a48d7;border-color:transparent}
+  .step.done{background:rgba(46,204,160,.14);color:#6fe3bb;border-color:rgba(46,204,160,.35)}
+  .step.done .n{background:#1db584;color:#fff;border-color:transparent}
+  /* ---------- Layout ---------- */
+  main{max-width:1080px;margin:0 auto;padding:16px 14px 0}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  .grid>*{min-width:0}
+  .tl-row>*{min-width:0}
+  @media(min-width:920px){
+    .grid{grid-template-columns:1.15fr .85fr;align-items:start}
+    .phone-col{position:sticky;top:16px}
+  }
+  /* Mobile: controls and phone come first, phone directly above the timeline */
+  .controls{display:flex;gap:10px;margin-bottom:16px}
+  .controls .btn{flex:1}
+  @media(max-width:919px){
+    .grid{display:flex;flex-direction:column}
+    .phone-col{order:-1}
+    .controls{flex-direction:column}
+  }
+  @media(max-width:380px){
+    .screen{height:500px}
+    .step{min-width:96px;font-size:12px}
+    .phone{padding:8px}
+    .brand h1{font-size:19px}
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;margin-bottom:16px;
+  }
+  .card h2{font-size:16.5px;font-weight:700;color:#fff;margin-bottom:4px}
+  .card .sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:14px}
+  .btn{
+    font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:12px;
+    padding:13px 20px;font-size:15.5px;transition:all .15s;display:inline-block;text-align:center;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#7c6cf6,#a06bf3);color:#fff;width:100%;
+    box-shadow:0 4px 18px rgba(124,108,246,.45);
+  }
+  .btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#8f7ef8,#b183f5)}
+  .btn-primary:disabled{background:#2c2960;color:#8f8ac0;box-shadow:none;cursor:not-allowed}
+  .btn-ghost{background:transparent;color:#f3f1ff;border:1.5px solid var(--line);width:100%}
+  .btn-ghost:hover{border-color:#8b7cf6}
+  .hidden{display:none !important}
+  /* ---------- Guide banner ---------- */
+  .guide{
+    background:linear-gradient(135deg,#241f5e 0%,#43297e 100%);
+    color:#fff;border-radius:var(--radius);padding:15px 18px 16px;
+    box-shadow:0 10px 28px rgba(5,4,20,.55);margin-bottom:16px;
+  }
+  .guide .g-top{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+  .g-count{
+    background:linear-gradient(135deg,#7c6cf6,#a06bf3);color:#fff;font-weight:800;font-size:12.5px;
+    border-radius:999px;padding:4px 12px;letter-spacing:.4px;white-space:nowrap;
+  }
+  .g-title{font-weight:700;font-size:14.5px;color:#ddd8f7}
+  .g-progress{display:flex;gap:5px;margin-bottom:11px}
+  .g-progress i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.16)}
+  .g-progress i.on{background:#a78bfa}
+  .guide p{font-size:15px;line-height:1.55}
+  .guide p b{color:#fcd34d}
+  /* ---------- Timeline ---------- */
+  .tl-row{
+    display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);
+    opacity:.38;transition:opacity .3s;
+  }
+  .tl-row:first-of-type{border-top:none}
+  .tl-row.on{opacity:1}
+  .tl-dot{
+    width:34px;height:34px;border-radius:50%;flex:0 0 auto;
+    background:#262258;color:#c4b5fd;border:1px solid #45417e;
+    display:flex;align-items:center;justify-content:center;font-size:15px;
+  }
+  .tl-row.on .tl-dot{background:linear-gradient(135deg,#7c6cf6,#a06bf3);color:#fff;border-color:transparent}
+  .tl-body{flex:1;min-width:0}
+  .tl-body b{font-size:14.5px;color:#fff;display:block}
+  .tl-body span{font-size:13px;color:var(--ink-soft);display:block;margin-top:1px}
+  .tl-body span.chip{display:inline-block}
+  .chip{
+    display:inline-block;font-size:11px;font-weight:700;border-radius:999px;
+    padding:3px 9px;margin-top:6px;white-space:normal;max-width:100%;overflow-wrap:anywhere;
+  }
+  .chip.sent{background:rgba(96,165,250,.18);color:#a9c8fa}
+  .chip.ok{background:rgba(46,204,160,.16);color:#6fe3bb}
+  .chip.move{background:rgba(251,191,36,.15);color:#fcd34d;border:1px dashed #92600a}
+  .chip.mail{background:#262258;color:#c4b5fd}
+  .chip.idle{background:#262258;color:#8f8ac0}
+  /* ---------- Context / offer ---------- */
+  .ctx{font-size:14px;color:var(--ink-soft);line-height:1.6}
+  .ctx b{color:#fff}
+  .ctx .src{font-size:12px;color:#8f8ac0;display:block;margin-top:8px}
+  .ctx a{color:#a9c8fa}
+  .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+  .price .big{font-size:30px;font-weight:800;color:#c4b5fd}
+  .price .per{font-size:14px;color:var(--ink-soft);font-weight:600}
+  .offer-list{list-style:none;margin:10px 0 4px}
+  .offer-list li{font-size:14px;color:var(--ink-soft);padding:5px 0 5px 24px;position:relative;line-height:1.5}
+  .offer-list li::before{content:"✓";position:absolute;left:2px;color:#6fe3bb;font-weight:800}
+  .offer-list li b{color:#fff}
+  .sign{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+  .sign b{color:#fff;letter-spacing:1.5px}
+  /* ---------- Phone ---------- */
+  .phone-wrap{display:flex;flex-direction:column;align-items:center}
+  .phone{
+    width:100%;max-width:340px;background:#05040f;border-radius:42px;padding:11px;
+    border:1px solid #37336b;
+    box-shadow:0 22px 50px rgba(0,0,0,.65),0 0 0 6px #1a1740,0 0 46px rgba(124,108,246,.22);
+  }
+  .screen{background:linear-gradient(180deg,#191640 0%,#100e2c 100%);border-radius:33px;overflow:hidden;display:flex;flex-direction:column;height:560px}
+  .notch{height:24px;background:#191640;display:flex;justify-content:center;align-items:flex-start}
+  .notch i{display:block;width:110px;height:17px;background:#05040f;border-radius:0 0 12px 12px}
+  .phone-head{background:#201d47;border-bottom:1px solid #37336b;padding:8px 14px 10px;text-align:center}
+  .phone-head b{font-size:14.5px;color:#fff;display:block}
+  .phone-head span{font-size:11.5px;color:#b6b1d9}
+  .thread{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+  .msg{
+    max-width:82%;padding:9px 12px;border-radius:16px;font-size:13.8px;line-height:1.4;
+    box-shadow:0 1px 2px rgba(0,0,0,.25);animation:pop .25s ease;
+    white-space:pre-wrap;word-wrap:break-word;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .msg.in{background:#2a2760;align-self:flex-start;border-bottom-left-radius:5px;color:#f3f1ff}
+  .msg.out{background:linear-gradient(135deg,#7c6cf6,#a06bf3);align-self:flex-end;border-bottom-right-radius:5px;color:#fff}
+  .msg.sys{
+    align-self:center;background:transparent;box-shadow:none;color:#8f8ac0;
+    font-size:11.5px;text-align:center;padding:2px 8px;max-width:95%;
+  }
+  .msg.mail{
+    align-self:flex-start;max-width:92%;background:#201d47;border:1px solid #45417e;
+    border-radius:12px;color:#ddd8f7;
+  }
+  .msg.mail b{color:#fff;display:block;margin-bottom:3px;font-size:13px}
+  .msg.mail .from{font-size:11px;color:#8f8ac0;display:block;margin-bottom:5px}
+  .typing{align-self:flex-start;background:#2a2760;border-radius:16px;border-bottom-left-radius:5px;padding:11px 14px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8f8ac0;margin-right:3px;animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s;margin-right:0}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .phone-note{max-width:340px;text-align:center;font-size:12.5px;color:#8f8ac0;margin-top:12px;line-height:1.5}
+  /* ---------- Result banner ---------- */
+  .result{
+    background:linear-gradient(135deg,#1db584 0%,#157a53 100%);
+    color:#fff;border-radius:var(--radius);padding:20px;text-align:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.5);margin-bottom:16px;
+  }
+  .result .big{font-size:18px;font-weight:800;line-height:1.35}
+  .result .fine{font-size:12.5px;opacity:.88;margin-top:8px;line-height:1.5}
+  footer{max-width:1080px;margin:22px auto 0;padding:0 18px;text-align:center;font-size:12.5px;color:#8f8ac0;line-height:1.6}
+  footer b{color:#b6b1d9;letter-spacing:1.5px}
+  @media(max-width:640px){.guide p{font-size:14.5px}.screen{height:520px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Tour Rescue — faster first replies and confirmed venue tours</p>
+    </div>
+  </div>
+</header>
+
+<div class="demo-tag"><span>Concept demo on a fixed fictional sample — Willow Creek Barn &amp; Gardens, Emma and Jack are fictional. No real messages are sent.</span></div>
+
+<div class="steps" id="steps">
+  <button class="step active" data-stage="0" type="button"><span class="n">1</span>The inquiry</button>
+  <button class="step" data-stage="1" type="button"><span class="n">2</span>First reply</button>
+  <button class="step" data-stage="2" type="button"><span class="n">3</span>Confirmations</button>
+  <button class="step" data-stage="3" type="button"><span class="n">4</span>The tour</button>
+  <button class="step" data-stage="4" type="button"><span class="n">5</span>Follow-up</button>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count" id="gCount">STEP 1 OF 5</span>
+      <span class="g-title">Watch one inquiry travel the whole flow — about 1 minute</span>
+    </div>
+    <div class="g-progress" id="gProgress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p id="gText"></p>
+  </section>
+
+  <div class="controls">
+    <button class="btn btn-primary" id="playBtn" type="button">▶ Play the walkthrough</button>
+    <button class="btn btn-ghost hidden" id="resetBtn" type="button">↺ Restart</button>
+  </div>
+
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>The venue's timeline</h2>
+        <p class="sub">Willow Creek Barn &amp; Gardens (fictional) — one tour inquiry, handled end to end.</p>
+        <div id="timeline"></div>
+      </section>
+
+      <section class="result hidden" id="resultBanner">
+        <div class="big">One inquiry → a fast first reply, a confirmed tour, a reschedule instead of a no-show, and a follow-up after the tour</div>
+        <div class="fine">A fixed fictional walkthrough: the first reply targets under one minute on supported channels, every text follows the opt-in Emma gave on the form, the new time was confirmed only after a calendar check — and when Emma opted out, the texts stopped. What happens after the follow-up is the venue's conversation to finish.</div>
+      </section>
+
+      <section class="card">
+        <h2>Why tours go quiet</h2>
+        <p class="ctx">Industry context, not our results: EverBridal — a company that sells marketing services to wedding venues, so treat its figures as a <b>commercial source</b> — describes venue tour <b>no-show rates of 30–40%</b> as a common problem scenario, and cites a <b>healthy tour show rate of 70–85%</b> as its own industry benchmark. These are the source's figures, <b>not independently measured averages</b>. Tour Rescue works on the steps shown in the walkthrough above: the first reply, the confirmations and the follow-up.
+        <span class="src">Sources: EverBridal, <a href="https://www.everbridal.com/blogs/wedding-venue-tour-conversion-rate" target="_blank" rel="noopener">Wedding Venue Tour Conversion Rate</a> and <a href="https://www.everbridal.com/blogs/wedding-venue-show-rate-improvement" target="_blank" rel="noopener">Wedding Venue Show Rate Improvement</a> (everbridal.com).</span></p>
+      </section>
+
+      <section class="card">
+        <h2>Tour Rescue pilot</h2>
+        <div class="price"><span class="big">$390</span><span class="per">pilot — 1 month</span></div>
+        <p class="sub" style="margin-bottom:6px">After the pilot, continuation is <b style="color:#fff">optional: $249/mo</b>, decided at the end of the pilot month — no obligation to continue, no long-term contract for the pilot.</p>
+        <ul class="offer-list">
+          <li><b>Fast first reply</b> to tour inquiries on supported channels — <b>target under one minute</b>, by email and SMS</li>
+          <li><b>Two-way SMS confirmations</b> at 48h, 24h and 2h before the tour, with calendar-checked rescheduling in the same thread</li>
+          <li><b>Post-tour follow-up sequence</b> — thank-you, proposal recap (sent after staff approval), one gentle nudge</li>
+          <li><b>Venue notified</b> on every reply, confirmation and change</li>
+          <li>Texts only to couples who <b>opted in</b>; a STOP opt-out is honoured immediately</li>
+          <li>Set up <b>subject to your existing tools, agreed scope and approved messaging provider</b>; messaging/provider costs are separate</li>
+        </ul>
+        <p class="sign">— <b>TRILLIAN</b></p>
+      </section>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b>Willow Creek Barn &amp; Gardens</b>
+              <span>Emma's phone — messages &amp; email</span>
+            </div>
+            <div class="thread" id="thread">
+              <div class="msg sys">Press “Play the walkthrough” to see the conversation.</div>
+            </div>
+          </div>
+        </div>
+        <p class="phone-note">The couple's view. Every text follows the opt-in Emma gave on the inquiry form — and stops the moment she opts out.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Tour Rescue — concept demo on a fixed fictional sample. The venue, the couple and all messages are fictional; this is a simulation of the service, and no outcome is promised or implied.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  // ---------- Fictional sample data ----------
+  var STAGES = [
+    {
+      guide: "Tuesday, 10:02 AM. <b>Emma &amp; Jack</b> send a tour inquiry through the venue's website — a Saturday wedding next June, about 120 guests. At most venues, this inbox waits until someone has time. Watch what happens instead — starting with the consent Emma gives on the form itself.",
+      tl: { icon:"✉", title:"Inquiry received — Tue 10:02 AM", text:"Website form: wedding Sat, June 12, 2027 · ~120 guests · tour requested · SMS opt-in given", chip:["idle","Logged automatically"] },
+      msgs: [
+        { t:"sys", text:"Tuesday, 10:02 AM — inquiry sent via the venue's website (example.com)" },
+        { t:"in", text:"Hi! We're Emma and Jack — we're getting married on Saturday, June 12, 2027 and expect about 120 guests. Could we book a tour of the venue this Saturday morning?" },
+        { t:"sys", text:"On the form, Emma ticked: “Yes, text me tour reminders and the post-tour follow-up we agree on.” SMS opt-in recorded at 10:02 AM, covering tour reminders and the agreed post-tour follow-up — no text is sent before this consent." }
+      ]
+    },
+    {
+      guide: "Step 2 — <b>the first reply</b>. The target is <b>under one minute for supported channels</b>; in this fictional sample it goes out 48 seconds after the inquiry, by SMS and email — after a <b>calendar check</b> confirms the Saturday 11:00 AM slot Emma asked for is free, and only because Emma opted in to texts on the form.",
+      tl: { icon:"⚡", title:"First reply — Tue 10:03 AM", text:"In this sample: calendar checked first — Sat, May 8, 11:00 AM was free; SMS + email sent 48 seconds after the inquiry. Tour booked: Sat, May 8, 11:00 AM", chip:["sent","First reply sent — 48s in this sample"] },
+      msgs: [
+        { t:"sys", text:"Calendar check first: Saturday, May 8 at 11:00 AM — the time Emma asked for — is free, so the slot is held. Only then does the first reply go out: 10:03 AM, 48 seconds after the inquiry." },
+        { t:"out", text:"Hi Emma & Jack, thank you for your interest in Willow Creek! We'd love to show you around — your tour is booked for Saturday, May 8 at 11:00 AM. We'll send reminders before the day. Reply STOP to opt out. — Willow Creek Barn & Gardens" },
+        { t:"mail", from:"Willow Creek Barn & Gardens · email", title:"Your Willow Creek tour — Sat, May 8, 11:00 AM", text:"Thank you for your inquiry. Your tour is confirmed for Saturday, May 8 at 11:00 AM (about 45 minutes). Parking is by the main barn; the tour starts at the garden gate. If you need a different time, just reply to this email or to our text." },
+        { t:"in", text:"Perfect, thank you — that was quick! See you Saturday." }
+      ]
+    },
+    {
+      guide: "Step 3 — <b>two-way SMS confirmations at 48h, 24h and 2h</b>. The couple confirms in the thread — and when Saturday morning stops working for them, they ask to move the tour. Note the order: the system <b>checks the calendar first</b>. 1:30 PM is already booked, so it offers the free times — and only then confirms the new slot. The remaining reminders are <b>recalculated</b> for the new time.",
+      tl: { icon:"💬", title:"Confirmations — 48h · 24h · 2h", text:"Confirmed at 48h. At 24h the couple asked for 1:30 PM — already booked; after a calendar check they chose 2:45 PM. Reminders recalculated; final reminder 2h before the new time", chip:["move","Confirmed · rescheduled · confirmed again"] },
+      msgs: [
+        { t:"sys", text:"Thursday, 11:00 AM — 48 hours before" },
+        { t:"out", text:"Hi Emma, a quick reminder of your Willow Creek tour this Saturday at 11:00 AM. Reply C to confirm, or R if you need a different time. Reply STOP to opt out." },
+        { t:"in", text:"C" },
+        { t:"out", text:"Confirmed — see you Saturday at 11:00 AM. The garden gate entrance, parking by the main barn." },
+        { t:"sys", text:"Friday, 11:00 AM — 24 hours before" },
+        { t:"out", text:"Tomorrow's the day, Emma & Jack! Your tour is at 11:00 AM. Anything you'd like us to prepare — layout ideas for 120 guests, rain plan, catering options?" },
+        { t:"in", text:"Actually, could we come at 1:30 PM instead? Jack works Saturday morning and we'd both love to be there." },
+        { t:"sys", text:"Calendar check first: Saturday 1:30 PM is already booked for another tour — the new time is NOT confirmed yet." },
+        { t:"out", text:"1:30 PM on Saturday is already taken, I'm afraid — but 12:15 PM and 2:45 PM are free. Which of those works better for you?" },
+        { t:"in", text:"2:45 PM works for us." },
+        { t:"sys", text:"Calendar check: Saturday 2:45 PM is free — the slot is held. Reminders recalculated for the new time: the 48h reminder already went out, so the next reminder is now set for 2 hours before 2:45 PM." },
+        { t:"out", text:"Done — your tour is moved to Saturday at 2:45 PM. We've updated the booking and let the venue team know. See you then!" },
+        { t:"sys", text:"Saturday, 12:45 PM — 2 hours before the new time" },
+        { t:"out", text:"See you at 2:45 PM today, Emma & Jack! Parking is by the main barn — we'll have coffee ready at the garden gate." },
+        { t:"in", text:"On our way, thank you!" }
+      ]
+    },
+    {
+      guide: "Step 4 — <b>the tour itself, Sat 2:45 PM</b>. The couple arrives at the time they chose, expected and prepared for. Note the order: the tour is marked completed <b>only after a staff member updates the booking status</b> — that staff update is what starts the follow-up, not the clock.",
+      tl: { icon:"🌿", title:"The tour — Sat, 2:45 PM", text:"Couple arrived at the rescheduled time. Staff updated the booking to “Tour completed” — the follow-up starts only after that update", chip:["ok","Completed — staff confirmed"] },
+      msgs: [
+        { t:"sys", text:"Saturday, 2:45 PM — the tour takes place" },
+        { t:"sys", text:"Saturday, 3:40 PM — venue staff update the booking status to “Tour completed” in the calendar." },
+        { t:"sys", text:"Only now — after the staff status update — does the follow-up sequence start." }
+      ]
+    },
+    {
+      guide: "Step 5 — <b>the follow-up sequence</b>: a thank-you the same evening; the proposal recap the next day, sent <b>only after staff have checked the couple's details and the venue has approved it</b>; and <b>one</b> gentle nudge four days later. Watch the end: when Emma asks for no more texts, the refusal is recorded, texts stop, and the venue continues by email only.",
+      tl: { icon:"✦", title:"Follow-up — Sat evening → next day → +4 days", text:"Thank-you sent · proposal recap sent after staff check and venue approval · one nudge sent · couple opted out of texts — venue continues by email", chip:["ok","Opt-out honoured — venue notified"] },
+      msgs: [
+        { t:"sys", text:"Saturday, 6:05 PM — after the tour" },
+        { t:"out", text:"Thank you for visiting Willow Creek today, Emma & Jack! It was a pleasure showing you the barn and gardens. A recap of everything we discussed is on its way to your email." },
+        { t:"sys", text:"Sunday, 9:30 AM — before the recap goes out: staff check the client information on file (wedding date June 12, 2027, ~120 guests, rain-plan option) and the venue approves the recap for sending." },
+        { t:"sys", text:"Sunday, 10:00 AM" },
+        { t:"mail", from:"Willow Creek Barn & Gardens · email", title:"Your Willow Creek proposal — Sat, June 12, 2027", text:"As promised: your personalised proposal for Saturday, June 12, 2027 (up to 120 guests), including the barn, gardens and rain-plan option we walked through. The proposal is valid for 14 days. Any questions — just reply here." },
+        { t:"sys", text:"Thursday, 10:00 AM — four days later, one gentle nudge" },
+        { t:"out", text:"Hi Emma, just checking in — would a short call this week help with any questions about the proposal? No pressure either way." },
+        { t:"in", text:"Thanks for checking in! We're comparing two venues and will decide by next week. Please don't text again though — email is fine." },
+        { t:"sys", text:"Refusal recorded — Emma opted out of SMS. Texts stop immediately and no further texts are sent; the venue is notified and continues the conversation by email only." }
+      ]
+    }
+  ];
+
+  var thread = document.getElementById("thread");
+  var timeline = document.getElementById("timeline");
+  var gText = document.getElementById("gText");
+  var gCount = document.getElementById("gCount");
+  var gProgress = document.getElementById("gProgress");
+  var playBtn = document.getElementById("playBtn");
+  var resetBtn = document.getElementById("resetBtn");
+  var resultBanner = document.getElementById("resultBanner");
+  var stepBtns = Array.prototype.slice.call(document.querySelectorAll("#steps .step"));
+  var playing = false;
+  var timers = [];
+
+  // Build timeline rows once
+  var tlRows = STAGES.map(function(s, i){
+    var row = document.createElement("div");
+    row.className = "tl-row";
+    row.innerHTML = '<div class="tl-dot">' + s.tl.icon + '</div>' +
+      '<div class="tl-body"><b></b><span></span><br><span class="chip ' + s.tl.chip[0] + '"></span></div>';
+    row.querySelector("b").textContent = s.tl.title;
+    row.querySelector("span").textContent = s.tl.text;
+    row.querySelector(".chip").textContent = s.tl.chip[1];
+    timeline.appendChild(row);
+    return row;
+  });
+
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+
+  function addMsg(m){
+    var d = document.createElement("div");
+    if (m.t === "mail"){
+      d.className = "msg mail";
+      var f = document.createElement("span"); f.className = "from"; f.textContent = m.from;
+      var b = document.createElement("b"); b.textContent = m.title;
+      var body = document.createElement("span"); body.textContent = m.text;
+      d.appendChild(f); d.appendChild(b); d.appendChild(body);
+    } else {
+      d.className = "msg " + m.t;
+      d.textContent = m.text;
+    }
+    thread.appendChild(d);
+    thread.dataset.started = "1";
+    thread.scrollTop = thread.scrollHeight;
+    return d;
+  }
+
+  function setStageUI(idx){
+    stepBtns.forEach(function(btn, i){
+      btn.classList.toggle("active", i === idx);
+      btn.classList.toggle("done", i < idx);
+    });
+    tlRows.forEach(function(row, i){ row.classList.toggle("on", i <= idx); });
+    gCount.textContent = "STEP " + (idx + 1) + " OF 5";
+    gText.innerHTML = STAGES[idx].guide;
+    Array.prototype.forEach.call(gProgress.children, function(bar, i){
+      bar.classList.toggle("on", i <= idx);
+    });
+    resultBanner.classList.toggle("hidden", idx < STAGES.length - 1);
+    // Restart is visible only while the thread actually holds walkthrough content
+    resetBtn.classList.toggle("hidden", !(idx > 0 || thread.dataset.started === "1"));
+  }
+
+  // Render stages 0..idx instantly (used for step-pill jumps and reset)
+  function renderUpTo(idx){
+    clearTimers(); playing = false;
+    playBtn.disabled = false; playBtn.textContent = "▶ Play the walkthrough";
+    thread.innerHTML = "";
+    for (var i = 0; i <= idx; i++){
+      STAGES[i].msgs.forEach(addMsg);
+    }
+    setStageUI(idx);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function play(){
+    if (playing) return;
+    playing = true;
+    playBtn.disabled = true; playBtn.textContent = "Playing…";
+    thread.innerHTML = "";
+    tlRows.forEach(function(r){ r.classList.remove("on"); });
+    resultBanner.classList.add("hidden");
+    var delay = 400;
+    STAGES.forEach(function(stage, si){
+      later(function(){ setStageUI(si); }, delay);
+      stage.msgs.forEach(function(m){
+        delay += (m.t === "sys") ? 650 : 1150;
+        (function(msg, d){
+          later(function(){
+            if (msg.t === "out" || msg.t === "mail"){
+              var ty = document.createElement("div");
+              ty.className = "typing"; ty.innerHTML = "<i></i><i></i><i></i>";
+              thread.appendChild(ty); thread.scrollTop = thread.scrollHeight;
+              later(function(){ ty.remove(); addMsg(msg); }, 550);
+            } else {
+              addMsg(msg);
+            }
+          }, d);
+        })(m, delay);
+        delay += 350;
+      });
+      delay += 900;
+    });
+    later(function(){
+      playing = false;
+      playBtn.disabled = false; playBtn.textContent = "▶ Play again";
+      resetBtn.classList.remove("hidden");
+    }, delay + 700);
+  }
+
+  // Restart returns to the exact initial state: empty thread (placeholder only),
+  // stage 1 active, result hidden, Play restored and Restart itself hidden.
+  function resetDemo(){
+    clearTimers(); playing = false;
+    playBtn.disabled = false; playBtn.textContent = "▶ Play the walkthrough";
+    thread.innerHTML = '<div class="msg sys">Press “Play the walkthrough” to see the conversation.</div>';
+    delete thread.dataset.started;
+    setStageUI(0);
+    thread.scrollTop = 0;
+  }
+
+  playBtn.addEventListener("click", play);
+  resetBtn.addEventListener("click", resetDemo);
+  stepBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){ renderUpTo(parseInt(btn.getAttribute("data-stage"), 10)); });
+  });
+
+  // Initial state
+  gText.innerHTML = STAGES[0].guide;
+  tlRows[0].classList.add("on");
+})();
+</script>
+</body>
+</html>
